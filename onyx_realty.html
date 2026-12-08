@@ -2711,8 +2711,28 @@
         display: block;
         margin-bottom: 4px;
       }
+    /* ═══ RECIBOS ═══ */
+.rcp-filters { display:grid; grid-template-columns: 2fr 1.2fr 0.8fr 1fr auto; gap:10px; padding:14px 18px; border-bottom:1px solid var(--b1); }
+.rcp-filters .form-input, .rcp-filters .form-select { margin:0; }
+.rcp-banner { margin-bottom:16px; padding:14px 20px; border-radius:var(--rsm); background:var(--am-dim); border:1px solid var(--am-border); color:var(--am); font-size:12.5px; line-height:1.6; }
+.rcp-empty { padding:42px 20px; text-align:center; color:var(--t2); font-size:12.5px; line-height:1.9; }
+.rcp-grp td { background:rgba(201,147,74,0.06); color:var(--gold); font-family:"JetBrains Mono",monospace; font-size:9.5px; letter-spacing:0.12em; padding:9px 14px !important; border-bottom:1px solid var(--gold-border); }
+.rcp-num { font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--gold); letter-spacing:0.04em; }
+.rcp-sub { font-size:11.5px; color:var(--t2); }
+.rcp-warn { color:var(--am); font-size:11px; }
+.rcp-prev { width:min(820px, 94vw); height:92vh; display:flex; flex-direction:column; background:var(--mid); border:1px solid var(--b2); border-radius:var(--r); overflow:hidden; box-shadow:0 40px 100px rgba(0,0,0,0.7); }
+.rcp-prev-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 20px; border-bottom:1px solid var(--b1); flex-wrap:wrap; }
+.rcp-prev-title { font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--gold); letter-spacing:0.08em; }
+.rcp-prev-actions { display:flex; gap:8px; flex-wrap:wrap; }
+.rcp-gold { background:var(--gold-dim) !important; border-color:var(--gold-border) !important; color:var(--gold) !important; }
+#rcp-prev-frame { flex:1; width:100%; border:0; background:#e9eaee; }
+.rcp-miss-list { margin:14px 0 6px 18px; color:var(--rs); font-size:12.5px; line-height:1.9; }
+.rcp-miss-hint { color:var(--t2); font-size:12.5px; line-height:1.7; margin:6px 0 16px; }
+@media (max-width: 900px) { .rcp-filters { grid-template-columns: 1fr 1fr; } }
+
     </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   </head>
   <body>
     <div id="atm"></div>
@@ -2784,6 +2804,14 @@
           </svg>
           Finanzas
           <span class="nav-badge alert" id="nb-morosos">—</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('recibos', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 2h12a1 1 0 0 1 1 1v18l-3-2-3 2-3-2-3 2V3a1 1 0 0 1 1-1z" />
+            <line x1="9" y1="8" x2="15" y2="8" />
+            <line x1="9" y1="12" x2="15" y2="12" />
+          </svg>
+          Recibos
         </div>
         <div class="nav-item" onclick="switchPage('sistema', this)">
           <svg
@@ -3103,6 +3131,38 @@
           <!-- /panel fin-full -->
         </div>
         <!-- /page-finanzas -->
+        <div id="page-recibos" class="page">
+          <div class="sec-hdr">
+            <span class="sec-title">Recibos de Pago de Alquiler</span>
+            <span class="sec-sub" id="rcp-count">—</span>
+          </div>
+          <div class="rcp-banner" id="rcp-banner" style="display: none"></div>
+          <div class="kpi-row" id="rcp-kpis" style="margin-bottom: 16px"></div>
+          <div class="panel">
+            <div class="panel-head">
+              <span class="panel-title">Historial de Recibos Emitidos</span>
+            </div>
+            <div class="rcp-filters">
+              <input id="rcp-f-q" class="form-input" placeholder="Buscar por n.º de recibo, inquilino o apartamento…" oninput="rcpFiltrar()" />
+              <select id="rcp-f-apt" class="form-select" onchange="rcpFiltrar()"></select>
+              <select id="rcp-f-anio" class="form-select" onchange="rcpFiltrar()"></select>
+              <select id="rcp-f-mes" class="form-select" onchange="rcpFiltrar()"></select>
+              <button class="td-btn" onclick="rcpLimpiar()">Limpiar</button>
+            </div>
+            <div style="overflow-x: auto">
+              <table class="month-table">
+                <thead>
+                  <tr>
+                    <th>N.º Recibo</th><th>Inquilino</th><th>Apartamento</th>
+                    <th>Período</th><th>Método</th><th>Fecha y hora</th>
+                    <th>Importe</th><th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="rcp-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
         <div id="page-sistema" class="page">
           <div class="sec-hdr">
             <span class="sec-title">Situación Actual de Inquilinos</span>
@@ -3160,6 +3220,10 @@
           </div>
         </div>
         <div class="form-group">
+          <label class="form-label">Hora del Pago</label>
+          <input type="time" class="form-input" id="f-hora" />
+        </div>
+        <div class="form-group">
           <label class="form-label">Método de Pago</label
           ><select class="form-select" id="f-metodo">
             <option value="transferencia">Transferencia Bancaria</option>
@@ -3194,6 +3258,35 @@
             </svg>
             Confirmar Pago
           </button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-overlay" id="rcp-prev-overlay" onclick="rcpCerrarFuera(event,'rcp-prev-overlay')">
+      <div class="rcp-prev">
+        <div class="rcp-prev-head">
+          <span class="rcp-prev-title" id="rcp-prev-title">Recibo</span>
+          <span class="rcp-prev-actions">
+            <button class="td-btn" onclick="rcpImprimirActual()">Imprimir</button>
+            <button class="td-btn rcp-gold" onclick="rcpDescargarActual()">Descargar PDF</button>
+            <button class="td-btn" onclick="rcpCerrarPrev()">Cerrar</button>
+          </span>
+        </div>
+        <iframe id="rcp-prev-frame" title="Vista previa del recibo"></iframe>
+      </div>
+    </div>
+    <div class="modal-overlay" id="rcp-miss-overlay" onclick="rcpCerrarFuera(event,'rcp-miss-overlay')">
+      <div class="modal" style="width: 440px">
+        <span class="modal-title">Faltan datos para el recibo</span>
+        <span class="modal-sub">No se emite un recibo con datos incompletos</span>
+        <ul id="rcp-miss-list" class="rcp-miss-list"></ul>
+        <p id="rcp-miss-hint" class="rcp-miss-hint"></p>
+        <div class="form-group" id="rcp-miss-hora-wrap" style="display: none">
+          <label class="form-label">Hora exacta del pago</label>
+          <input type="time" class="form-input" id="rcp-miss-hora" />
+        </div>
+        <div class="modal-actions">
+          <button class="btn-cancel" onclick="document.getElementById('rcp-miss-overlay').classList.remove('open')">Cerrar</button>
+          <button class="btn-confirm" id="rcp-miss-ok" onclick="rcpGuardarHora()">Guardar y generar recibo</button>
         </div>
       </div>
     </div>
@@ -4478,6 +4571,7 @@
         contratos: "Contratos",
         finanzas: "Finanzas",
         sistema: "Situación Actual",
+        recibos: "Recibos",
       };
       function switchPage(page, navEl) {
         document
@@ -4492,6 +4586,7 @@
         if (page === "contratos") renderAllCards();
         if (page === "finanzas") renderFinanzas();
         if (page === "sistema") renderSituacionActual();
+        if (page === "recibos") renderRecibos();
       }
 
       /* ═══════════════════════════════════════════════════════════════════════
@@ -4540,6 +4635,7 @@
       }
 
       async function submitPayment() {
+        if (RCP_SCHEMA_OK === null) await rcpProbe();
         const aptId = $("f-apt").value;
         const montoVal = parseFloat($("f-monto").value);
         const fechaVal = $("f-fecha").value;
@@ -4592,6 +4688,7 @@
                   anio: periodoAño,
                   metodo,
                   notas: notas || null,
+                  ...(RCP_SCHEMA_OK ? { hora_pago: (document.getElementById("f-hora") || {}).value || null } : {}),
                 },
               ])
               .select(),
@@ -4622,6 +4719,10 @@
                 año: parseInt(p.anio, 10), // ALWAYS number — prevents "2026"===2026 false
                 metodo: p.metodo || "transferencia",
                 notas: p.notas || "",
+                mesDb: parseInt(p.mes, 10),
+                recibo: p.numero_recibo || null,
+                hora: p.hora_pago ? String(p.hora_pago).substring(0, 5) : "",
+                creado: p.created_at || null,
                 auto: false,
               })),
             );
@@ -4661,6 +4762,7 @@
             " registrado para " +
             (c ? c.tenant.split("\n")[0] : aptId),
         );
+        setTimeout(() => rcpAbrirPeriodo(aptId, periodoMes, periodoAño), 600);
       }
 
       /* ═══════════════════════════════════════════════════════════════════════
@@ -5173,7 +5275,7 @@
             CONTRATOS = cr.map((c) => ({
               id: String(c.id),
               aptNombre: c.apt_nombre,
-              tenant: c.tenant,
+              tenant: String(c.tenant).replace(/\\n/g, "\n"),
               address: c.address,
               apt: c.apt,
               rent: parseFloat(c.rent),
@@ -5210,6 +5312,10 @@
                 año: parseInt(p.anio, 10), // ALWAYS number — prevents "2026"===2026 false
                 metodo: p.metodo || "transferencia",
                 notas: p.notas || "",
+                mesDb: parseInt(p.mes, 10),
+                recibo: p.numero_recibo || null,
+                hora: p.hora_pago ? String(p.hora_pago).substring(0, 5) : "",
+                creado: p.created_at || null,
                 auto: false,
               })),
             );
@@ -5991,6 +6097,480 @@
         clearTimeout(_toastTimer);
         _toastTimer = setTimeout(() => toast.classList.remove("show"), 3400);
       }
+    </script>
+      <script>
+/* ═══════════════════════════════════════════════════════════════════════
+   RECIBOS — NÚCLEO (funciones puras + generador de PDF A4)
+   ═══════════════════════════════════════════════════════════════════════ */
+const RCP_OWNER = "Francis Mateo";
+const RCP_MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+
+/* ── Número a letras (pesos dominicanos) ─────────────────────────────── */
+function rcpNumALetras(n) {
+  n = Math.floor(Math.abs(n));
+  const U = ["cero","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce","trece","catorce","quince","dieciséis","diecisiete","dieciocho","diecinueve","veinte","veintiuno","veintidós","veintitrés","veinticuatro","veinticinco","veintiséis","veintisiete","veintiocho","veintinueve"];
+  const D = ["","","","treinta","cuarenta","cincuenta","sesenta","setenta","ochenta","noventa"];
+  const C = ["","ciento","doscientos","trescientos","cuatrocientos","quinientos","seiscientos","setecientos","ochocientos","novecientos"];
+  const menor1000 = (x) => {
+    if (x === 0) return "";
+    if (x === 100) return "cien";
+    let s = "";
+    const c = Math.floor(x / 100), r = x % 100;
+    if (c) s += C[c] + (r ? " " : "");
+    if (r < 30) s += r ? U[r] : "";
+    else { const d = Math.floor(r / 10), u = r % 10; s += D[d] + (u ? " y " + U[u] : ""); }
+    return s;
+  };
+  const apocope = (s) => s.replace(/veintiuno$/, "veintiún").replace(/uno$/, "un");
+  if (n === 0) return "cero";
+  const millones = Math.floor(n / 1e6), miles = Math.floor((n % 1e6) / 1000), resto = n % 1000;
+  const out = [];
+  if (millones) out.push(millones === 1 ? "un millón" : apocope(menor1000(millones)) + " millones");
+  if (miles) out.push(miles === 1 ? "mil" : apocope(menor1000(miles)) + " mil");
+  if (resto) out.push(menor1000(resto));
+  return out.join(" ");
+}
+
+function rcpMontoEnLetras(monto) {
+  const entero = Math.floor(monto + 1e-9);
+  const cent = Math.round((monto - entero) * 100);
+  let palabras = rcpNumALetras(entero).toUpperCase();
+  if (entero === 1) palabras = "UN";
+  const unidad = entero === 1 ? "PESO DOMINICANO" : "PESOS DOMINICANOS";
+  const de = entero >= 1e6 && entero % 1e6 === 0 ? " DE" : "";
+  return `${palabras}${de} ${unidad} CON ${String(cent).padStart(2, "0")}/100`;
+}
+
+function rcpMonto(n) {
+  return "RD$ " + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+/* Fechas desde "YYYY-MM-DD" sin zonas horarias */
+function rcpFechaLarga(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${d} de ${RCP_MESES[m - 1]} de ${y}`;
+}
+function rcpFechaCorta(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${String(d).padStart(2, "0")}/${String(m).padStart(2, "0")}/${y}`;
+}
+function rcpHora12(hhmm) {
+  const [h, m] = hhmm.split(":").map(Number);
+  const suf = h >= 12 ? "p. m." : "a. m.";
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  return `${h12}:${String(m).padStart(2, "0")} ${suf}`;
+}
+
+/* ── Generador del PDF ───────────────────────────────────────────────────
+   data = { numero, inquilino, aptId, aptNombre, unidad, direccion, monto,
+            fecha:"YYYY-MM-DD", hora:"HH:MM", periodo, concepto, metodo,
+            notas, emitido:"YYYY-MM-DD HH:MM" | "" }                        */
+function rcpBuildPDF(JsPDF, data) {
+  const doc = new JsPDF({ unit: "mm", format: "a4", orientation: "portrait" });
+  doc.setProperties({
+    title: "Recibo " + data.numero,
+    subject: "Recibo oficial de pago de alquiler",
+    author: RCP_OWNER,
+    creator: "Sistema de Gestión Inmobiliaria",
+  });
+
+  const W = 210, H = 297, M = 18, CW = W - 2 * M;
+  const INK = [27, 31, 42], GOLD = [176, 125, 52], GRAY = [112, 118, 128],
+        RULE = [222, 225, 230], PANEL = [247, 248, 250], GREEN = [20, 128, 88];
+  const setFill = (c) => doc.setFillColor(c[0], c[1], c[2]);
+  const setDraw = (c) => doc.setDrawColor(c[0], c[1], c[2]);
+  const setText = (c) => doc.setTextColor(c[0], c[1], c[2]);
+
+  /* Barra superior */
+  setFill(INK); doc.rect(0, 0, W, 7, "F");
+  setFill(GOLD); doc.rect(0, 7, W, 0.9, "F");
+
+  /* Encabezado: monograma + marca */
+  setFill(INK); doc.roundedRect(M, 17, 15, 15, 1.6, 1.6, "F");
+  setDraw(GOLD); doc.setLineWidth(0.35); doc.roundedRect(M + 1.2, 18.2, 12.6, 12.6, 1, 1, "S");
+  doc.setFont("times", "bold"); doc.setFontSize(13); setText([226, 168, 90]);
+  doc.text("FM", M + 7.5, 26.6, { align: "center" });
+
+  doc.setFont("helvetica", "bold"); doc.setFontSize(13); setText(INK);
+  doc.text("FRANCIS MATEO", M + 19, 23.2, { charSpace: 0.9 });
+  doc.setFont("helvetica", "normal"); doc.setFontSize(7.2); setText(GRAY);
+  doc.text("GESTIÓN INMOBILIARIA  ·  ADMINISTRACIÓN DE ALQUILERES", M + 19, 28.4, { charSpace: 0.45 });
+
+  /* Número de recibo (derecha) */
+  doc.setFont("helvetica", "normal"); doc.setFontSize(7); setText(GRAY);
+  doc.text("RECIBO N.º", W - M, 20.5, { align: "right", charSpace: 0.8 });
+  doc.setFont("helvetica", "bold"); doc.setFontSize(13); setText(INK);
+  doc.text(data.numero, W - M, 27, { align: "right" });
+  if (data.emitido) {
+    doc.setFont("helvetica", "normal"); doc.setFontSize(7.2); setText(GRAY);
+    doc.text("Emitido: " + data.emitido, W - M, 32, { align: "right" });
+  }
+
+  setDraw(RULE); doc.setLineWidth(0.3); doc.line(M, 38, W - M, 38);
+
+  /* Título */
+  doc.setFont("times", "bold"); doc.setFontSize(20); setText(INK);
+  doc.text("RECIBO OFICIAL DE PAGO DE ALQUILER", W / 2, 52, { align: "center", charSpace: 0.5 });
+  setFill(GOLD); doc.rect(W / 2 - 14, 56.5, 28, 0.9, "F");
+  doc.setFont("helvetica", "normal"); doc.setFontSize(8); setText(GRAY);
+  doc.text("Constancia de pago de renta mensual", W / 2, 63, { align: "center", charSpace: 0.3 });
+
+  /* Panel del importe */
+  const py = 71, ph = 34;
+  setFill(PANEL); setDraw(RULE); doc.setLineWidth(0.25);
+  doc.roundedRect(M, py, CW, ph, 2, 2, "FD");
+  setFill(GOLD); doc.rect(M, py + 3, 1.1, ph - 6, "F");
+
+  doc.setFont("helvetica", "normal"); doc.setFontSize(7); setText(GRAY);
+  doc.text("IMPORTE PAGADO", M + 8, py + 9, { charSpace: 0.8 });
+  doc.setFont("times", "bold"); doc.setFontSize(29); setText(INK);
+  doc.text(rcpMonto(data.monto), M + 8, py + 21);
+  doc.setFont("helvetica", "italic"); doc.setFontSize(7.6); setText(GRAY);
+  const letras = doc.splitTextToSize("Son: " + rcpMontoEnLetras(data.monto), 112);
+  doc.text(letras, M + 8, py + 27.2);
+
+  /* Estado PAGADO */
+  const bx = W - M - 42, by = py + 8;
+  doc.setFont("helvetica", "normal"); doc.setFontSize(6.8); setText(GRAY);
+  doc.text("ESTADO DEL PAGO", bx + 21, by - 1.2, { align: "center", charSpace: 0.6 });
+  setFill([232, 245, 239]); setDraw(GREEN); doc.setLineWidth(0.6);
+  doc.roundedRect(bx, by + 1.5, 38, 14, 2, 2, "FD");
+  setFill(GREEN); doc.circle(bx + 7.5, by + 8.5, 1.5, "F");
+  doc.setFont("helvetica", "bold"); doc.setFontSize(13); setText(GREEN);
+  doc.text("PAGADO", bx + 12.5, by + 12.1, { charSpace: 1 });
+
+  /* Utilidades de cuadrícula */
+  let y = py + ph + 12;
+  const section = (title) => {
+    doc.setFont("helvetica", "bold"); doc.setFontSize(7.6); setText(GOLD);
+    doc.text(title, M, y, { charSpace: 1 });
+    setDraw(RULE); doc.setLineWidth(0.3);
+    doc.line(M, y + 2.2, W - M, y + 2.2);
+    y += 9;
+  };
+  const field = (label, value, x, width) => {
+    doc.setFont("helvetica", "normal"); doc.setFontSize(6.8); setText(GRAY);
+    doc.text(label.toUpperCase(), x, y, { charSpace: 0.6 });
+    doc.setFont("helvetica", "bold"); doc.setFontSize(10.2); setText(INK);
+    const lines = doc.splitTextToSize(String(value), width);
+    doc.text(lines, x, y + 5.2);
+    return 5.2 + lines.length * 4.6;
+  };
+  const rowFull = (label, value) => { y += field(label, value, M, CW) + 4.5; };
+  const rowDouble = (l1, v1, l2, v2) => {
+    const half = CW / 2 - 4;
+    const a = field(l1, v1, M, half);
+    const b = field(l2, v2, M + CW / 2 + 4, half);
+    y += Math.max(a, b) + 4.5;
+  };
+
+  section("INQUILINO E INMUEBLE");
+  rowFull("Recibimos de (inquilino)", data.inquilino);
+  rowDouble("Apartamento / departamento", data.aptId + "  ·  " + data.aptNombre,
+            "Unidad", data.unidad || "—");
+  rowFull("Dirección del inmueble", data.direccion);
+
+  y += 2;
+  section("DETALLE DEL PAGO");
+  rowFull("Concepto del pago", data.concepto);
+  rowDouble("Período de alquiler", data.periodo, "Método de pago", data.metodo);
+  rowDouble("Fecha del pago", rcpFechaLarga(data.fecha),
+            "Hora del pago", rcpHora12(data.hora));
+  if (data.notas) rowFull("Observaciones", data.notas);
+
+  /* Firma y sello */
+  const sy = Math.max(y + 14, 232);
+  doc.setFont("times", "italic"); doc.setFontSize(27); setText(INK);
+  doc.text(RCP_OWNER, M + 4, sy);
+  setDraw(INK); doc.setLineWidth(0.4); doc.line(M, sy + 3, M + 78, sy + 3);
+  doc.setFont("helvetica", "bold"); doc.setFontSize(8.4); setText(INK);
+  doc.text(RCP_OWNER.toUpperCase(), M, sy + 8.2, { charSpace: 0.5 });
+  doc.setFont("helvetica", "normal"); doc.setFontSize(7.4); setText(GRAY);
+  doc.text("Propietario  ·  Emisor del recibo", M, sy + 12.6);
+
+  const cx = W - M - 20, cy = sy - 2, r = 17;
+  setDraw(GOLD); doc.setLineWidth(0.9); doc.circle(cx, cy, r, "S");
+  doc.setLineWidth(0.3); doc.circle(cx, cy, r - 2.2, "S");
+  doc.setFont("helvetica", "bold"); doc.setFontSize(5.6); setText(GOLD);
+  doc.text("RECIBO OFICIAL", cx, cy - 5.2, { align: "center", charSpace: 0.5 });
+  doc.setFont("times", "bold"); doc.setFontSize(13);
+  doc.text("PAGADO", cx, cy + 1.6, { align: "center", charSpace: 0.4 });
+  doc.setFont("helvetica", "normal"); doc.setFontSize(6.4);
+  doc.text(rcpFechaCorta(data.fecha), cx, cy + 6.4, { align: "center" });
+
+  /* Pie */
+  setDraw(RULE); doc.setLineWidth(0.3); doc.line(M, 270, W - M, 270);
+  doc.setFont("helvetica", "normal"); doc.setFontSize(7); setText(GRAY);
+  const legal = doc.splitTextToSize(
+    "Este recibo certifica que el importe indicado fue recibido por el propietario por concepto de alquiler. " +
+    "Documento emitido electrónicamente; el número de recibo es único y está registrado en el sistema. " +
+    "Conserve este documento como constancia de pago.", CW);
+  doc.text(legal, W / 2, 275.5, { align: "center" });
+  doc.setFont("helvetica", "bold"); doc.setFontSize(7); setText(INK);
+  doc.text(data.numero + "  ·  Contrato " + data.aptId, M, 286);
+  doc.setFont("helvetica", "normal"); setText(GRAY);
+  doc.text("Página 1 de 1", W - M, 286, { align: "right" });
+
+  setFill(INK); doc.rect(0, H - 4, W, 4, "F");
+  return doc;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   RECIBOS — INTERFAZ (página, vista previa, datos faltantes)
+   ═══════════════════════════════════════════════════════════════════════ */
+let RCP_SCHEMA_OK = null;                 // ¿existen numero_recibo y hora_pago en la BD?
+let RCP_CUR = null;                       // recibo abierto en la vista previa
+let RCP_FILTRO = { q: "", apt: "", anio: "", mes: "" };
+let RCP_PEND_ID = null;                   // pago al que se le está pidiendo un dato
+
+const rcpEsc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+async function rcpProbe() {
+  try {
+    const { error } = await _sb.from("pagos").select("numero_recibo,hora_pago").limit(1);
+    RCP_SCHEMA_OK = !error;
+  } catch (e) { RCP_SCHEMA_OK = false; }
+  const pg = document.getElementById("page-recibos");
+  if (pg && pg.classList.contains("active")) renderRecibos();
+  return RCP_SCHEMA_OK;
+}
+
+/* ── Datos de un pago → datos del recibo (sin inventar nada) ─────────── */
+function rcpNombres(c) {
+  return String((c && c.tenant) || "")
+    .replace(/\\n/g, "\n").split("\n")
+    .map((s) => s.replace(/^\s*&\s*/, "").trim()).filter(Boolean);
+}
+function rcpIso(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+function rcpPeriodo(p) {
+  const m = Number(p.mesDb);
+  return m >= 1 && m <= 12 ? MONTHS_ES_LONG[m - 1] + " " + p.año : MONTHS_ES_LONG[p.mes] + " " + p.año;
+}
+function rcpMetodo(m) {
+  return ({ transferencia: "Transferencia bancaria", efectivo: "Efectivo", cheque: "Cheque" })[m] || m;
+}
+
+function rcpDatos(p) {
+  const c = CONTRATOS.find((x) => x.id === p.contratoId);
+  const falta = [];
+  const nombres = rcpNombres(c);
+  if (!c) falta.push("Contrato " + p.contratoId + " no encontrado o inactivo");
+  else {
+    if (!nombres.length) falta.push("Nombre del inquilino");
+    if (!c.address) falta.push("Dirección del inmueble");
+    if (!c.aptNombre) falta.push("Identificación del apartamento");
+  }
+  if (!(p.monto > 0)) falta.push("Importe pagado");
+  if (!p.recibo) falta.push("Número de recibo");
+  if (!p.hora) falta.push("Hora exacta del pago");
+  if (falta.length) return { falta, data: null, c };
+  const periodo = rcpPeriodo(p);
+  let emitido = "";
+  if (p.creado) {
+    const d = new Date(p.creado);
+    if (!isNaN(d)) emitido = rcpFechaCorta(rcpIso(d)) + " " + rcpHora12(pad(d.getHours()) + ":" + pad(d.getMinutes()));
+  }
+  return {
+    falta, c,
+    data: {
+      numero: p.recibo, inquilino: nombres.join(" y "),
+      aptId: c.id, aptNombre: c.aptNombre, unidad: c.apt || "",
+      direccion: c.address, monto: p.monto,
+      fecha: rcpIso(p.fechaPago), hora: p.hora, periodo,
+      concepto: "Pago de alquiler mensual — período " + periodo,
+      metodo: rcpMetodo(p.metodo), notas: p.notas || "", emitido,
+    },
+  };
+}
+
+function rcpNombreArchivo(d) { return "Recibo_" + d.numero + "_" + d.aptId + ".pdf"; }
+function rcpHacerPDF(d) { return rcpBuildPDF(window.jspdf.jsPDF, d); }
+
+/* ── Abrir / descargar ───────────────────────────────────────────────── */
+function rcpBuscar(id) { return PAGOS_HISTORICOS.find((x) => String(x.id) === String(id)); }
+
+function rcpAbrir(id) {
+  const p = rcpBuscar(id); if (!p) return;
+  if (!window.jspdf) { showToastMsg("⚠ No se cargó el generador de PDF. Revisa tu conexión.", true); return; }
+  const r = rcpDatos(p);
+  if (r.falta.length) return rcpPedirDatos(p, r.falta);
+  const doc = rcpHacerPDF(r.data);
+  const url = URL.createObjectURL(doc.output("blob"));
+  if (RCP_CUR) URL.revokeObjectURL(RCP_CUR.url);
+  RCP_CUR = { doc, url, name: rcpNombreArchivo(r.data), numero: r.data.numero };
+  document.getElementById("rcp-prev-title").textContent = "Recibo " + r.data.numero;
+  document.getElementById("rcp-prev-frame").src = url + "#toolbar=0&navpanes=0&view=FitH";
+  document.getElementById("rcp-prev-overlay").classList.add("open");
+}
+
+function rcpDescargar(id) {
+  const p = rcpBuscar(id); if (!p) return;
+  if (!window.jspdf) { showToastMsg("⚠ No se cargó el generador de PDF.", true); return; }
+  const r = rcpDatos(p);
+  if (r.falta.length) return rcpPedirDatos(p, r.falta);
+  rcpHacerPDF(r.data).save(rcpNombreArchivo(r.data));
+  showToastMsg("Recibo " + r.data.numero + " descargado");
+}
+function rcpDescargarActual() { if (RCP_CUR) { RCP_CUR.doc.save(RCP_CUR.name); showToastMsg("Recibo " + RCP_CUR.numero + " descargado"); } }
+function rcpImprimirActual() {
+  if (!RCP_CUR) return;
+  try { const f = document.getElementById("rcp-prev-frame"); f.contentWindow.focus(); f.contentWindow.print(); }
+  catch (e) { window.open(RCP_CUR.url, "_blank"); }
+}
+function rcpCerrarPrev() {
+  document.getElementById("rcp-prev-overlay").classList.remove("open");
+  document.getElementById("rcp-prev-frame").src = "about:blank";
+  if (RCP_CUR) { URL.revokeObjectURL(RCP_CUR.url); RCP_CUR = null; }
+}
+function rcpCerrarFuera(e, id) {
+  if (e.target.id !== id) return;
+  if (id === "rcp-prev-overlay") rcpCerrarPrev(); else document.getElementById(id).classList.remove("open");
+}
+
+/* Recibo del pago recién registrado (se abre solo al confirmar un pago) */
+function rcpAbrirPeriodo(contratoId, mesJs, anio) {
+  if (RCP_SCHEMA_OK === false) return;
+  const p = PAGOS_HISTORICOS.find((x) => x.contratoId === contratoId && Number(x.mesDb) === mesJs + 1 && x.año === anio);
+  if (p) rcpAbrir(p.id);
+}
+
+/* ── Datos faltantes: se piden antes de generar ──────────────────────── */
+function rcpPedirDatos(p, falta) {
+  RCP_PEND_ID = p.id;
+  const soloHora = falta.length === 1 && falta[0] === "Hora exacta del pago";
+  const sinMig = !p.recibo;
+  document.getElementById("rcp-miss-list").innerHTML = falta.map((f) => "<li>" + rcpEsc(f) + "</li>").join("");
+  document.getElementById("rcp-miss-hora-wrap").style.display = falta.includes("Hora exacta del pago") && !sinMig ? "block" : "none";
+  document.getElementById("rcp-miss-hint").textContent = sinMig
+    ? "Primero ejecuta recibos_migracion.sql en Supabase (SQL Editor). Eso asigna el número único a cada recibo."
+    : soloHora ? "Indica la hora exacta en que se recibió este pago para poder emitir el recibo."
+    : "Completa estos datos en el contrato o en el pago antes de emitir el recibo.";
+  document.getElementById("rcp-miss-ok").style.display = soloHora ? "inline-block" : "none";
+  document.getElementById("rcp-miss-hora").value = "";
+  document.getElementById("rcp-miss-overlay").classList.add("open");
+}
+
+async function rcpGuardarHora() {
+  const hora = document.getElementById("rcp-miss-hora").value;
+  if (!hora) { showToastMsg("⚠ Indica la hora del pago", true); return; }
+  try {
+    await sbQuery(() => _sb.from("pagos").update({ hora_pago: hora }).eq("id", RCP_PEND_ID));
+  } catch (e) { showToastMsg("⚠ No se pudo guardar: " + e.message, true); return; }
+  const p = rcpBuscar(RCP_PEND_ID); if (p) p.hora = hora;
+  document.getElementById("rcp-miss-overlay").classList.remove("open");
+  renderRecibos();
+  rcpAbrir(RCP_PEND_ID);
+}
+
+/* ── Página: historial de recibos ────────────────────────────────────── */
+function rcpFiltrar() {
+  RCP_FILTRO.q = document.getElementById("rcp-f-q").value.trim().toLowerCase();
+  RCP_FILTRO.apt = document.getElementById("rcp-f-apt").value;
+  RCP_FILTRO.anio = document.getElementById("rcp-f-anio").value;
+  RCP_FILTRO.mes = document.getElementById("rcp-f-mes").value;
+  renderRecibos(true);
+}
+function rcpLimpiar() {
+  ["rcp-f-q", "rcp-f-apt", "rcp-f-anio", "rcp-f-mes"].forEach((i) => (document.getElementById(i).value = ""));
+  rcpFiltrar();
+}
+
+function renderRecibos(keepFilters) {
+  const body = document.getElementById("rcp-tbody");
+  if (!body) return;
+  const ban = document.getElementById("rcp-banner");
+  if (RCP_SCHEMA_OK === false) {
+    ban.style.display = "block";
+    ban.innerHTML = "<b>Falta preparar la base de datos.</b> Abre Supabase → SQL Editor y ejecuta el archivo <b>recibos_migracion.sql</b>. " +
+      "Mientras tanto no se pueden registrar pagos con hora ni emitir recibos.";
+  } else ban.style.display = "none";
+
+  const todos = [...PAGOS_HISTORICOS].sort((a, b) => b.fechaPago - a.fechaPago || String(b.hora).localeCompare(String(a.hora)));
+
+  if (!keepFilters) {
+    const selApt = document.getElementById("rcp-f-apt");
+    selApt.innerHTML = '<option value="">Todos los apartamentos</option>' +
+      CONTRATOS.map((c) => `<option value="${rcpEsc(c.id)}">${rcpEsc(c.id)} — ${rcpEsc(c.aptNombre)}</option>`).join("");
+    selApt.value = RCP_FILTRO.apt;
+    const anios = [...new Set(todos.map((p) => p.fechaPago.getFullYear()))].sort((a, b) => b - a);
+    const selAnio = document.getElementById("rcp-f-anio");
+    selAnio.innerHTML = '<option value="">Todos los años</option>' + anios.map((a) => `<option value="${a}">${a}</option>`).join("");
+    selAnio.value = RCP_FILTRO.anio;
+    const selMes = document.getElementById("rcp-f-mes");
+    selMes.innerHTML = '<option value="">Todos los meses</option>' + MONTHS_ES_LONG.map((m, i) => `<option value="${i}">${m}</option>`).join("");
+    selMes.value = RCP_FILTRO.mes;
+  }
+
+  const f = RCP_FILTRO;
+  const lista = todos.filter((p) => {
+    const c = CONTRATOS.find((x) => x.id === p.contratoId);
+    if (f.apt && p.contratoId !== f.apt) return false;
+    if (f.anio && String(p.fechaPago.getFullYear()) !== f.anio) return false;
+    if (f.mes !== "" && String(p.fechaPago.getMonth()) !== f.mes) return false;
+    if (f.q) {
+      const hay = [p.recibo, p.contratoId, rcpNombres(c).join(" "), c && c.aptNombre].join(" ").toLowerCase();
+      if (!hay.includes(f.q)) return false;
+    }
+    return true;
+  });
+
+  const total = lista.reduce((s, p) => s + p.monto, 0);
+  const conNum = todos.filter((p) => p.recibo).length;
+  document.getElementById("rcp-count").textContent = todos.length + (todos.length === 1 ? " pago registrado" : " pagos registrados");
+  document.getElementById("rcp-kpis").innerHTML = `
+    <div class="kpi-card"><span class="kpi-label">Recibos Emitidos</span><span class="kpi-num gold">${conNum}</span><span class="kpi-meta">uno por cada pago recibido</span></div>
+    <div class="kpi-card"><span class="kpi-label">Total en Recibos</span><span class="kpi-num em">${cur(todos.reduce((s, p) => s + p.monto, 0))}</span><span class="kpi-meta">suma de todos los pagos</span></div>
+    <div class="kpi-card"><span class="kpi-label">Mostrando</span><span class="kpi-num">${lista.length}</span><span class="kpi-meta">${cur(total)} con los filtros actuales</span></div>`;
+
+  if (!lista.length) {
+    body.innerHTML = `<tr><td colspan="8"><div class="rcp-empty">${todos.length
+      ? "Ningún recibo coincide con los filtros."
+      : "Aún no hay pagos registrados.<br>Cada pago que registres en <b>Finanzas → Registrar Pago</b> genera su recibo aquí automáticamente."}</div></td></tr>`;
+    return;
+  }
+
+  let html = "", grupo = "";
+  const porGrupo = {};
+  lista.forEach((p) => {
+    const g = MONTHS_ES_LONG[p.fechaPago.getMonth()] + " " + p.fechaPago.getFullYear();
+    (porGrupo[g] = porGrupo[g] || []).push(p);
+  });
+  Object.keys(porGrupo).forEach((g) => {
+    const arr = porGrupo[g];
+    html += `<tr class="rcp-grp"><td colspan="8">${rcpEsc(g.toUpperCase())} &nbsp;·&nbsp; ${arr.length} ${arr.length === 1 ? "recibo" : "recibos"} &nbsp;·&nbsp; ${cur(arr.reduce((s, p) => s + p.monto, 0))}</td></tr>`;
+    arr.forEach((p) => {
+      const c = CONTRATOS.find((x) => x.id === p.contratoId);
+      const r = rcpDatos(p);
+      const hora = p.hora ? rcpHora12(p.hora) : '<span class="rcp-warn">Sin hora</span>';
+      const acc = r.falta.length
+        ? `<button class="td-btn" onclick="rcpAbrir('${rcpEsc(p.id)}')">Completar datos</button>`
+        : `<button class="td-btn" onclick="rcpAbrir('${rcpEsc(p.id)}')">Ver</button> <button class="td-btn" onclick="rcpDescargar('${rcpEsc(p.id)}')">PDF</button>`;
+      html += `<tr>
+        <td><span class="rcp-num">${rcpEsc(p.recibo || "—")}</span></td>
+        <td><span class="td-name">${rcpEsc(rcpNombres(c)[0] || p.contratoId)}</span></td>
+        <td><span class="td-apt">${rcpEsc(p.contratoId)}</span> <span class="rcp-sub">${rcpEsc(c ? c.aptNombre : "")}</span></td>
+        <td class="rcp-sub">${rcpEsc(rcpPeriodo(p))}</td>
+        <td class="rcp-sub">${rcpEsc(rcpMetodo(p.metodo))}</td>
+        <td class="rcp-sub">${rcpEsc(fmt(p.fechaPago))} · ${hora}</td>
+        <td><span class="td-monto">${cur(p.monto)}</span></td>
+        <td style="white-space:nowrap">${acc}</td></tr>`;
+    });
+  });
+  body.innerHTML = html;
+}
+
+/* ── Enganches con la app existente ──────────────────────────────────── */
+(function () {
+  const _open = window.openModal;
+  window.openModal = function () {
+    _open.apply(this, arguments);
+    const h = document.getElementById("f-hora");
+    if (h) { const n = new Date(); h.value = pad(n.getHours()) + ":" + pad(n.getMinutes()); }
+  };
+  rcpProbe();
+})();
+
     </script>
   </body>
 </html>
