@@ -2755,7 +2755,7 @@
           </div>
           <div>
             <span class="sb-brand">Onyx</span>
-            <span class="sb-tagline">Arelis Mateo Jiménez — v2.0</span>
+            <span class="sb-tagline">Gestión de Alquileres — v2.0</span>
           </div>
         </div>
       </div>
@@ -2850,8 +2850,8 @@
         </div>
       </div>
       <div class="sb-footer">
-        <span class="sb-owner">Arelis Mateo Jiménez</span>
-        <span class="sb-location">Cumbres del Paraíso · Bayona · SDO</span>
+        <span class="sb-owner">GESTIÓN APARTAMENTOS CUMBRE DEL PARAÍSO</span>
+        <span class="sb-location">Calle Trinitarias, Bloques 4 y 5.</span>
         <div class="live-pill">
           <span class="live-dot"></span
           ><span class="live-label">Sistema activo</span>
@@ -5836,7 +5836,7 @@
           .join("");
 
         const html = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
-          <title>Onyx Realty — Reporte ${MONTHS_ES_LONG[mes]} ${año}</title>
+          <title>Gestión Apartamentos Cumbre del Paraíso — Reporte ${MONTHS_ES_LONG[mes]} ${año}</title>
           <style>
             *{margin:0;padding:0;box-sizing:border-box}
             body{font-family:'Segoe UI',Arial,sans-serif;color:#1a1a2e;padding:32px;font-size:12px}
@@ -5855,8 +5855,8 @@
             .footer{margin-top:24px;font-size:9px;color:#aaa;text-align:right;padding-top:12px;border-top:1px solid #eee}
             @media print{body{padding:20px}@page{margin:1.5cm}}
           </style></head><body>
-          <h1>Onyx Realty</h1>
-          <div class="sub">Reporte Financiero — ${MONTHS_ES_LONG[mes]} ${año} · Arelis Mateo Jiménez</div>
+          <h1>Gestión Apartamentos Cumbre del Paraíso</h1>
+          <div class="sub">Reporte Financiero — ${MONTHS_ES_LONG[mes]} ${año} · GESTIÓN APARTAMENTOS CUMBRE DEL PARAÍSO · Calle Trinitarias, Bloques 4 y 5.</div>
           <div class="kpis">
             <div class="kpi"><span class="kpi-label">Ingresos Esperados / Mes</span><span class="kpi-num gold">RD$${Number(totalMonthly).toLocaleString("es-DO")}</span></div>
             <div class="kpi"><span class="kpi-label">Cobrado Este Mes</span><span class="kpi-num em">RD$${Number(ingresosEste).toLocaleString("es-DO")}</span></div>
@@ -6102,7 +6102,9 @@
 /* ═══════════════════════════════════════════════════════════════════════
    RECIBOS — NÚCLEO (funciones puras + generador de PDF A4)
    ═══════════════════════════════════════════════════════════════════════ */
-const RCP_OWNER = "Francis Mateo";
+const RCP_ENTIDAD = "GESTIÓN APARTAMENTOS CUMBRE DEL PARAÍSO";
+const RCP_DIRECCION = "Calle Trinitarias, Bloques 4 y 5.";
+const RCP_ARCHIVO = {};   // contratos inactivos (inquilinos anteriores) para recibos históricos
 const RCP_MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 
 /* ── Número a letras (pesos dominicanos) ─────────────────────────────── */
@@ -6169,149 +6171,232 @@ function rcpBuildPDF(JsPDF, data) {
   const doc = new JsPDF({ unit: "mm", format: "a4", orientation: "portrait" });
   doc.setProperties({
     title: "Recibo " + data.numero,
-    subject: "Recibo oficial de pago de alquiler",
-    author: RCP_OWNER,
-    creator: "Sistema de Gestión Inmobiliaria",
+    subject: "Recibo de pago de alquiler",
+    author: RCP_ENTIDAD,
+    creator: RCP_ENTIDAD,
   });
 
-  const W = 210, H = 297, M = 18, CW = W - 2 * M;
-  const INK = [27, 31, 42], GOLD = [176, 125, 52], GRAY = [112, 118, 128],
-        RULE = [222, 225, 230], PANEL = [247, 248, 250], GREEN = [20, 128, 88];
+  const W = 210, H = 297, M = 16, CW = W - 2 * M;
+  const INK = [24, 32, 51], NAVY = [27, 42, 74], GOLD = [160, 120, 55],
+        GRAY = [104, 112, 124], RULE = [208, 213, 222], PANEL = [246, 247, 250],
+        GREEN = [20, 128, 88], AMBER = [176, 100, 14], STAMP = [31, 58, 122];
   const setFill = (c) => doc.setFillColor(c[0], c[1], c[2]);
   const setDraw = (c) => doc.setDrawColor(c[0], c[1], c[2]);
   const setText = (c) => doc.setTextColor(c[0], c[1], c[2]);
 
-  /* Barra superior */
-  setFill(INK); doc.rect(0, 0, W, 7, "F");
-  setFill(GOLD); doc.rect(0, 7, W, 0.9, "F");
+  const saldo = data.renta && data.monto < data.renta - 0.005 ? data.renta - data.monto : 0;
 
-  /* Encabezado: monograma + marca */
-  setFill(INK); doc.roundedRect(M, 17, 15, 15, 1.6, 1.6, "F");
-  setDraw(GOLD); doc.setLineWidth(0.35); doc.roundedRect(M + 1.2, 18.2, 12.6, 12.6, 1, 1, "S");
-  doc.setFont("times", "bold"); doc.setFontSize(13); setText([226, 168, 90]);
-  doc.text("FM", M + 7.5, 26.6, { align: "center" });
+  /* ── Franja superior ───────────────────────────────────────────────── */
+  setFill(NAVY); doc.rect(0, 0, W, 4, "F");
+  setFill(GOLD); doc.rect(0, 4, W, 0.7, "F");
 
-  doc.setFont("helvetica", "bold"); doc.setFontSize(13); setText(INK);
-  doc.text("FRANCIS MATEO", M + 19, 23.2, { charSpace: 0.9 });
-  doc.setFont("helvetica", "normal"); doc.setFontSize(7.2); setText(GRAY);
-  doc.text("GESTIÓN INMOBILIARIA  ·  ADMINISTRACIÓN DE ALQUILERES", M + 19, 28.4, { charSpace: 0.45 });
+  /* ── Encabezado institucional ──────────────────────────────────────── */
+  const ex = M, ey = 12, es = 17;
+  setFill(NAVY); doc.roundedRect(ex, ey, es, es, 1.6, 1.6, "F");
+  setFill([236, 238, 244]); doc.triangle(ex + 2.6, ey + 12.8, ex + 8.2, ey + 4.2, ex + 13.8, ey + 12.8, "F");
+  setFill(GOLD); doc.triangle(ex + 8.4, ey + 12.8, ex + 11.9, ey + 7.6, ex + 15.4, ey + 12.8, "F");
+  setDraw(GOLD); doc.setLineWidth(0.35); doc.line(ex + 2.6, ey + 14.4, ex + 15.4, ey + 14.4);
 
-  /* Número de recibo (derecha) */
-  doc.setFont("helvetica", "normal"); doc.setFontSize(7); setText(GRAY);
-  doc.text("RECIBO N.º", W - M, 20.5, { align: "right", charSpace: 0.8 });
-  doc.setFont("helvetica", "bold"); doc.setFontSize(13); setText(INK);
-  doc.text(data.numero, W - M, 27, { align: "right" });
-  if (data.emitido) {
-    doc.setFont("helvetica", "normal"); doc.setFontSize(7.2); setText(GRAY);
-    doc.text("Emitido: " + data.emitido, W - M, 32, { align: "right" });
-  }
+  const tx = ex + es + 5;
+  const maxNameW = W - M - 54 - tx;
+  doc.setFont("helvetica", "bold");
+  let fs = 12.5;
+  const nameW = (s) => { doc.setFontSize(s); return doc.getTextWidth(RCP_ENTIDAD) + 0.25 * (RCP_ENTIDAD.length - 1); };
+  while (fs > 8.5 && nameW(fs) > maxNameW) fs -= 0.25;
+  doc.setFontSize(fs); setText(NAVY);
+  doc.text(RCP_ENTIDAD, tx, 20.2, { charSpace: 0.25 });
+  setFill(GOLD); doc.rect(tx, 22.6, 14, 0.6, "F");
+  doc.setFont("helvetica", "normal"); doc.setFontSize(8.4); setText(INK);
+  doc.text(RCP_DIRECCION, tx, 27.6);
+  doc.setFontSize(7); setText(GRAY);
+  doc.text("ADMINISTRACIÓN DE ALQUILERES", tx, 32, { charSpace: 0.6 });
 
-  setDraw(RULE); doc.setLineWidth(0.3); doc.line(M, 38, W - M, 38);
+  /* Caja del número de recibo */
+  const bw = 50, bx = W - M - bw, by = 12, bh = 20;
+  setFill(PANEL); setDraw(RULE); doc.setLineWidth(0.25); doc.rect(bx, by, bw, bh, "FD");
+  setFill(NAVY); doc.rect(bx, by, bw, 6, "F");
+  doc.setFont("helvetica", "bold"); doc.setFontSize(6.6); setText([255, 255, 255]);
+  doc.text("RECIBO N.º", bx + bw / 2, by + 4.1, { align: "center", charSpace: 0.9 });
+  doc.setFont("helvetica", "bold"); doc.setFontSize(12.5); setText(INK);
+  doc.text(data.numero, bx + bw / 2, by + 14.6, { align: "center" });
 
-  /* Título */
-  doc.setFont("times", "bold"); doc.setFontSize(20); setText(INK);
-  doc.text("RECIBO OFICIAL DE PAGO DE ALQUILER", W / 2, 52, { align: "center", charSpace: 0.5 });
-  setFill(GOLD); doc.rect(W / 2 - 14, 56.5, 28, 0.9, "F");
+  setDraw(NAVY); doc.setLineWidth(0.6); doc.line(M, 39, W - M, 39);
+  setDraw(GOLD); doc.setLineWidth(0.2); doc.line(M, 40.2, W - M, 40.2);
+
+  /* ── Título y estado ───────────────────────────────────────────────── */
+  doc.setFont("helvetica", "bold"); doc.setFontSize(14.5); setText(INK);
+  doc.text("RECIBO DE PAGO DE ALQUILER", M, 51, { charSpace: 0.4 });
   doc.setFont("helvetica", "normal"); doc.setFontSize(8); setText(GRAY);
-  doc.text("Constancia de pago de renta mensual", W / 2, 63, { align: "center", charSpace: 0.3 });
+  doc.text("Constancia de pago de renta mensual", M, 56);
 
-  /* Panel del importe */
-  const py = 71, ph = 34;
-  setFill(PANEL); setDraw(RULE); doc.setLineWidth(0.25);
-  doc.roundedRect(M, py, CW, ph, 2, 2, "FD");
-  setFill(GOLD); doc.rect(M, py + 3, 1.1, ph - 6, "F");
+  const estado = saldo > 0 ? "PAGO PARCIAL" : "PAGADO";
+  const ecol = saldo > 0 ? AMBER : GREEN;
+  const ew = 40;
+  setFill(saldo > 0 ? [253, 243, 228] : [232, 245, 239]); setDraw(ecol); doc.setLineWidth(0.5);
+  doc.roundedRect(W - M - ew, 45, ew, 9.5, 1.6, 1.6, "FD");
+  doc.setFont("helvetica", "bold"); doc.setFontSize(8.8); setText(ecol);
+  doc.text(estado, W - M - ew / 2, 51.1, { align: "center", charSpace: 0.5 });
 
-  doc.setFont("helvetica", "normal"); doc.setFontSize(7); setText(GRAY);
-  doc.text("IMPORTE PAGADO", M + 8, py + 9, { charSpace: 0.8 });
-  doc.setFont("times", "bold"); doc.setFontSize(29); setText(INK);
-  doc.text(rcpMonto(data.monto), M + 8, py + 21);
-  doc.setFont("helvetica", "italic"); doc.setFontSize(7.6); setText(GRAY);
-  const letras = doc.splitTextToSize("Son: " + rcpMontoEnLetras(data.monto), 112);
-  doc.text(letras, M + 8, py + 27.2);
-
-  /* Estado PAGADO */
-  const bx = W - M - 42, by = py + 8;
-  doc.setFont("helvetica", "normal"); doc.setFontSize(6.8); setText(GRAY);
-  doc.text("ESTADO DEL PAGO", bx + 21, by - 1.2, { align: "center", charSpace: 0.6 });
-  setFill([232, 245, 239]); setDraw(GREEN); doc.setLineWidth(0.6);
-  doc.roundedRect(bx, by + 1.5, 38, 14, 2, 2, "FD");
-  setFill(GREEN); doc.circle(bx + 7.5, by + 8.5, 1.5, "F");
-  doc.setFont("helvetica", "bold"); doc.setFontSize(13); setText(GREEN);
-  doc.text("PAGADO", bx + 12.5, by + 12.1, { charSpace: 1 });
-
-  /* Utilidades de cuadrícula */
-  let y = py + ph + 12;
+  /* ── Utilidades de tabla ───────────────────────────────────────────── */
+  let y = 61;
   const section = (title) => {
     doc.setFont("helvetica", "bold"); doc.setFontSize(7.6); setText(GOLD);
     doc.text(title, M, y, { charSpace: 1 });
-    setDraw(RULE); doc.setLineWidth(0.3);
-    doc.line(M, y + 2.2, W - M, y + 2.2);
-    y += 9;
+    setDraw(RULE); doc.setLineWidth(0.3); doc.line(M, y + 2.2, W - M, y + 2.2);
+    y += 5.2;
   };
-  const field = (label, value, x, width) => {
-    doc.setFont("helvetica", "normal"); doc.setFontSize(6.8); setText(GRAY);
-    doc.text(label.toUpperCase(), x, y, { charSpace: 0.6 });
-    doc.setFont("helvetica", "bold"); doc.setFontSize(10.2); setText(INK);
-    const lines = doc.splitTextToSize(String(value), width);
-    doc.text(lines, x, y + 5.2);
-    return 5.2 + lines.length * 4.6;
-  };
-  const rowFull = (label, value) => { y += field(label, value, M, CW) + 4.5; };
-  const rowDouble = (l1, v1, l2, v2) => {
-    const half = CW / 2 - 4;
-    const a = field(l1, v1, M, half);
-    const b = field(l2, v2, M + CW / 2 + 4, half);
-    y += Math.max(a, b) + 4.5;
+  /* cells: [{ l: etiqueta, v: valor, w: fracción del ancho }] — celdas contiguas, misma altura */
+  const row = (cells, fill) => {
+    const prepared = cells.map((c) => {
+      const w = CW * c.w;
+      doc.setFont("helvetica", "bold"); doc.setFontSize(9.6);
+      const lines = doc.splitTextToSize(String(c.v), w - 7);
+      return { ...c, w, lines };
+    });
+    const h = 9.4 + (Math.max(...prepared.map((c) => c.lines.length)) - 1) * 4.3 + 3;
+    let x = M;
+    prepared.forEach((c) => {
+      if (fill) setFill(PANEL); else setFill([255, 255, 255]);
+      setDraw(RULE); doc.setLineWidth(0.25); doc.rect(x, y, c.w, h, "FD");
+      doc.setFont("helvetica", "normal"); doc.setFontSize(6.3); setText(GRAY);
+      doc.text(c.l.toUpperCase(), x + 3.5, y + 4.4, { charSpace: 0.55 });
+      doc.setFont("helvetica", "bold"); doc.setFontSize(9.6); setText(INK);
+      doc.text(c.lines, x + 3.5, y + 9.2);
+      x += c.w;
+    });
+    y += h;
   };
 
-  section("INQUILINO E INMUEBLE");
-  rowFull("Recibimos de (inquilino)", data.inquilino);
-  rowDouble("Apartamento / departamento", data.aptId + "  ·  " + data.aptNombre,
-            "Unidad", data.unidad || "—");
-  rowFull("Dirección del inmueble", data.direccion);
+  /* ── Fechas ────────────────────────────────────────────────────────── */
+  row([
+    { l: "Fecha de emisión", v: data.emitido || rcpFechaCorta(data.fecha), w: 1 / 3 },
+    { l: "Fecha del pago", v: rcpFechaLarga(data.fecha), w: 1 / 3 },
+    { l: "Hora del pago", v: rcpHora12(data.hora), w: 1 / 3 },
+  ], true);
 
-  y += 2;
+  /* ── Arrendatario e inmueble ───────────────────────────────────────── */
+  y += 6;
+  section("DATOS DEL ARRENDATARIO");
+  row([{ l: "Recibimos de (arrendatario)", v: data.inquilino, w: 1 }]);
+  row([
+    { l: "Apartamento", v: data.aptId + "  ·  " + data.aptNombre, w: 0.6 },
+    { l: "Unidad", v: data.unidad || "—", w: 0.4 },
+  ]);
+  row([{ l: "Dirección del inmueble", v: data.direccion, w: 1 }]);
+
+  /* ── Detalle del pago ──────────────────────────────────────────────── */
+  y += 6;
   section("DETALLE DEL PAGO");
-  rowFull("Concepto del pago", data.concepto);
-  rowDouble("Período de alquiler", data.periodo, "Método de pago", data.metodo);
-  rowDouble("Fecha del pago", rcpFechaLarga(data.fecha),
-            "Hora del pago", rcpHora12(data.hora));
-  if (data.notas) rowFull("Observaciones", data.notas);
+  row([{ l: "Concepto del pago", v: data.concepto, w: 1 }]);
+  row([
+    { l: "Período de alquiler", v: data.periodo, w: 0.5 },
+    { l: "Método de pago", v: data.metodo, w: 0.5 },
+  ]);
 
-  /* Firma y sello */
-  const sy = Math.max(y + 14, 232);
-  doc.setFont("times", "italic"); doc.setFontSize(27); setText(INK);
-  doc.text(RCP_OWNER, M + 4, sy);
-  setDraw(INK); doc.setLineWidth(0.4); doc.line(M, sy + 3, M + 78, sy + 3);
-  doc.setFont("helvetica", "bold"); doc.setFontSize(8.4); setText(INK);
-  doc.text(RCP_OWNER.toUpperCase(), M, sy + 8.2, { charSpace: 0.5 });
+  /* ── Importe ───────────────────────────────────────────────────────── */
+  y += 4;
+  const ph = 25;
+  setFill(PANEL); setDraw(RULE); doc.setLineWidth(0.25); doc.rect(M, y, CW, ph, "FD");
+  setFill(NAVY); doc.rect(M, y, 1.4, ph, "F");
+  const leftW = saldo > 0 ? CW * 0.64 : CW;
+  doc.setFont("helvetica", "normal"); doc.setFontSize(6.6); setText(GRAY);
+  doc.text("IMPORTE RECIBIDO", M + 7, y + 6.6, { charSpace: 0.8 });
+  doc.setFont("times", "bold"); doc.setFontSize(25); setText(INK);
+  doc.text(rcpMonto(data.monto), M + 7, y + 16.6);
+  doc.setFont("helvetica", "italic"); doc.setFontSize(7.2); setText(GRAY);
+  doc.text(doc.splitTextToSize("Son: " + rcpMontoEnLetras(data.monto), leftW - 12).slice(0, 2), M + 7, y + 21.4);
+  if (saldo > 0) {
+    const sx = M + leftW;
+    setDraw(RULE); doc.setLineWidth(0.3); doc.line(sx, y + 4, sx, y + ph - 4);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(6.6); setText(GRAY);
+    doc.text("SALDO PENDIENTE", sx + 7, y + 6.6, { charSpace: 0.8 });
+    doc.setFont("times", "bold"); doc.setFontSize(17); setText(AMBER);
+    doc.text(rcpMonto(saldo), sx + 7, y + 15.4);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(7); setText(GRAY);
+    doc.text("Alquiler mensual: " + rcpMonto(data.renta), sx + 7, y + 21.4);
+  }
+  y += ph;
+
+  /* ── Observaciones ─────────────────────────────────────────────────── */
+  if (data.notas) {
+    y += 5;
+    section("OBSERVACIONES");
+    doc.setFont("helvetica", "normal"); doc.setFontSize(8.8);
+    let obs = doc.splitTextToSize(String(data.notas), CW - 8);
+    if (obs.length > 2) { obs = obs.slice(0, 2); obs[1] = obs[1].replace(/\s*\S{0,3}$/, "") + "…"; }
+    const oh = 5 + obs.length * 4.3 + 2;
+    setFill([255, 255, 255]); setDraw(RULE); doc.setLineWidth(0.25); doc.rect(M, y, CW, oh, "FD");
+    setText(INK); doc.text(obs, M + 4, y + 5.6);
+    y += oh;
+  }
+
+  /* ── Validación administrativa y sello ─────────────────────────────── */
+  y = Math.max(y + 5, 220);
+  section("VALIDACIÓN ADMINISTRATIVA");
+  const vy = y, vh = 36;
+  setDraw(RULE); doc.setLineWidth(0.25); doc.rect(M, vy, 100, vh, "D");
+  doc.setFont("helvetica", "normal"); doc.setFontSize(6.3); setText(GRAY);
+  doc.text("FIRMA DEL RESPONSABLE", M + 5, vy + 5.2, { charSpace: 0.55 });
+  setDraw(INK); doc.setLineWidth(0.3); doc.line(M + 5, vy + 24, M + 95, vy + 24);
   doc.setFont("helvetica", "normal"); doc.setFontSize(7.4); setText(GRAY);
-  doc.text("Propietario  ·  Emisor del recibo", M, sy + 12.6);
+  doc.text("Responsable de administración", M + 5, vy + 28);
+  doc.text("Fecha de validación:", M + 5, vy + 34);
+  setDraw(RULE); doc.setLineWidth(0.3); doc.line(M + 34, vy + 34.4, M + 70, vy + 34.4);
 
-  const cx = W - M - 20, cy = sy - 2, r = 17;
-  setDraw(GOLD); doc.setLineWidth(0.9); doc.circle(cx, cy, r, "S");
-  doc.setLineWidth(0.3); doc.circle(cx, cy, r - 2.2, "S");
-  doc.setFont("helvetica", "bold"); doc.setFontSize(5.6); setText(GOLD);
-  doc.text("RECIBO OFICIAL", cx, cy - 5.2, { align: "center", charSpace: 0.5 });
-  doc.setFont("times", "bold"); doc.setFontSize(13);
-  doc.text("PAGADO", cx, cy + 1.6, { align: "center", charSpace: 0.4 });
-  doc.setFont("helvetica", "normal"); doc.setFontSize(6.4);
-  doc.text(rcpFechaCorta(data.fecha), cx, cy + 6.4, { align: "center" });
+  /* Sello administrativo (institucional, sin firma personal) */
+  const cx = W - M - 27, cy = vy + vh / 2, R = 17.4;
+  const arc = (txt, r, centerDeg, top, size) => {
+    doc.setFont("helvetica", "bold"); doc.setFontSize(size);
+    const gap = 0.18;
+    const ws = [...txt].map((ch) => doc.getTextWidth(ch));
+    const total = ws.reduce((a, b) => a + b, 0) + gap * (ws.length - 1);
+    let cum = 0;
+    [...txt].forEach((ch, i) => {
+      const mid = (cum + ws[i] / 2) / r - total / (2 * r);
+      cum += ws[i] + gap;
+      if (ch === " ") return;
+      if (top) {
+        const t = (centerDeg * Math.PI) / 180 + mid;
+        const px = cx + r * Math.sin(t), py = cy - r * Math.cos(t);
+        doc.text(ch, px - (ws[i] / 2) * Math.cos(t), py - (ws[i] / 2) * Math.sin(t), { angle: (-t * 180) / Math.PI });
+      } else {
+        const p = mid;
+        const px = cx + r * Math.sin(p), py = cy + r * Math.cos(p);
+        doc.text(ch, px - (ws[i] / 2) * Math.cos(p), py + (ws[i] / 2) * Math.sin(p), { angle: (p * 180) / Math.PI });
+      }
+    });
+  };
+  setDraw(STAMP); setText(STAMP);
+  doc.setLineWidth(0.8); doc.circle(cx, cy, R, "S");
+  doc.setLineWidth(0.25); doc.circle(cx, cy, R - 1.6, "S");
+  doc.circle(cx, cy, 10.4, "S");
+  arc(RCP_ENTIDAD, 12.3, 0, true, 4.5);
+  arc("SELLO ADMINISTRATIVO", 15.1, 0, false, 4.6);
+  setFill(STAMP);
+  [115, 245].forEach((a) => {
+    const t = (a * Math.PI) / 180;
+    doc.circle(cx + 13.7 * Math.sin(t), cy - 13.7 * Math.cos(t), 0.5, "F");
+  });
+  doc.triangle(cx - 5, cy + 1.6, cx - 1.4, cy - 5.4, cx + 2.2, cy + 1.6, "F");
+  doc.triangle(cx - 0.6, cy + 1.6, cx + 2.4, cy - 2.6, cx + 5.4, cy + 1.6, "F");
+  doc.setLineWidth(0.3); doc.line(cx - 6, cy + 3, cx + 6, cy + 3);
+  doc.setFont("helvetica", "bold"); doc.setFontSize(4.2);
+  doc.text("ADMINISTRACIÓN", cx, cy + 6.4, { align: "center", charSpace: 0.2 });
 
-  /* Pie */
-  setDraw(RULE); doc.setLineWidth(0.3); doc.line(M, 270, W - M, 270);
-  doc.setFont("helvetica", "normal"); doc.setFontSize(7); setText(GRAY);
+  /* ── Pie ───────────────────────────────────────────────────────────── */
+  setDraw(RULE); doc.setLineWidth(0.3); doc.line(M, 270.5, W - M, 270.5);
+  doc.setFont("helvetica", "normal"); doc.setFontSize(6.8); setText(GRAY);
   const legal = doc.splitTextToSize(
-    "Este recibo certifica que el importe indicado fue recibido por el propietario por concepto de alquiler. " +
-    "Documento emitido electrónicamente; el número de recibo es único y está registrado en el sistema. " +
-    "Conserve este documento como constancia de pago.", CW);
-  doc.text(legal, W / 2, 275.5, { align: "center" });
+    "Documento administrativo emitido electrónicamente. El número de recibo es único y queda registrado en el sistema. " +
+    "Conserve este documento como constancia de pago. El sello es de uso administrativo y no constituye una certificación oficial.", CW);
+  doc.text(legal, W / 2, 275.2, { align: "center" });
   doc.setFont("helvetica", "bold"); doc.setFontSize(7); setText(INK);
   doc.text(data.numero + "  ·  Contrato " + data.aptId, M, 286);
   doc.setFont("helvetica", "normal"); setText(GRAY);
+  doc.text(RCP_ENTIDAD, W / 2, 286, { align: "center" });
   doc.text("Página 1 de 1", W - M, 286, { align: "right" });
 
-  setFill(INK); doc.rect(0, H - 4, W, 4, "F");
+  setFill(NAVY); doc.rect(0, H - 4, W, 4, "F");
   return doc;
 }
 
@@ -6336,6 +6421,26 @@ async function rcpProbe() {
   return RCP_SCHEMA_OK;
 }
 
+/* Contrato activo, o archivado si el inquilino ya no está (conserva recibos históricos) */
+function rcpContrato(id) {
+  return CONTRATOS.find((x) => x.id === id) || RCP_ARCHIVO[id] || null;
+}
+async function rcpCargarArchivo() {
+  try {
+    const { data, error } = await _sb.from("contratos").select("*").eq("activo", false);
+    if (error || !Array.isArray(data)) return;
+    data.forEach((c) => {
+      RCP_ARCHIVO[String(c.id)] = {
+        id: String(c.id), aptNombre: c.apt_nombre,
+        tenant: String(c.tenant || "").replace(/\\n/g, "\n"),
+        address: c.address, apt: c.apt, rent: parseFloat(c.rent), archivado: true,
+      };
+    });
+    const pg = document.getElementById("page-recibos");
+    if (pg && pg.classList.contains("active")) renderRecibos(true);
+  } catch (e) { console.warn("[Recibos] No se pudo cargar el archivo de contratos", e); }
+}
+
 /* ── Datos de un pago → datos del recibo (sin inventar nada) ─────────── */
 function rcpNombres(c) {
   return String((c && c.tenant) || "")
@@ -6352,7 +6457,7 @@ function rcpMetodo(m) {
 }
 
 function rcpDatos(p) {
-  const c = CONTRATOS.find((x) => x.id === p.contratoId);
+  const c = rcpContrato(p.contratoId);
   const falta = [];
   const nombres = rcpNombres(c);
   if (!c) falta.push("Contrato " + p.contratoId + " no encontrado o inactivo");
@@ -6376,7 +6481,7 @@ function rcpDatos(p) {
     data: {
       numero: p.recibo, inquilino: nombres.join(" y "),
       aptId: c.id, aptNombre: c.aptNombre, unidad: c.apt || "",
-      direccion: c.address, monto: p.monto,
+      direccion: c.address, monto: p.monto, renta: c.rent,
       fecha: rcpIso(p.fechaPago), hora: p.hora, periodo,
       concepto: "Pago de alquiler mensual — período " + periodo,
       metodo: rcpMetodo(p.metodo), notas: p.notas || "", emitido,
@@ -6504,7 +6609,7 @@ function renderRecibos(keepFilters) {
 
   const f = RCP_FILTRO;
   const lista = todos.filter((p) => {
-    const c = CONTRATOS.find((x) => x.id === p.contratoId);
+    const c = rcpContrato(p.contratoId);
     if (f.apt && p.contratoId !== f.apt) return false;
     if (f.anio && String(p.fechaPago.getFullYear()) !== f.anio) return false;
     if (f.mes !== "" && String(p.fechaPago.getMonth()) !== f.mes) return false;
@@ -6540,7 +6645,7 @@ function renderRecibos(keepFilters) {
     const arr = porGrupo[g];
     html += `<tr class="rcp-grp"><td colspan="8">${rcpEsc(g.toUpperCase())} &nbsp;·&nbsp; ${arr.length} ${arr.length === 1 ? "recibo" : "recibos"} &nbsp;·&nbsp; ${cur(arr.reduce((s, p) => s + p.monto, 0))}</td></tr>`;
     arr.forEach((p) => {
-      const c = CONTRATOS.find((x) => x.id === p.contratoId);
+      const c = rcpContrato(p.contratoId);
       const r = rcpDatos(p);
       const hora = p.hora ? rcpHora12(p.hora) : '<span class="rcp-warn">Sin hora</span>';
       const acc = r.falta.length
@@ -6569,6 +6674,7 @@ function renderRecibos(keepFilters) {
     if (h) { const n = new Date(); h.value = pad(n.getHours()) + ":" + pad(n.getMinutes()); }
   };
   rcpProbe();
+  rcpCargarArchivo();
 })();
 
     </script>
