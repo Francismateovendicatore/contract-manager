@@ -24,18 +24,18 @@
         --b3: rgba(255, 255, 255, 0.15);
         --gold: #c9934a;
         --gold-bright: #e2a85a;
-        --gold-dim: rgba(201, 147, 74, 0.08);
-        --gold-glow: rgba(201, 147, 74, 0.15);
-        --gold-border: rgba(201, 147, 74, 0.24);
+        --gold-dim: rgba(214, 211, 204, 0.08);
+        --gold-glow: rgba(214, 211, 204, 0.15);
+        --gold-border: rgba(214, 211, 204, 0.24);
         --em: #2ebd8e;
-        --em-dim: rgba(46, 189, 142, 0.08);
-        --em-border: rgba(46, 189, 142, 0.22);
+        --em-dim: rgba(134, 191, 163, 0.08);
+        --em-border: rgba(134, 191, 163, 0.22);
         --am: #ecaf42;
-        --am-dim: rgba(236, 175, 66, 0.08);
-        --am-border: rgba(236, 175, 66, 0.22);
+        --am-dim: rgba(209, 179, 111, 0.08);
+        --am-border: rgba(209, 179, 111, 0.22);
         --rs: #f2415a;
-        --rs-dim: rgba(242, 65, 90, 0.08);
-        --rs-border: rgba(242, 65, 90, 0.22);
+        --rs-dim: rgba(224, 112, 127, 0.08);
+        --rs-border: rgba(224, 112, 127, 0.22);
         --t1: #f0f0f0;
         --t2: #787878;
         --t3: #404040;
@@ -65,7 +65,11 @@
         transform: translateX(-50%);
         width: 600px;
         height: 300px;
-        background: radial-gradient(ellipse, rgba(201,147,74,0.08) 0%, transparent 70%);
+        background: radial-gradient(
+          ellipse,
+          rgba(214, 211, 204, 0.08) 0%,
+          transparent 70%
+        );
         pointer-events: none;
       }
       /* top gold line accent */
@@ -79,7 +83,7 @@
         background: linear-gradient(
           90deg,
           transparent 0%,
-          rgba(201, 147, 74, 0.5) 50%,
+          rgba(214, 211, 204, 0.5) 50%,
           transparent 100%
         );
       }
@@ -98,15 +102,15 @@
         align-items: center;
         gap: 26px;
         background: rgba(255, 255, 255, 0.026);
-        border: 1px solid rgba(201, 147, 74, 0.15);
+        border: 1px solid rgba(214, 211, 204, 0.15);
         border-radius: 24px;
         padding: 48px 44px 40px;
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
         box-shadow:
-          0 0 0 1px rgba(201, 147, 74, 0.05),
+          0 0 0 1px rgba(214, 211, 204, 0.05),
           0 32px 80px rgba(0, 0, 0, 0.7),
-          0 0 60px rgba(201, 147, 74, 0.04),
+          0 0 60px rgba(214, 211, 204, 0.04),
           inset 0 1px 0 rgba(255, 255, 255, 0.05);
         animation: pinIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
         min-width: 300px;
@@ -131,17 +135,17 @@
         height: 48px;
         background: linear-gradient(
           145deg,
-          rgba(201, 147, 74, 0.18),
-          rgba(201, 147, 74, 0.04)
+          rgba(214, 211, 204, 0.18),
+          rgba(214, 211, 204, 0.04)
         );
-        border: 1px solid rgba(201, 147, 74, 0.3);
+        border: 1px solid rgba(214, 211, 204, 0.3);
         border-radius: 13px;
         display: flex;
         align-items: center;
         justify-content: center;
         box-shadow:
-          0 0 20px rgba(201, 147, 74, 0.15),
-          inset 0 1px 0 rgba(201, 147, 74, 0.25);
+          0 0 20px rgba(214, 211, 204, 0.15),
+          inset 0 1px 0 rgba(214, 211, 204, 0.25);
       }
       .pin-gem svg {
         width: 22px;
@@ -157,8 +161,8 @@
         line-height: 1;
       }
       .pin-subtitle {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 9px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         color: rgba(255, 255, 255, 0.28);
         letter-spacing: 0.22em;
         text-transform: uppercase;
@@ -172,7 +176,7 @@
         background: linear-gradient(
           90deg,
           transparent,
-          rgba(201, 147, 74, 0.2),
+          rgba(214, 211, 204, 0.2),
           transparent
         );
         margin: -4px 0 2px;
@@ -194,14 +198,14 @@
         background: #c9934a;
         border-color: #c9934a;
         box-shadow:
-          0 0 14px rgba(201, 147, 74, 0.65),
-          0 0 4px rgba(201, 147, 74, 1);
+          0 0 14px rgba(214, 211, 204, 0.65),
+          0 0 4px rgba(214, 211, 204, 1);
         transform: scale(1.18);
       }
       .pin-dot.error {
         border-color: var(--rs);
         background: var(--rs);
-        box-shadow: 0 0 12px rgba(242, 65, 90, 0.6);
+        box-shadow: 0 0 12px rgba(224, 112, 127, 0.6);
         animation: shake 0.4s ease;
         transform: scale(1);
       }
@@ -254,31 +258,31 @@
         inset: 0;
         background: radial-gradient(
           circle at 50% 120%,
-          rgba(201, 147, 74, 0.18) 0%,
+          rgba(214, 211, 204, 0.18) 0%,
           transparent 65%
         );
         opacity: 0;
         transition: opacity 0.2s;
       }
       .pin-key:hover {
-        background: rgba(201, 147, 74, 0.07);
-        border-color: rgba(201, 147, 74, 0.22);
+        background: rgba(214, 211, 204, 0.07);
+        border-color: rgba(214, 211, 204, 0.22);
         color: #f0ece4;
         transform: translateY(-1px);
         box-shadow:
           0 6px 20px rgba(0, 0, 0, 0.4),
-          0 0 10px rgba(201, 147, 74, 0.06);
+          0 0 10px rgba(214, 211, 204, 0.06);
       }
       .pin-key:hover::after {
         opacity: 1;
       }
       .pin-key:active {
         transform: scale(0.93);
-        background: rgba(201, 147, 74, 0.11);
-        border-color: rgba(201, 147, 74, 0.35);
+        background: rgba(214, 211, 204, 0.11);
+        border-color: rgba(214, 211, 204, 0.35);
         box-shadow:
           inset 0 2px 10px rgba(0, 0, 0, 0.4),
-          0 0 16px rgba(201, 147, 74, 0.12);
+          0 0 16px rgba(214, 211, 204, 0.12);
         transition: all 0.07s;
       }
       .pin-key.del {
@@ -293,8 +297,8 @@
         grid-column: 2;
       }
       .pin-error {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 10px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         color: var(--rs);
         letter-spacing: 0.12em;
         text-align: center;
@@ -403,7 +407,7 @@
         transition: all 0.18s;
       }
       .btn-export:hover {
-        background: rgba(46, 189, 142, 0.15);
+        background: rgba(134, 191, 163, 0.15);
       }
       .btn-export svg {
         width: 13px;
@@ -415,11 +419,11 @@
       .form-select.err,
       .form-textarea.err {
         border-color: var(--rs) !important;
-        background: rgba(242, 65, 90, 0.04) !important;
+        background: rgba(224, 112, 127, 0.04) !important;
       }
       .field-err {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 9px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         color: var(--rs);
         margin-top: 4px;
         display: none;
@@ -442,8 +446,8 @@
         border: 1px solid var(--b2);
         background: var(--high);
         color: var(--t2);
-        font-family: "JetBrains Mono", monospace;
-        font-size: 10px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         cursor: pointer;
         transition: all 0.15s;
       }
@@ -501,8 +505,8 @@
         margin-bottom: 2px;
       }
       .sa-cdb-sub {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 9.5px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         color: var(--t2);
         display: block;
       }
@@ -512,13 +516,13 @@
         gap: 10px;
         margin-bottom: 12px;
         padding: 10px 12px;
-        background: rgba(242, 65, 90, 0.06);
+        background: rgba(224, 112, 127, 0.06);
         border-radius: var(--rxs);
-        border: 1px solid rgba(242, 65, 90, 0.15);
+        border: 1px solid rgba(224, 112, 127, 0.15);
       }
       .sa-exp-dt-label {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 8.5px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         letter-spacing: 0.12em;
         text-transform: uppercase;
         color: var(--rs);
@@ -526,7 +530,7 @@
         margin-bottom: 3px;
       }
       .sa-exp-dt-val {
-        font-family: "JetBrains Mono", monospace;
+        font-family: "Plus Jakarta Sans", sans-serif;
         font-size: 11.5px;
         color: var(--t1);
         font-weight: 500;
@@ -546,7 +550,7 @@
         border-color: var(--rs-border);
       }
       .sa-exp-countdown.passed {
-        background: rgba(236, 175, 66, 0.08);
+        background: rgba(209, 179, 111, 0.08);
         border-color: var(--am-border);
       }
       .sa-exp-cd-icon {
@@ -562,19 +566,19 @@
         margin-bottom: 3px;
       }
       .sa-exp-cd-sub {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 9px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         color: var(--t2);
         display: block;
         margin-bottom: 6px;
       }
       .sa-exp-cd-timer {
-        font-family: "JetBrains Mono", monospace;
+        font-family: "Plus Jakarta Sans", sans-serif;
         font-size: 20px;
         font-weight: 600;
         color: var(--rs);
         letter-spacing: 0.04em;
-        text-shadow: 0 0 20px rgba(242, 65, 90, 0.4);
+        text-shadow: 0 0 20px rgba(224, 112, 127, 0.4);
       }
       /* ── PAYMENT ROW EDIT/DELETE ACTIONS ───────────────────────────── */
       .hist-row {
@@ -593,8 +597,8 @@
       .hist-act-btn {
         padding: 3px 9px;
         border-radius: var(--rxs);
-        font-family: "JetBrains Mono", monospace;
-        font-size: 9px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         cursor: pointer;
         transition: all 0.15s;
         border: 1px solid;
@@ -614,7 +618,7 @@
         background: var(--rs-dim);
       }
       .hist-act-btn.del:hover {
-        background: rgba(242, 65, 90, 0.15);
+        background: rgba(224, 112, 127, 0.15);
       }
       /* Payment edit modal */
       .modal-overlay-3 {
@@ -652,8 +656,8 @@
         border-radius: var(--rxs);
       }
       .sa-exp-edit-btn {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 9.5px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         color: var(--t3);
         background: none;
         border: 1px solid var(--b2);
@@ -687,7 +691,7 @@
         transition: all 0.18s;
       }
       .sa-exp-save-btn:hover {
-        background: rgba(242, 65, 90, 0.15);
+        background: rgba(224, 112, 127, 0.15);
       }
       *,
       *::before,
@@ -713,12 +717,11 @@
         inset: 0;
         pointer-events: none;
         z-index: 0;
-        background:
-          radial-gradient(
-            ellipse 70% 50% at 50% 0%,
-            rgba(201, 147, 74, 0.04) 0%,
-            transparent 70%
-          );
+        background: radial-gradient(
+          ellipse 70% 50% at 50% 0%,
+          rgba(214, 211, 204, 0.04) 0%,
+          transparent 70%
+        );
       }
       #grain {
         display: none;
@@ -749,7 +752,7 @@
         height: 180px;
         background: radial-gradient(
           ellipse 100% 100% at 50% 0%,
-          rgba(201, 147, 74, 0.06) 0%,
+          rgba(214, 211, 204, 0.06) 0%,
           transparent 70%
         );
         pointer-events: none;
@@ -760,8 +763,8 @@
         position: relative;
       }
       .sb-eyebrow {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 8.5px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         letter-spacing: 0.2em;
         text-transform: uppercase;
         color: var(--t3);
@@ -778,8 +781,8 @@
         height: 38px;
         background: linear-gradient(
           135deg,
-          rgba(201, 147, 74, 0.15),
-          rgba(201, 147, 74, 0.06)
+          rgba(214, 211, 204, 0.15),
+          rgba(214, 211, 204, 0.06)
         );
         border: 1px solid var(--gold-border);
         border-radius: 10px;
@@ -787,8 +790,8 @@
         align-items: center;
         justify-content: center;
         box-shadow:
-          0 0 20px rgba(201, 147, 74, 0.1),
-          inset 0 1px 0 rgba(201, 147, 74, 0.2);
+          0 0 20px rgba(214, 211, 204, 0.1),
+          inset 0 1px 0 rgba(214, 211, 204, 0.2);
         flex-shrink: 0;
       }
       .sb-gem svg {
@@ -805,8 +808,8 @@
         line-height: 1;
       }
       .sb-tagline {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 8px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         color: var(--t3);
         letter-spacing: 0.08em;
         display: block;
@@ -818,8 +821,8 @@
         overflow-y: auto;
       }
       .nav-group-label {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 8px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         letter-spacing: 0.18em;
         text-transform: uppercase;
         color: var(--t3);
@@ -860,12 +863,12 @@
       .nav-item.active {
         background: linear-gradient(
           90deg,
-          rgba(201, 147, 74, 0.12),
-          rgba(201, 147, 74, 0.04)
+          rgba(214, 211, 204, 0.12),
+          rgba(214, 211, 204, 0.04)
         );
         color: var(--gold);
         border-color: var(--gold-border);
-        box-shadow: inset 0 1px 0 rgba(201, 147, 74, 0.1);
+        box-shadow: inset 0 1px 0 rgba(214, 211, 204, 0.1);
       }
       .nav-item.active svg {
         opacity: 1;
@@ -880,12 +883,12 @@
         width: 2.5px;
         background: var(--gold);
         border-radius: 0 2px 2px 0;
-        box-shadow: 0 0 12px rgba(201, 147, 74, 0.6);
+        box-shadow: 0 0 12px rgba(214, 211, 204, 0.6);
       }
       .nav-badge {
         margin-left: auto;
-        font-family: "JetBrains Mono", monospace;
-        font-size: 9px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         padding: 2px 8px;
         background: var(--high);
         border-radius: 20px;
@@ -905,8 +908,8 @@
         padding: 0 26px;
       }
       .sb-fin-title {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 8px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         letter-spacing: 0.18em;
         text-transform: uppercase;
         color: var(--t3);
@@ -922,11 +925,11 @@
         display: block;
         line-height: 1;
         margin-bottom: 4px;
-        text-shadow: 0 0 40px rgba(201, 147, 74, 0.35);
+        text-shadow: 0 0 40px rgba(214, 211, 204, 0.35);
       }
       .sb-fin-sublabel {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 8.5px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         color: var(--t3);
         display: block;
         margin-bottom: 18px;
@@ -946,7 +949,7 @@
         color: var(--t2);
       }
       .sb-mini-v {
-        font-family: "JetBrains Mono", monospace;
+        font-family: "Plus Jakarta Sans", sans-serif;
         font-size: 11px;
         color: var(--t1);
       }
@@ -970,8 +973,8 @@
         margin-bottom: 2px;
       }
       .sb-location {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 8.5px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         color: var(--t3);
         display: block;
         margin-bottom: 10px;
@@ -994,8 +997,8 @@
         animation: breathe 2.2s ease infinite;
       }
       .live-label {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 8.5px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         color: var(--em);
         letter-spacing: 0.08em;
       }
@@ -1100,8 +1103,8 @@
         padding: 8px 16px;
         background: linear-gradient(
           135deg,
-          rgba(201, 147, 74, 0.15),
-          rgba(201, 147, 74, 0.07)
+          rgba(214, 211, 204, 0.15),
+          rgba(214, 211, 204, 0.07)
         );
         border: 1px solid var(--gold-border);
         border-radius: var(--rsm);
@@ -1111,19 +1114,19 @@
         cursor: pointer;
         transition: all 0.18s;
         box-shadow:
-          0 0 16px rgba(201, 147, 74, 0.06),
-          inset 0 1px 0 rgba(201, 147, 74, 0.12);
+          0 0 16px rgba(214, 211, 204, 0.06),
+          inset 0 1px 0 rgba(214, 211, 204, 0.12);
         white-space: nowrap;
       }
       .topbar-btn:hover {
         background: linear-gradient(
           135deg,
-          rgba(201, 147, 74, 0.25),
-          rgba(201, 147, 74, 0.12)
+          rgba(214, 211, 204, 0.25),
+          rgba(214, 211, 204, 0.12)
         );
         box-shadow:
-          0 0 24px rgba(201, 147, 74, 0.14),
-          inset 0 1px 0 rgba(201, 147, 74, 0.18);
+          0 0 24px rgba(214, 211, 204, 0.14),
+          inset 0 1px 0 rgba(214, 211, 204, 0.18);
       }
       .topbar-btn svg {
         width: 14px;
@@ -1133,7 +1136,7 @@
         text-align: right;
       }
       .clock-time {
-        font-family: "JetBrains Mono", monospace;
+        font-family: "Plus Jakarta Sans", sans-serif;
         font-size: 15px;
         color: var(--t1);
         display: block;
@@ -1141,8 +1144,8 @@
         letter-spacing: 0.04em;
       }
       .clock-date {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 9px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         color: var(--t3);
         display: block;
         margin-top: 3px;
@@ -1191,11 +1194,11 @@
         height: 15px;
         background: var(--gold);
         border-radius: 2px;
-        box-shadow: 0 0 12px rgba(201, 147, 74, 0.7);
+        box-shadow: 0 0 12px rgba(214, 211, 204, 0.7);
       }
       .sec-sub {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 10px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         color: var(--t3);
       }
       .kpi-row {
@@ -1231,7 +1234,7 @@
         background: linear-gradient(
           90deg,
           transparent 10%,
-          rgba(201, 147, 74, 0.3) 50%,
+          rgba(214, 211, 204, 0.3) 50%,
           transparent 90%
         );
       }
@@ -1253,8 +1256,8 @@
         }
       }
       .kpi-label {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 8.5px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         letter-spacing: 0.16em;
         text-transform: uppercase;
         color: var(--t3);
@@ -1271,23 +1274,23 @@
       }
       .kpi-num.gold {
         color: var(--gold);
-        text-shadow: 0 0 50px rgba(201, 147, 74, 0.3);
+        text-shadow: 0 0 50px rgba(214, 211, 204, 0.3);
       }
       .kpi-num.em {
         color: var(--em);
-        text-shadow: 0 0 50px rgba(46, 189, 142, 0.3);
+        text-shadow: 0 0 50px rgba(134, 191, 163, 0.3);
       }
       .kpi-num.am {
         color: var(--am);
-        text-shadow: 0 0 50px rgba(236, 175, 66, 0.3);
+        text-shadow: 0 0 50px rgba(209, 179, 111, 0.3);
       }
       .kpi-num.rs {
         color: var(--rs);
-        text-shadow: 0 0 50px rgba(242, 65, 90, 0.3);
+        text-shadow: 0 0 50px rgba(224, 112, 127, 0.3);
       }
       .kpi-meta {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 9px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         color: var(--t3);
         display: block;
         margin-top: 6px;
@@ -1317,8 +1320,8 @@
         border-bottom: 1px solid var(--b1);
       }
       .panel-title {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 9px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         letter-spacing: 0.14em;
         text-transform: uppercase;
         color: var(--t2);
@@ -1371,8 +1374,8 @@
         line-height: 1.5;
       }
       .alert-time {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 9px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         color: var(--t3);
         display: block;
         margin-top: 2px;
@@ -1397,8 +1400,8 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        font-family: "JetBrains Mono", monospace;
-        font-size: 10px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         color: var(--t2);
         flex-shrink: 0;
       }
@@ -1409,8 +1412,8 @@
         display: block;
       }
       .pay-apt {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 9.5px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         color: var(--t3);
         display: block;
         margin-top: 1px;
@@ -1423,8 +1426,8 @@
         text-align: right;
       }
       .pay-date {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 9px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         color: var(--t3);
         text-align: right;
         display: block;
@@ -1507,21 +1510,21 @@
         background: linear-gradient(
           90deg,
           transparent 5%,
-          rgba(46, 189, 142, 0.35) 50%,
+          rgba(134, 191, 163, 0.35) 50%,
           transparent 95%
         );
       }
       .ccard.s-em::after {
         background: var(--em);
-        box-shadow: 0 0 18px rgba(46, 189, 142, 0.55);
+        box-shadow: 0 0 18px rgba(134, 191, 163, 0.55);
       }
       .ccard.s-em:hover {
         transform: translateY(-5px) scale(1.004);
-        border-color: rgba(46, 189, 142, 0.38);
+        border-color: rgba(134, 191, 163, 0.38);
         box-shadow:
           inset 0 1px 0 var(--b1),
           0 40px 90px rgba(0, 0, 0, 0.65),
-          0 0 0 1px rgba(46, 189, 142, 0.28);
+          0 0 0 1px rgba(134, 191, 163, 0.28);
       }
       .ccard.s-am {
         border-color: var(--am-border);
@@ -1530,21 +1533,21 @@
         background: linear-gradient(
           90deg,
           transparent 5%,
-          rgba(236, 175, 66, 0.35) 50%,
+          rgba(209, 179, 111, 0.35) 50%,
           transparent 95%
         );
       }
       .ccard.s-am::after {
         background: var(--am);
-        box-shadow: 0 0 18px rgba(236, 175, 66, 0.55);
+        box-shadow: 0 0 18px rgba(209, 179, 111, 0.55);
       }
       .ccard.s-am:hover {
         transform: translateY(-5px) scale(1.004);
-        border-color: rgba(236, 175, 66, 0.38);
+        border-color: rgba(209, 179, 111, 0.38);
         box-shadow:
           inset 0 1px 0 var(--b1),
           0 40px 90px rgba(0, 0, 0, 0.65),
-          0 0 0 1px rgba(236, 175, 66, 0.28);
+          0 0 0 1px rgba(209, 179, 111, 0.28);
       }
       .ccard.s-rs {
         border-color: var(--rs-border);
@@ -1553,21 +1556,21 @@
         background: linear-gradient(
           90deg,
           transparent 5%,
-          rgba(242, 65, 90, 0.35) 50%,
+          rgba(224, 112, 127, 0.35) 50%,
           transparent 95%
         );
       }
       .ccard.s-rs::after {
         background: var(--rs);
-        box-shadow: 0 0 18px rgba(242, 65, 90, 0.55);
+        box-shadow: 0 0 18px rgba(224, 112, 127, 0.55);
       }
       .ccard.s-rs:hover {
         transform: translateY(-5px) scale(1.004);
-        border-color: rgba(242, 65, 90, 0.38);
+        border-color: rgba(224, 112, 127, 0.38);
         box-shadow:
           inset 0 1px 0 var(--b1),
           0 40px 90px rgba(0, 0, 0, 0.65),
-          0 0 0 1px rgba(242, 65, 90, 0.28);
+          0 0 0 1px rgba(224, 112, 127, 0.28);
       }
       .ccard-head {
         padding: 20px 24px 18px 30px;
@@ -1578,8 +1581,8 @@
         border-bottom: 1px solid var(--b1);
       }
       .ccard-id {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 9.5px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         letter-spacing: 0.1em;
         color: var(--t3);
         display: block;
@@ -1594,27 +1597,27 @@
         letter-spacing: 0.01em;
       }
       .ccard-addr {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 9.5px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         color: var(--t3);
         line-height: 1.9;
         display: block;
         margin-top: 7px;
       }
       .ccard-unit {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 9.5px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         display: block;
         margin-top: 1px;
       }
       .ccard.s-em .ccard-unit {
-        color: rgba(46, 189, 142, 0.55);
+        color: rgba(134, 191, 163, 0.55);
       }
       .ccard.s-am .ccard-unit {
-        color: rgba(236, 175, 66, 0.55);
+        color: rgba(209, 179, 111, 0.55);
       }
       .ccard.s-rs .ccard-unit {
-        color: rgba(242, 65, 90, 0.55);
+        color: rgba(224, 112, 127, 0.55);
       }
       .sbadge {
         display: inline-flex;
@@ -1622,8 +1625,8 @@
         gap: 6px;
         padding: 5px 13px;
         border-radius: 40px;
-        font-family: "JetBrains Mono", monospace;
-        font-size: 8.5px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         letter-spacing: 0.12em;
         text-transform: uppercase;
         white-space: nowrap;
@@ -1674,8 +1677,8 @@
         border-bottom: 1px solid var(--b1);
       }
       .rent-lbl {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 8.5px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         letter-spacing: 0.14em;
         text-transform: uppercase;
         color: var(--t3);
@@ -1691,19 +1694,19 @@
       }
       .ccard.s-em .rent-num {
         color: var(--em);
-        text-shadow: 0 0 60px rgba(46, 189, 142, 0.22);
+        text-shadow: 0 0 60px rgba(134, 191, 163, 0.22);
       }
       .ccard.s-am .rent-num {
         color: var(--am);
-        text-shadow: 0 0 60px rgba(236, 175, 66, 0.22);
+        text-shadow: 0 0 60px rgba(209, 179, 111, 0.22);
       }
       .ccard.s-rs .rent-num {
         color: var(--rs);
-        text-shadow: 0 0 60px rgba(242, 65, 90, 0.22);
+        text-shadow: 0 0 60px rgba(224, 112, 127, 0.22);
       }
       .rent-sub {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 8.5px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         color: var(--t3);
         display: block;
         margin-top: 5px;
@@ -1712,8 +1715,8 @@
         text-align: right;
       }
       .dep-lbl {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 8.5px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         letter-spacing: 0.14em;
         text-transform: uppercase;
         color: var(--t3);
@@ -1721,7 +1724,7 @@
         margin-bottom: 6px;
       }
       .dep-num {
-        font-family: "JetBrains Mono", monospace;
+        font-family: "Plus Jakarta Sans", sans-serif;
         font-size: 14px;
         color: var(--t2);
       }
@@ -1747,20 +1750,20 @@
         gap: 3px;
       }
       .ik {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 8px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         letter-spacing: 0.12em;
         text-transform: uppercase;
         color: var(--t3);
       }
       .iv {
-        font-family: "JetBrains Mono", monospace;
+        font-family: "Plus Jakarta Sans", sans-serif;
         font-size: 11px;
         color: var(--t1);
       }
       .iv.dm {
         color: var(--t2);
-        font-size: 10.5px;
+        font-size: 11px;
       }
       .iv.notary {
         font-family: "Plus Jakarta Sans", sans-serif;
@@ -1778,8 +1781,8 @@
           0 8px 24px rgba(0, 0, 0, 0.4);
       }
       .cd-lbl {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 8px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         letter-spacing: 0.14em;
         text-transform: uppercase;
         color: var(--t3);
@@ -1798,7 +1801,7 @@
         min-width: 52px;
       }
       .cd-n {
-        font-family: "JetBrains Mono", monospace;
+        font-family: "Plus Jakarta Sans", sans-serif;
         font-size: 30px;
         font-weight: 300;
         line-height: 1;
@@ -1806,26 +1809,26 @@
       }
       .ccard.s-em .cd-n {
         color: var(--em);
-        text-shadow: 0 0 30px rgba(46, 189, 142, 0.3);
+        text-shadow: 0 0 30px rgba(134, 191, 163, 0.3);
       }
       .ccard.s-am .cd-n {
         color: var(--am);
-        text-shadow: 0 0 30px rgba(236, 175, 66, 0.3);
+        text-shadow: 0 0 30px rgba(209, 179, 111, 0.3);
       }
       .ccard.s-rs .cd-n {
         color: var(--rs);
-        text-shadow: 0 0 30px rgba(242, 65, 90, 0.3);
+        text-shadow: 0 0 30px rgba(224, 112, 127, 0.3);
       }
       .cd-u {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 7.5px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         color: var(--t3);
         letter-spacing: 0.12em;
         text-transform: uppercase;
         margin-top: 4px;
       }
       .cd-sep {
-        font-family: "JetBrains Mono", monospace;
+        font-family: "Plus Jakarta Sans", sans-serif;
         font-size: 22px;
         color: var(--t3);
         padding-bottom: 14px;
@@ -1837,8 +1840,8 @@
       .prog-meta {
         display: flex;
         justify-content: space-between;
-        font-family: "JetBrains Mono", monospace;
-        font-size: 8.5px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         color: var(--t3);
         margin-bottom: 7px;
       }
@@ -1854,13 +1857,13 @@
         transition: width 1s cubic-bezier(0.22, 0.68, 0, 1);
       }
       .ccard.s-em .prog-fill {
-        background: linear-gradient(90deg, rgba(46, 189, 142, 0.3), var(--em));
+        background: linear-gradient(90deg, rgba(134, 191, 163, 0.3), var(--em));
       }
       .ccard.s-am .prog-fill {
-        background: linear-gradient(90deg, rgba(236, 175, 66, 0.3), var(--am));
+        background: linear-gradient(90deg, rgba(209, 179, 111, 0.3), var(--am));
       }
       .ccard.s-rs .prog-fill {
-        background: linear-gradient(90deg, rgba(242, 65, 90, 0.3), var(--rs));
+        background: linear-gradient(90deg, rgba(224, 112, 127, 0.3), var(--rs));
       }
       .abar {
         display: flex;
@@ -1868,24 +1871,24 @@
         gap: 9px;
         padding: 9px 13px;
         border-radius: var(--rxs);
-        font-family: "JetBrains Mono", monospace;
-        font-size: 9.5px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         margin-bottom: 12px;
       }
       .ccard.s-em .abar {
-        background: rgba(46, 189, 142, 0.045);
-        color: rgba(46, 189, 142, 0.7);
-        border: 1px solid rgba(46, 189, 142, 0.1);
+        background: rgba(134, 191, 163, 0.045);
+        color: rgba(134, 191, 163, 0.7);
+        border: 1px solid rgba(134, 191, 163, 0.1);
       }
       .ccard.s-am .abar {
-        background: rgba(236, 175, 66, 0.045);
-        color: rgba(236, 175, 66, 0.7);
-        border: 1px solid rgba(236, 175, 66, 0.1);
+        background: rgba(209, 179, 111, 0.045);
+        color: rgba(209, 179, 111, 0.7);
+        border: 1px solid rgba(209, 179, 111, 0.1);
       }
       .ccard.s-rs .abar {
-        background: rgba(242, 65, 90, 0.045);
-        color: rgba(242, 65, 90, 0.7);
-        border: 1px solid rgba(242, 65, 90, 0.1);
+        background: rgba(224, 112, 127, 0.045);
+        color: rgba(224, 112, 127, 0.7);
+        border: 1px solid rgba(224, 112, 127, 0.1);
       }
       .pay-chip {
         display: inline-flex;
@@ -1895,9 +1898,9 @@
         border: 1px solid var(--gold-border);
         border-radius: 40px;
         padding: 6px 14px;
-        font-family: "JetBrains Mono", monospace;
-        font-size: 9.5px;
-        color: rgba(201, 147, 74, 0.85);
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
+        color: rgba(214, 211, 204, 0.85);
         margin-bottom: 12px;
       }
       .pay-chip svg {
@@ -1911,8 +1914,8 @@
         padding: 11px 15px;
       }
       .notes-lbl {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 8px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         letter-spacing: 0.12em;
         text-transform: uppercase;
         color: var(--t3);
@@ -1938,8 +1941,8 @@
         border-collapse: collapse;
       }
       .month-table th {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 8.5px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         letter-spacing: 0.12em;
         text-transform: uppercase;
         color: var(--t3);
@@ -1958,8 +1961,8 @@
         background: rgba(255, 255, 255, 0.015);
       }
       .td-apt {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 10.5px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         color: var(--gold);
         letter-spacing: 0.06em;
       }
@@ -1979,8 +1982,8 @@
         gap: 6px;
         padding: 4px 11px;
         border-radius: 30px;
-        font-family: "JetBrains Mono", monospace;
-        font-size: 9px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         letter-spacing: 0.09em;
         text-transform: uppercase;
         white-space: nowrap;
@@ -2025,8 +2028,8 @@
         border-bottom: none;
       }
       .debt-apt-id {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 10px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         color: var(--gold);
         width: 68px;
         flex-shrink: 0;
@@ -2041,8 +2044,8 @@
         font-weight: 500;
       }
       .debt-detail {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 9px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         color: var(--t3);
       }
       .debt-bar-wrap {
@@ -2069,7 +2072,7 @@
       .debt-amount.zero {
         color: var(--em);
         font-size: 14px;
-        font-family: "JetBrains Mono", monospace;
+        font-family: "Plus Jakarta Sans", sans-serif;
       }
       .debt-amount.positive {
         color: var(--rs);
@@ -2091,8 +2094,8 @@
         border-bottom: none;
       }
       .hist-id {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 9.5px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         color: var(--t3);
       }
       .hist-tenant {
@@ -2101,8 +2104,8 @@
         font-weight: 500;
       }
       .hist-apt {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 9px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         color: var(--t3);
       }
       .hist-monto {
@@ -2112,8 +2115,8 @@
         text-align: right;
       }
       .hist-method {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 9.5px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         color: var(--t2);
         text-align: center;
         background: var(--high);
@@ -2121,8 +2124,8 @@
         border-radius: 5px;
       }
       .hist-date {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 9.5px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         color: var(--t3);
         text-align: right;
       }
@@ -2182,8 +2185,8 @@
         margin-bottom: 6px;
       }
       .modal-sub {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 9px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         color: var(--t3);
         letter-spacing: 0.12em;
         text-transform: uppercase;
@@ -2194,8 +2197,8 @@
         margin-bottom: 20px;
       }
       .form-label {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 8.5px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         letter-spacing: 0.14em;
         text-transform: uppercase;
         color: var(--t3);
@@ -2268,8 +2271,8 @@
         padding: 12px;
         background: linear-gradient(
           135deg,
-          rgba(201, 147, 74, 0.22),
-          rgba(201, 147, 74, 0.1)
+          rgba(214, 211, 204, 0.22),
+          rgba(214, 211, 204, 0.1)
         );
         border: 1px solid var(--gold-border);
         border-radius: var(--rsm);
@@ -2279,14 +2282,14 @@
         cursor: pointer;
         transition: all 0.18s;
         box-shadow:
-          0 0 20px rgba(201, 147, 74, 0.06),
-          inset 0 1px 0 rgba(201, 147, 74, 0.12);
+          0 0 20px rgba(214, 211, 204, 0.06),
+          inset 0 1px 0 rgba(214, 211, 204, 0.12);
       }
       .btn-confirm:hover {
         background: linear-gradient(
           135deg,
-          rgba(201, 147, 74, 0.32),
-          rgba(201, 147, 74, 0.16)
+          rgba(214, 211, 204, 0.32),
+          rgba(214, 211, 204, 0.16)
         );
       }
       .toast {
@@ -2409,7 +2412,7 @@
           inset 0 1px 0 var(--b1),
           0 20px 50px rgba(0, 0, 0, 0.45),
           0 0 0 1px var(--rs-border),
-          0 0 40px rgba(242, 65, 90, 0.06);
+          0 0 40px rgba(224, 112, 127, 0.06);
       }
       /* 🔴 Critical: ≤30 days remaining — pulsing red border */
       .sa-card.critical-alert {
@@ -2425,14 +2428,14 @@
             inset 0 1px 0 var(--b1),
             0 20px 50px rgba(0, 0, 0, 0.45),
             0 0 0 1px var(--rs-border),
-            0 0 20px rgba(242, 65, 90, 0.04);
+            0 0 20px rgba(224, 112, 127, 0.04);
         }
         50% {
           box-shadow:
             inset 0 1px 0 var(--b1),
             0 20px 50px rgba(0, 0, 0, 0.45),
             0 0 0 1px var(--rs-border),
-            0 0 50px rgba(242, 65, 90, 0.18);
+            0 0 50px rgba(224, 112, 127, 0.18);
         }
       }
       /* 🟡 Warning: ≤60 days remaining */
@@ -2441,7 +2444,7 @@
         box-shadow:
           inset 0 1px 0 var(--b1),
           0 20px 50px rgba(0, 0, 0, 0.45),
-          0 0 30px rgba(236, 175, 66, 0.07);
+          0 0 30px rgba(209, 179, 111, 0.07);
       }
       .sa-card-head {
         display: flex;
@@ -2452,8 +2455,8 @@
         border-bottom: 1px solid var(--b1);
       }
       .sa-apt {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 9.5px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         letter-spacing: 0.1em;
         color: var(--t3);
         display: block;
@@ -2480,8 +2483,8 @@
         border-radius: var(--rsm);
       }
       .sa-cd {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 9px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         letter-spacing: 0.1em;
         text-transform: uppercase;
         color: var(--t3);
@@ -2489,7 +2492,7 @@
         margin-bottom: 4px;
       }
       .sa-cv {
-        font-family: "JetBrains Mono", monospace;
+        font-family: "Plus Jakarta Sans", sans-serif;
         font-size: 11px;
         color: var(--t1);
       }
@@ -2497,8 +2500,8 @@
         margin-bottom: 14px;
       }
       .sa-notes-title {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 8px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         letter-spacing: 0.14em;
         text-transform: uppercase;
         color: var(--t3);
@@ -2578,8 +2581,8 @@
         padding: 14px 16px;
       }
       .sa-exp-title {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 8.5px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         letter-spacing: 0.14em;
         text-transform: uppercase;
         color: var(--rs);
@@ -2588,7 +2591,7 @@
       }
       .sa-exp-input {
         width: 100%;
-        background: rgba(242, 65, 90, 0.06);
+        background: rgba(224, 112, 127, 0.06);
         border: 1px solid var(--rs-border);
         border-radius: var(--rxs);
         padding: 10px 12px;
@@ -2600,7 +2603,7 @@
         min-height: 70px;
       }
       .sa-exp-input::placeholder {
-        color: rgba(242, 65, 90, 0.4);
+        color: rgba(224, 112, 127, 0.4);
       }
       .sa-card-footer {
         display: flex;
@@ -2624,7 +2627,7 @@
         color: var(--rs);
       }
       .sa-expul-btn.activate:hover {
-        background: rgba(242, 65, 90, 0.15);
+        background: rgba(224, 112, 127, 0.15);
       }
       .sa-expul-btn.deactivate {
         background: var(--em-dim);
@@ -2649,7 +2652,7 @@
       }
       .sa-crud-btn.edit:hover {
         background: var(--gold-glow);
-        box-shadow: 0 0 12px rgba(201, 147, 74, 0.2);
+        box-shadow: 0 0 12px rgba(214, 211, 204, 0.2);
         transform: translateY(-1px);
       }
       .sa-crud-btn.del {
@@ -2658,8 +2661,8 @@
         background: var(--rs-dim);
       }
       .sa-crud-btn.del:hover {
-        background: rgba(242, 65, 90, 0.15);
-        box-shadow: 0 0 12px rgba(242, 65, 90, 0.2);
+        background: rgba(224, 112, 127, 0.15);
+        box-shadow: 0 0 12px rgba(224, 112, 127, 0.2);
         transform: translateY(-1px);
       }
       /* Visual indicator: SA cards are editable/deletable */
@@ -2671,9 +2674,9 @@
         position: absolute;
         top: 10px;
         right: 14px;
-        font-size: 9px;
+        font-size: 11px;
         color: var(--t3);
-        font-family: "JetBrains Mono", monospace;
+        font-family: "Plus Jakarta Sans", sans-serif;
         letter-spacing: 0.06em;
         opacity: 0;
         transition: opacity 0.2s;
@@ -2703,16 +2706,292 @@
       }
       /* CRUD action bar label */
       .sa-crud-label {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 8px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
         letter-spacing: 0.14em;
         text-transform: uppercase;
         color: var(--t3);
         display: block;
         margin-bottom: 4px;
       }
-    </style>
+      /* ═══ RECIBOS ═══ */
+      .rcp-filters {
+        display: grid;
+        grid-template-columns: 2fr 1.2fr 0.8fr 1fr auto;
+        gap: 10px;
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--b1);
+      }
+      .rcp-filters .form-input,
+      .rcp-filters .form-select {
+        margin: 0;
+      }
+      .rcp-banner {
+        margin-bottom: 16px;
+        padding: 14px 20px;
+        border-radius: var(--rsm);
+        background: var(--am-dim);
+        border: 1px solid var(--am-border);
+        color: var(--am);
+        font-size: 12.5px;
+        line-height: 1.6;
+      }
+      .rcp-empty {
+        padding: 42px 20px;
+        text-align: center;
+        color: var(--t2);
+        font-size: 12.5px;
+        line-height: 1.9;
+      }
+      .rcp-grp td {
+        background: rgba(214, 211, 204, 0.06);
+        color: var(--gold);
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        padding: 9px 14px !important;
+        border-bottom: 1px solid var(--gold-border);
+      }
+      .rcp-num {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
+        color: var(--gold);
+        letter-spacing: 0.04em;
+      }
+      .rcp-sub {
+        font-size: 11.5px;
+        color: var(--t2);
+      }
+      .rcp-warn {
+        color: var(--am);
+        font-size: 11px;
+      }
+      .rcp-prev {
+        width: min(820px, 94vw);
+        height: 92vh;
+        display: flex;
+        flex-direction: column;
+        background: var(--mid);
+        border: 1px solid var(--b2);
+        border-radius: var(--r);
+        overflow: hidden;
+        box-shadow: 0 40px 100px rgba(0, 0, 0, 0.7);
+      }
+      .rcp-prev-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 20px;
+        border-bottom: 1px solid var(--b1);
+        flex-wrap: wrap;
+      }
+      .rcp-prev-title {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 12px;
+        color: var(--gold);
+        letter-spacing: 0.08em;
+      }
+      .rcp-prev-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .rcp-gold {
+        background: var(--gold-dim) !important;
+        border-color: var(--gold-border) !important;
+        color: var(--gold) !important;
+      }
+      #rcp-prev-frame {
+        flex: 1;
+        width: 100%;
+        border: 0;
+        background: #e9eaee;
+      }
+      .rcp-miss-list {
+        margin: 14px 0 6px 18px;
+        color: var(--rs);
+        font-size: 12.5px;
+        line-height: 1.9;
+      }
+      .rcp-miss-hint {
+        color: var(--t2);
+        font-size: 12.5px;
+        line-height: 1.7;
+        margin: 6px 0 16px;
+      }
+      @media (max-width: 900px) {
+        .rcp-filters {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+    
+      /* ===================================================================
+         ONYX REALTY · LUXE EDITORIAL
+         Capa visual: negro profundo, marfil, piedra y plata.
+         Serif editorial (Cormorant) solo en títulos y cifras grandes;
+         Plus Jakarta Sans en tablas, formularios y contratos.
+         =================================================================== */
+      :root {
+        --void: #070707;
+        --base: #0a0a0a;
+        --low: #0e0e0e;
+        --mid: #131313;
+        --high: #181818;
+        --raised: #1e1e1e;
+        --top: #262626;
+        --b0: rgba(240, 236, 226, 0.04);
+        --b1: rgba(240, 236, 226, 0.08);
+        --b2: rgba(240, 236, 226, 0.13);
+        --b3: rgba(240, 236, 226, 0.22);
+        --gold: #d6d3cc;
+        --gold-bright: #f1efe9;
+        --gold-dim: rgba(214, 211, 204, 0.07);
+        --gold-glow: rgba(214, 211, 204, 0.12);
+        --gold-border: rgba(214, 211, 204, 0.26);
+        --em: #86bfa3;
+        --em-dim: rgba(134, 191, 163, 0.09);
+        --em-border: rgba(134, 191, 163, 0.28);
+        --am: #d1b36f;
+        --am-dim: rgba(209, 179, 111, 0.09);
+        --am-border: rgba(209, 179, 111, 0.28);
+        --rs: #e0707f;
+        --rs-dim: rgba(224, 112, 127, 0.09);
+        --rs-border: rgba(224, 112, 127, 0.3);
+        --t1: #f0ede6;
+        --t2: #b0aca2;
+        --t3: #85817a;
+        --r: 14px;
+        --rsm: 9px;
+        --rxs: 6px;
+      }
+      html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+      body {
+        background: var(--void);
+        color: var(--t1);
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      ::selection { background: rgba(240, 236, 226, 0.88); color: #0a0a0a; }
+      :focus-visible { outline: 1px solid var(--t1); outline-offset: 2px; }
+
+      /* Títulos editoriales */
+      .page-title, .modal-title, .sa-name, .brand-name, h1, h2 {
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 400;
+        letter-spacing: 0.005em;
+        color: var(--t1);
+      }
+
+      /* Etiquetas pequeñas: legibles, sin monoespaciada */
+      .kpi-label, .kpi-meta, .form-label, .sa-apt, .sa-cd, .sa-cv,
+      .sa-crud-label, .pay-date, .pay-avatar, .dep-num, .nav-label {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      .kpi-label, .form-label, .sa-crud-label, .sa-cd {
+        letter-spacing: 0.12em;
+        font-weight: 500;
+        color: var(--t3);
+      }
+      .kpi-meta, .pay-date { color: var(--t3); letter-spacing: 0.02em; }
+
+      /* Cifras grandes: serif fina, color marfil */
+      .kpi-num { font-weight: 400; letter-spacing: -0.015em; }
+      .kpi-num.gold { color: var(--t1); text-shadow: none; }
+      .kpi-num.em { color: var(--em); text-shadow: none; }
+      .kpi-num.am { color: var(--am); text-shadow: none; }
+      .kpi-num.rs { color: var(--rs); text-shadow: none; }
+
+      /* Barra lateral */
+      .sidebar {
+        background: linear-gradient(180deg, #0a0a0a 0%, #060606 100%);
+        border-right: 1px solid var(--b1);
+      }
+      .nav-item { color: var(--t2); border-radius: var(--rsm); }
+      .nav-item:hover { background: rgba(240, 236, 226, 0.05); color: var(--t1); }
+      .nav-item.active {
+        background: rgba(240, 236, 226, 0.07);
+        color: var(--t1);
+        border-color: var(--b2);
+      }
+      .nav-item.active svg { opacity: 1; }
+
+      /* Tarjetas: bordes finos, sombra suave, sin brillo dorado */
+      .kpi-card, .panel, .ccard, .sa-card, .rcp-card {
+        background: linear-gradient(160deg, #141414 0%, #0d0d0d 100%);
+        border: 1px solid var(--b1);
+        box-shadow: inset 0 1px 0 rgba(240, 236, 226, 0.04), 0 18px 40px rgba(0, 0, 0, 0.45);
+      }
+      .kpi-card::before {
+        background: linear-gradient(90deg, transparent 10%, rgba(240, 236, 226, 0.22) 50%, transparent 90%);
+      }
+      .kpi-card:hover {
+        transform: none;
+        box-shadow: inset 0 1px 0 rgba(240, 236, 226, 0.05), 0 22px 50px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--b3);
+      }
+
+      /* Tablas y formularios: máxima legibilidad */
+      table { font-family: "Plus Jakarta Sans", sans-serif; }
+      th {
+        color: var(--t3);
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        border-bottom: 1px solid var(--b2);
+      }
+      td { color: var(--t1); border-bottom: 1px solid var(--b1); }
+      tr:hover td { background: rgba(240, 236, 226, 0.025); }
+      .form-input, .form-select, .form-textarea, input, select, textarea {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        color: var(--t1);
+        background: #0c0c0c;
+        border: 1px solid var(--b2);
+        border-radius: var(--rsm);
+      }
+      .form-input:focus, .form-select:focus, .form-textarea:focus,
+      input:focus, select:focus, textarea:focus {
+        border-color: var(--t2);
+        box-shadow: 0 0 0 3px rgba(240, 236, 226, 0.06);
+        outline: none;
+      }
+
+      /* Ventanas emergentes */
+      .modal-overlay { background: rgba(4, 4, 4, 0.78); backdrop-filter: blur(10px); }
+      .modal {
+        background: linear-gradient(160deg, #151515, #0c0c0c);
+        border: 1px solid var(--b2);
+        box-shadow: 0 40px 100px rgba(0, 0, 0, 0.75);
+      }
+
+      /* Botones discretos */
+      .btn-confirm, .topbar-btn.primary {
+        background: var(--t1);
+        color: #0a0a0a;
+        border: 1px solid var(--t1);
+        font-weight: 600;
+        box-shadow: none;
+      }
+      .btn-confirm:hover, .topbar-btn.primary:hover { background: #ffffff; }
+      .btn-cancel, .btn-export, .topbar-btn {
+        background: transparent;
+        color: var(--t1);
+        border: 1px solid var(--b2);
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+      .btn-cancel:hover, .btn-export:hover, .topbar-btn:hover {
+        border-color: var(--t2);
+        background: rgba(240, 236, 226, 0.05);
+      }
+
+      /* Marca de la pantalla del PIN */
+      #pin-screen { background: #070707; }
+
+      @media (prefers-reduced-motion: reduce) {
+        * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      }
+</style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   </head>
   <body>
     <div id="atm"></div>
@@ -2735,7 +3014,7 @@
           </div>
           <div>
             <span class="sb-brand">Onyx</span>
-            <span class="sb-tagline">Arelis Mateo Jiménez — v2.0</span>
+            <span class="sb-tagline">Gestión de Alquileres — v2.0</span>
           </div>
         </div>
       </div>
@@ -2785,6 +3064,21 @@
           Finanzas
           <span class="nav-badge alert" id="nb-morosos">—</span>
         </div>
+        <div class="nav-item" onclick="switchPage('recibos', this)">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+            <path
+              d="M6 2h12a1 1 0 0 1 1 1v18l-3-2-3 2-3-2-3 2V3a1 1 0 0 1 1-1z"
+            />
+            <line x1="9" y1="8" x2="15" y2="8" />
+            <line x1="9" y1="12" x2="15" y2="12" />
+          </svg>
+          Recibos
+        </div>
         <div class="nav-item" onclick="switchPage('sistema', this)">
           <svg
             viewBox="0 0 24 24"
@@ -2822,8 +3116,8 @@
         </div>
       </div>
       <div class="sb-footer">
-        <span class="sb-owner">Arelis Mateo Jiménez</span>
-        <span class="sb-location">Cumbres del Paraíso · Bayona · SDO</span>
+        <span class="sb-owner">GESTIÓN APARTAMENTOS CUMBRE DEL PARAÍSO</span>
+        <span class="sb-location">Calle Trinitarias, Bloques 4 y 5.</span>
         <div class="live-pill">
           <span class="live-dot"></span
           ><span class="live-label">Sistema activo</span>
@@ -2902,7 +3196,7 @@
                 ><span
                   id="chart-total"
                   style="
-                    font-family: &quot;JetBrains Mono&quot;, monospace;
+                    font-family: &quot;Plus Jakarta Sans&quot;, sans-serif;
                     font-size: 10px;
                     color: var(--t3);
                   "
@@ -2928,7 +3222,7 @@
               <span class="panel-title">Últimos Pagos Registrados</span
               ><span
                 style="
-                  font-family: &quot;JetBrains Mono&quot;, monospace;
+                  font-family: &quot;Plus Jakarta Sans&quot;, sans-serif;
                   font-size: 10px;
                   color: var(--t3);
                 "
@@ -3026,7 +3320,7 @@
               ><span
                 id="fin-summary"
                 style="
-                  font-family: &quot;JetBrains Mono&quot;, monospace;
+                  font-family: &quot;Plus Jakarta Sans&quot;, sans-serif;
                   font-size: 10px;
                   color: var(--t3);
                 "
@@ -3056,7 +3350,7 @@
                 ><span
                   id="total-debt"
                   style="
-                    font-family: &quot;JetBrains Mono&quot;, monospace;
+                    font-family: &quot;Plus Jakarta Sans&quot;, sans-serif;
                     font-size: 10px;
                     color: var(--rs);
                   "
@@ -3090,7 +3384,7 @@
               ><span
                 id="hist-count"
                 style="
-                  font-family: &quot;JetBrains Mono&quot;, monospace;
+                  font-family: &quot;Plus Jakarta Sans&quot;, sans-serif;
                   font-size: 10px;
                   color: var(--t3);
                 "
@@ -3103,6 +3397,60 @@
           <!-- /panel fin-full -->
         </div>
         <!-- /page-finanzas -->
+        <div id="page-recibos" class="page">
+          <div class="sec-hdr">
+            <span class="sec-title">Recibos de Pago de Alquiler</span>
+            <span class="sec-sub" id="rcp-count">—</span>
+          </div>
+          <div class="rcp-banner" id="rcp-banner" style="display: none"></div>
+          <div class="kpi-row" id="rcp-kpis" style="margin-bottom: 16px"></div>
+          <div class="panel">
+            <div class="panel-head">
+              <span class="panel-title">Historial de Recibos Emitidos</span>
+            </div>
+            <div class="rcp-filters">
+              <input
+                id="rcp-f-q"
+                class="form-input"
+                placeholder="Buscar por n.º de recibo, inquilino o apartamento…"
+                oninput="rcpFiltrar()"
+              />
+              <select
+                id="rcp-f-apt"
+                class="form-select"
+                onchange="rcpFiltrar()"
+              ></select>
+              <select
+                id="rcp-f-anio"
+                class="form-select"
+                onchange="rcpFiltrar()"
+              ></select>
+              <select
+                id="rcp-f-mes"
+                class="form-select"
+                onchange="rcpFiltrar()"
+              ></select>
+              <button class="td-btn" onclick="rcpLimpiar()">Limpiar</button>
+            </div>
+            <div style="overflow-x: auto">
+              <table class="month-table">
+                <thead>
+                  <tr>
+                    <th>N.º Recibo</th>
+                    <th>Inquilino</th>
+                    <th>Apartamento</th>
+                    <th>Período</th>
+                    <th>Método</th>
+                    <th>Fecha y hora</th>
+                    <th>Importe</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="rcp-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
         <div id="page-sistema" class="page">
           <div class="sec-hdr">
             <span class="sec-title">Situación Actual de Inquilinos</span>
@@ -3160,6 +3508,10 @@
           </div>
         </div>
         <div class="form-group">
+          <label class="form-label">Hora del Pago</label>
+          <input type="time" class="form-input" id="f-hora" />
+        </div>
+        <div class="form-group">
           <label class="form-label">Método de Pago</label
           ><select class="form-select" id="f-metodo">
             <option value="transferencia">Transferencia Bancaria</option>
@@ -3193,6 +3545,64 @@
               <polyline points="20 6 9 17 4 12" />
             </svg>
             Confirmar Pago
+          </button>
+        </div>
+      </div>
+    </div>
+    <div
+      class="modal-overlay"
+      id="rcp-prev-overlay"
+      onclick="rcpCerrarFuera(event, 'rcp-prev-overlay')"
+    >
+      <div class="rcp-prev">
+        <div class="rcp-prev-head">
+          <span class="rcp-prev-title" id="rcp-prev-title">Recibo</span>
+          <span class="rcp-prev-actions">
+            <button class="td-btn" onclick="rcpImprimirActual()">
+              Imprimir
+            </button>
+            <button class="td-btn rcp-gold" onclick="rcpDescargarActual()">
+              Descargar PDF
+            </button>
+            <button class="td-btn" onclick="rcpCerrarPrev()">Cerrar</button>
+          </span>
+        </div>
+        <iframe id="rcp-prev-frame" title="Vista previa del recibo"></iframe>
+      </div>
+    </div>
+    <div
+      class="modal-overlay"
+      id="rcp-miss-overlay"
+      onclick="rcpCerrarFuera(event, 'rcp-miss-overlay')"
+    >
+      <div class="modal" style="width: 440px">
+        <span class="modal-title">Faltan datos para el recibo</span>
+        <span class="modal-sub"
+          >No se emite un recibo con datos incompletos</span
+        >
+        <ul id="rcp-miss-list" class="rcp-miss-list"></ul>
+        <p id="rcp-miss-hint" class="rcp-miss-hint"></p>
+        <div class="form-group" id="rcp-miss-hora-wrap" style="display: none">
+          <label class="form-label">Hora exacta del pago</label>
+          <input type="time" class="form-input" id="rcp-miss-hora" />
+        </div>
+        <div class="modal-actions">
+          <button
+            class="btn-cancel"
+            onclick="
+              document
+                .getElementById('rcp-miss-overlay')
+                .classList.remove('open')
+            "
+          >
+            Cerrar
+          </button>
+          <button
+            class="btn-confirm"
+            id="rcp-miss-ok"
+            onclick="rcpGuardarHora()"
+          >
+            Guardar y generar recibo
           </button>
         </div>
       </div>
@@ -3707,8 +4117,10 @@
           if (p.mes === checkMes && p.año === checkAño) return true;
           // Fallback: usar fecha real del pago si normalizarMes fallo
           if (p.fechaPago instanceof Date && !isNaN(p.fechaPago.getTime())) {
-            return p.fechaPago.getMonth() === checkMes &&
-                   p.fechaPago.getFullYear() === checkAño;
+            return (
+              p.fechaPago.getMonth() === checkMes &&
+              p.fechaPago.getFullYear() === checkAño
+            );
           }
           return false;
         });
@@ -3739,8 +4151,11 @@
         // Extrae {y, m, d} del startBase de un contrato (m es 0-indexed)
         function startYMD(c) {
           const raw =
-            c.startBase instanceof Date ? c.startBase
-            : new Date(String(c.startBase || "").substring(0, 10) + "T12:00:00");
+            c.startBase instanceof Date ?
+              c.startBase
+            : new Date(
+                String(c.startBase || "").substring(0, 10) + "T12:00:00",
+              );
           if (isNaN(raw.getTime())) return null;
           return { y: raw.getFullYear(), m: raw.getMonth(), d: raw.getDate() };
         }
@@ -3769,8 +4184,12 @@
           }
 
           // PASO 3: Hoy ≤ día de pago → revisar mes anterior
-          let prevMes = mes - 1, prevAño = año;
-          if (prevMes < 0) { prevMes = 11; prevAño = año - 1; }
+          let prevMes = mes - 1,
+            prevAño = año;
+          if (prevMes < 0) {
+            prevMes = 11;
+            prevAño = año - 1;
+          }
 
           // ¿Pagó el mes anterior? → AL DÍA
           if (pagoPorPeriodo(c.id, prevMes, prevAño)) return false;
@@ -3791,10 +4210,13 @@
 
         // Extrae {y, m, d} del startBase (m es 0-indexed)
         const sbRaw =
-          c.startBase instanceof Date ? c.startBase
+          c.startBase instanceof Date ?
+            c.startBase
           : new Date(String(c.startBase || "").substring(0, 10) + "T12:00:00");
-        const s = isNaN(sbRaw.getTime()) ? null
-          : { y: sbRaw.getFullYear(), m: sbRaw.getMonth(), d: sbRaw.getDate() };
+        const s =
+          isNaN(sbRaw.getTime()) ? null : (
+            { y: sbRaw.getFullYear(), m: sbRaw.getMonth(), d: sbRaw.getDate() }
+          );
 
         // ¿El contrato inició DESPUÉS del día pd en el período (pY, pM)?
         function nuevoParaPeriodo(pY, pM) {
@@ -3829,10 +4251,17 @@
           }
         } else {
           // PASO 3: aún no vence este mes → revisar mes anterior
-          let prevMes = mes - 1, prevAño = año;
-          if (prevMes < 0) { prevMes = 11; prevAño = año - 1; }
+          let prevMes = mes - 1,
+            prevAño = año;
+          if (prevMes < 0) {
+            prevMes = 11;
+            prevAño = año - 1;
+          }
 
-          if (pagoPorPeriodo(c.id, prevMes, prevAño) || nuevoParaPeriodo(prevAño, prevMes)) {
+          if (
+            pagoPorPeriodo(c.id, prevMes, prevAño) ||
+            nuevoParaPeriodo(prevAño, prevMes)
+          ) {
             estadoPago = "al_dia";
             deuda = 0;
           } else {
@@ -4016,8 +4445,8 @@
       </div>
       <div class="notes-box"><span class="notes-lbl">Notas</span><span class="notes-txt">${c.notes}</span></div>
       <div style="padding:0 0 4px;display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:8px">
-        <span style="font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--t3);letter-spacing:0.1em;display:flex;align-items:center;gap:5px">
-          <span style="width:5px;height:5px;border-radius:50%;background:var(--gold);display:inline-block;box-shadow:0 0 6px rgba(201,147,74,0.5)"></span>
+        <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:8px;color:var(--t3);letter-spacing:0.1em;display:flex;align-items:center;gap:5px">
+          <span style="width:5px;height:5px;border-radius:50%;background:var(--gold);display:inline-block;box-shadow:0 0 6px rgba(214,211,204,0.5)"></span>
           EDITABLE
         </span>
         <button class="td-btn" onclick="openContractModal('${c.id}')">✎ Editar contrato</button>
@@ -4231,7 +4660,7 @@
           ctx.lineTo(W - p.right, y);
           ctx.stroke();
           ctx.fillStyle = "#3C3C58";
-          ctx.font = "10px 'JetBrains Mono',monospace";
+          ctx.font = "10px 'Plus Jakarta Sans',sans-serif";
           ctx.textAlign = "right";
           ctx.fillText(
             "RD$" + ((maxVal * i) / 4 / 1000).toFixed(0) + "K",
@@ -4247,12 +4676,12 @@
           const bH = val > 0 ? (val / maxVal) * cH : 0;
           const y = p.top + cH - bH;
           const r = Math.min(5, bH / 2);
-          ctx.shadowColor = "rgba(201,147,74,0.35)";
+          ctx.shadowColor = "rgba(214,211,204,0.35)";
           ctx.shadowBlur = 16;
           const grad = ctx.createLinearGradient(0, y, 0, y + bH);
-          grad.addColorStop(0, "rgba(201,147,74,0.95)");
-          grad.addColorStop(0.6, "rgba(201,147,74,0.65)");
-          grad.addColorStop(1, "rgba(201,147,74,0.15)");
+          grad.addColorStop(0, "rgba(214,211,204,0.95)");
+          grad.addColorStop(0.6, "rgba(214,211,204,0.65)");
+          grad.addColorStop(1, "rgba(214,211,204,0.15)");
           ctx.fillStyle = grad;
           if (bH > 0) {
             ctx.beginPath();
@@ -4268,13 +4697,13 @@
           }
           ctx.shadowBlur = 0;
           if (val > 0) {
-            ctx.fillStyle = "rgba(201,147,74,0.85)";
-            ctx.font = "bold 9px 'JetBrains Mono',monospace";
+            ctx.fillStyle = "rgba(214,211,204,0.85)";
+            ctx.font = "bold 9px 'Plus Jakarta Sans',sans-serif";
             ctx.textAlign = "center";
             ctx.fillText(cur(val, true), x + barW / 2, y - 8);
           }
           ctx.fillStyle = "#44445A";
-          ctx.font = "9px 'JetBrains Mono',monospace";
+          ctx.font = "9px 'Plus Jakarta Sans',sans-serif";
           ctx.textAlign = "center";
           ctx.fillText(months[i], x + barW / 2, H - p.bottom + 18);
         });
@@ -4381,7 +4810,7 @@
       <td><span class="td-apt">${c.id}</span></td>
       <td><span class="td-name">${c.tenant.split("\n")[0]}</span></td>
       <td><span class="td-monto">${cur(c.rent)}</span></td>
-      <td style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--t2)">Día ${c.payDay}</td>
+      <td style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;color:var(--t2)">Día ${c.payDay}</td>
       <td><span class="td-estado ${estado}">${estadoLabel}</span></td>
       <td>${!paid ? `<button class="td-btn" onclick="openModalFor('${c.id}')">Registrar</button>` : "—"}</td>
     </tr>`;
@@ -4454,10 +4883,10 @@
           }).reduce((s, c) => s + c.rent, 0);
           const diff = cob - esp;
           rows += `<tr>
-      <td style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--t2)">${MONTHS_ES_LONG[m]} ${y}</td>
+      <td style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;color:var(--t2)">${MONTHS_ES_LONG[m]} ${y}</td>
       <td><span class="td-monto">${cur(esp)}</span></td>
       <td><span class="td-monto">${cur(cob)}</span></td>
-      <td style="font-family:'JetBrains Mono',monospace;font-size:12px;color:${diff >= 0 ? "var(--em)" : "var(--rs)"}">${diff >= 0 ? "+" : ""}${cur(diff)}</td>
+      <td style="font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;color:${diff >= 0 ? "var(--em)" : "var(--rs)"}">${diff >= 0 ? "+" : ""}${cur(diff)}</td>
     </tr>`;
         }
         if (monthsWithData === 0) {
@@ -4478,6 +4907,7 @@
         contratos: "Contratos",
         finanzas: "Finanzas",
         sistema: "Situación Actual",
+        recibos: "Recibos",
       };
       function switchPage(page, navEl) {
         document
@@ -4492,6 +4922,7 @@
         if (page === "contratos") renderAllCards();
         if (page === "finanzas") renderFinanzas();
         if (page === "sistema") renderSituacionActual();
+        if (page === "recibos") renderRecibos();
       }
 
       /* ═══════════════════════════════════════════════════════════════════════
@@ -4540,6 +4971,7 @@
       }
 
       async function submitPayment() {
+        if (RCP_SCHEMA_OK === null) await rcpProbe();
         const aptId = $("f-apt").value;
         const montoVal = parseFloat($("f-monto").value);
         const fechaVal = $("f-fecha").value;
@@ -4592,6 +5024,12 @@
                   anio: periodoAño,
                   metodo,
                   notas: notas || null,
+                  ...(RCP_SCHEMA_OK ?
+                    {
+                      hora_pago:
+                        (document.getElementById("f-hora") || {}).value || null,
+                    }
+                  : {}),
                 },
               ])
               .select(),
@@ -4622,6 +5060,10 @@
                 año: parseInt(p.anio, 10), // ALWAYS number — prevents "2026"===2026 false
                 metodo: p.metodo || "transferencia",
                 notas: p.notas || "",
+                mesDb: parseInt(p.mes, 10),
+                recibo: p.numero_recibo || null,
+                hora: p.hora_pago ? String(p.hora_pago).substring(0, 5) : "",
+                creado: p.created_at || null,
                 auto: false,
               })),
             );
@@ -4661,6 +5103,7 @@
             " registrado para " +
             (c ? c.tenant.split("\n")[0] : aptId),
         );
+        setTimeout(() => rcpAbrirPeriodo(aptId, periodoMes, periodoAño), 600);
       }
 
       /* ═══════════════════════════════════════════════════════════════════════
@@ -5023,7 +5466,7 @@
         <div><span class="sa-cd">Inicio</span><span class="sa-cv">${fmt(new Date(c.startBase))}</span></div>
         <div><span class="sa-cd">Vencimiento</span><span class="sa-cv">${pending ? "—" : fmt(end)}</span></div>
         <div><span class="sa-cd">${pending ? "Inicia en" : "Restante"}</span>
-          <div id="sa-cd-${id}" style="color:${pending ? "var(--am)" : cdColor};font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500">
+          <div id="sa-cd-${id}" style="color:${pending ? "var(--am)" : cdColor};font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:500">
             ${pad(rem.d, 3)}d ${pad(rem.h)}h ${pad(rem.m)}m
           </div>
         </div>
@@ -5054,7 +5497,7 @@
     </div>
     <div class="sa-card-footer">
       <div style="display:flex;flex-direction:column;gap:5px">
-        <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--t3);letter-spacing:0.08em">Renta: ${cur(c.rent)} · Día ${c.payDay}</span>
+        <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:9px;color:var(--t3);letter-spacing:0.08em">Renta: ${cur(c.rent)} · Día ${c.payDay}</span>
         <div style="display:flex;gap:6px;align-items:center">
           <button class="sa-crud-btn edit" onclick="openContractModal('${id}')" title="Editar información del contrato">
             ✎ Editar
@@ -5173,7 +5616,7 @@
             CONTRATOS = cr.map((c) => ({
               id: String(c.id),
               aptNombre: c.apt_nombre,
-              tenant: c.tenant,
+              tenant: String(c.tenant).replace(/\\n/g, "\n"),
               address: c.address,
               apt: c.apt,
               rent: parseFloat(c.rent),
@@ -5210,6 +5653,10 @@
                 año: parseInt(p.anio, 10), // ALWAYS number — prevents "2026"===2026 false
                 metodo: p.metodo || "transferencia",
                 notas: p.notas || "",
+                mesDb: parseInt(p.mes, 10),
+                recibo: p.numero_recibo || null,
+                hora: p.hora_pago ? String(p.hora_pago).substring(0, 5) : "",
+                creado: p.created_at || null,
                 auto: false,
               })),
             );
@@ -5730,7 +6177,7 @@
           .join("");
 
         const html = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
-          <title>Onyx Realty — Reporte ${MONTHS_ES_LONG[mes]} ${año}</title>
+          <title>Gestión Apartamentos Cumbre del Paraíso — Reporte ${MONTHS_ES_LONG[mes]} ${año}</title>
           <style>
             *{margin:0;padding:0;box-sizing:border-box}
             body{font-family:'Segoe UI',Arial,sans-serif;color:#1a1a2e;padding:32px;font-size:12px}
@@ -5749,8 +6196,8 @@
             .footer{margin-top:24px;font-size:9px;color:#aaa;text-align:right;padding-top:12px;border-top:1px solid #eee}
             @media print{body{padding:20px}@page{margin:1.5cm}}
           </style></head><body>
-          <h1>Onyx Realty</h1>
-          <div class="sub">Reporte Financiero — ${MONTHS_ES_LONG[mes]} ${año} · Arelis Mateo Jiménez</div>
+          <h1>Gestión Apartamentos Cumbre del Paraíso</h1>
+          <div class="sub">Reporte Financiero — ${MONTHS_ES_LONG[mes]} ${año} · GESTIÓN APARTAMENTOS CUMBRE DEL PARAÍSO · Calle Trinitarias, Bloques 4 y 5.</div>
           <div class="kpis">
             <div class="kpi"><span class="kpi-label">Ingresos Esperados / Mes</span><span class="kpi-num gold">RD$${Number(totalMonthly).toLocaleString("es-DO")}</span></div>
             <div class="kpi"><span class="kpi-label">Cobrado Este Mes</span><span class="kpi-num em">RD$${Number(ingresosEste).toLocaleString("es-DO")}</span></div>
@@ -5991,6 +6438,1032 @@
         clearTimeout(_toastTimer);
         _toastTimer = setTimeout(() => toast.classList.remove("show"), 3400);
       }
+    </script>
+    <script>
+      /* ═══════════════════════════════════════════════════════════════════════
+   RECIBOS — NÚCLEO (funciones puras + generador de PDF A4)
+   ═══════════════════════════════════════════════════════════════════════ */
+      const RCP_ENTIDAD = "GESTIÓN APARTAMENTOS CUMBRE DEL PARAÍSO";
+      const RCP_DIRECCION = "Calle Trinitarias, Bloques 4 y 5.";
+      const RCP_ARCHIVO = {}; // contratos inactivos (inquilinos anteriores) para recibos históricos
+      const RCP_MESES = [
+        "enero",
+        "febrero",
+        "marzo",
+        "abril",
+        "mayo",
+        "junio",
+        "julio",
+        "agosto",
+        "septiembre",
+        "octubre",
+        "noviembre",
+        "diciembre",
+      ];
+
+      /* ── Número a letras (pesos dominicanos) ─────────────────────────────── */
+      function rcpNumALetras(n) {
+        n = Math.floor(Math.abs(n));
+        const U = [
+          "cero",
+          "uno",
+          "dos",
+          "tres",
+          "cuatro",
+          "cinco",
+          "seis",
+          "siete",
+          "ocho",
+          "nueve",
+          "diez",
+          "once",
+          "doce",
+          "trece",
+          "catorce",
+          "quince",
+          "dieciséis",
+          "diecisiete",
+          "dieciocho",
+          "diecinueve",
+          "veinte",
+          "veintiuno",
+          "veintidós",
+          "veintitrés",
+          "veinticuatro",
+          "veinticinco",
+          "veintiséis",
+          "veintisiete",
+          "veintiocho",
+          "veintinueve",
+        ];
+        const D = [
+          "",
+          "",
+          "",
+          "treinta",
+          "cuarenta",
+          "cincuenta",
+          "sesenta",
+          "setenta",
+          "ochenta",
+          "noventa",
+        ];
+        const C = [
+          "",
+          "ciento",
+          "doscientos",
+          "trescientos",
+          "cuatrocientos",
+          "quinientos",
+          "seiscientos",
+          "setecientos",
+          "ochocientos",
+          "novecientos",
+        ];
+        const menor1000 = (x) => {
+          if (x === 0) return "";
+          if (x === 100) return "cien";
+          let s = "";
+          const c = Math.floor(x / 100),
+            r = x % 100;
+          if (c) s += C[c] + (r ? " " : "");
+          if (r < 30) s += r ? U[r] : "";
+          else {
+            const d = Math.floor(r / 10),
+              u = r % 10;
+            s += D[d] + (u ? " y " + U[u] : "");
+          }
+          return s;
+        };
+        const apocope = (s) =>
+          s.replace(/veintiuno$/, "veintiún").replace(/uno$/, "un");
+        if (n === 0) return "cero";
+        const millones = Math.floor(n / 1e6),
+          miles = Math.floor((n % 1e6) / 1000),
+          resto = n % 1000;
+        const out = [];
+        if (millones)
+          out.push(
+            millones === 1 ? "un millón" : (
+              apocope(menor1000(millones)) + " millones"
+            ),
+          );
+        if (miles)
+          out.push(miles === 1 ? "mil" : apocope(menor1000(miles)) + " mil");
+        if (resto) out.push(menor1000(resto));
+        return out.join(" ");
+      }
+
+      function rcpMontoEnLetras(monto) {
+        const entero = Math.floor(monto + 1e-9);
+        const cent = Math.round((monto - entero) * 100);
+        let palabras = rcpNumALetras(entero).toUpperCase();
+        if (entero === 1) palabras = "UN";
+        const unidad = entero === 1 ? "PESO DOMINICANO" : "PESOS DOMINICANOS";
+        const de = entero >= 1e6 && entero % 1e6 === 0 ? " DE" : "";
+        return `${palabras}${de} ${unidad} CON ${String(cent).padStart(2, "0")}/100`;
+      }
+
+      function rcpMonto(n) {
+        return (
+          "RD$ " +
+          Number(n).toLocaleString("en-US", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })
+        );
+      }
+
+      /* Fechas desde "YYYY-MM-DD" sin zonas horarias */
+      function rcpFechaLarga(iso) {
+        const [y, m, d] = iso.split("-").map(Number);
+        return `${d} de ${RCP_MESES[m - 1]} de ${y}`;
+      }
+      function rcpFechaCorta(iso) {
+        const [y, m, d] = iso.split("-").map(Number);
+        return `${String(d).padStart(2, "0")}/${String(m).padStart(2, "0")}/${y}`;
+      }
+      function rcpHora12(hhmm) {
+        const [h, m] = hhmm.split(":").map(Number);
+        const suf = h >= 12 ? "p. m." : "a. m.";
+        const h12 = h % 12 === 0 ? 12 : h % 12;
+        return `${h12}:${String(m).padStart(2, "0")} ${suf}`;
+      }
+
+      /* ── Generador del PDF ───────────────────────────────────────────────────
+   data = { numero, inquilino, aptId, aptNombre, unidad, direccion, monto,
+            fecha:"YYYY-MM-DD", hora:"HH:MM", periodo, concepto, metodo,
+            notas, emitido:"YYYY-MM-DD HH:MM" | "" }                        */
+      function rcpBuildPDF(JsPDF, data) {
+        const doc = new JsPDF({
+          unit: "mm",
+          format: "a4",
+          orientation: "portrait",
+        });
+        doc.setProperties({
+          title: "Recibo " + data.numero,
+          subject: "Recibo de pago de alquiler",
+          author: RCP_ENTIDAD,
+          creator: RCP_ENTIDAD,
+        });
+
+        const W = 210,
+          H = 297,
+          M = 16,
+          CW = W - 2 * M;
+        const INK = [24, 32, 51],
+          NAVY = [27, 42, 74],
+          GOLD = [160, 120, 55],
+          GRAY = [104, 112, 124],
+          RULE = [208, 213, 222],
+          PANEL = [246, 247, 250],
+          GREEN = [20, 128, 88],
+          AMBER = [176, 100, 14],
+          STAMP = [31, 58, 122];
+        const setFill = (c) => doc.setFillColor(c[0], c[1], c[2]);
+        const setDraw = (c) => doc.setDrawColor(c[0], c[1], c[2]);
+        const setText = (c) => doc.setTextColor(c[0], c[1], c[2]);
+
+        const saldo =
+          data.renta && data.monto < data.renta - 0.005 ?
+            data.renta - data.monto
+          : 0;
+
+        /* ── Franja superior ───────────────────────────────────────────────── */
+        setFill(NAVY);
+        doc.rect(0, 0, W, 4, "F");
+        setFill(GOLD);
+        doc.rect(0, 4, W, 0.7, "F");
+
+        /* ── Encabezado institucional ──────────────────────────────────────── */
+        const ex = M,
+          ey = 12,
+          es = 17;
+        setFill(NAVY);
+        doc.roundedRect(ex, ey, es, es, 1.6, 1.6, "F");
+        setFill([236, 238, 244]);
+        doc.triangle(
+          ex + 2.6,
+          ey + 12.8,
+          ex + 8.2,
+          ey + 4.2,
+          ex + 13.8,
+          ey + 12.8,
+          "F",
+        );
+        setFill(GOLD);
+        doc.triangle(
+          ex + 8.4,
+          ey + 12.8,
+          ex + 11.9,
+          ey + 7.6,
+          ex + 15.4,
+          ey + 12.8,
+          "F",
+        );
+        setDraw(GOLD);
+        doc.setLineWidth(0.35);
+        doc.line(ex + 2.6, ey + 14.4, ex + 15.4, ey + 14.4);
+
+        const tx = ex + es + 5;
+        const maxNameW = W - M - 54 - tx;
+        doc.setFont("helvetica", "bold");
+        let fs = 12.5;
+        const nameW = (s) => {
+          doc.setFontSize(s);
+          return (
+            doc.getTextWidth(RCP_ENTIDAD) + 0.25 * (RCP_ENTIDAD.length - 1)
+          );
+        };
+        while (fs > 8.5 && nameW(fs) > maxNameW) fs -= 0.25;
+        doc.setFontSize(fs);
+        setText(NAVY);
+        doc.text(RCP_ENTIDAD, tx, 20.2, { charSpace: 0.25 });
+        setFill(GOLD);
+        doc.rect(tx, 22.6, 14, 0.6, "F");
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8.4);
+        setText(INK);
+        doc.text(RCP_DIRECCION, tx, 27.6);
+        doc.setFontSize(7);
+        setText(GRAY);
+        doc.text("ADMINISTRACIÓN DE ALQUILERES", tx, 32, { charSpace: 0.6 });
+
+        /* Caja del número de recibo */
+        const bw = 50,
+          bx = W - M - bw,
+          by = 12,
+          bh = 20;
+        setFill(PANEL);
+        setDraw(RULE);
+        doc.setLineWidth(0.25);
+        doc.rect(bx, by, bw, bh, "FD");
+        setFill(NAVY);
+        doc.rect(bx, by, bw, 6, "F");
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(6.6);
+        setText([255, 255, 255]);
+        doc.text("RECIBO N.º", bx + bw / 2, by + 4.1, {
+          align: "center",
+          charSpace: 0.9,
+        });
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(12.5);
+        setText(INK);
+        doc.text(data.numero, bx + bw / 2, by + 14.6, { align: "center" });
+
+        setDraw(NAVY);
+        doc.setLineWidth(0.6);
+        doc.line(M, 39, W - M, 39);
+        setDraw(GOLD);
+        doc.setLineWidth(0.2);
+        doc.line(M, 40.2, W - M, 40.2);
+
+        /* ── Título y estado ───────────────────────────────────────────────── */
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(14.5);
+        setText(INK);
+        doc.text("RECIBO DE PAGO DE ALQUILER", M, 51, { charSpace: 0.4 });
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8);
+        setText(GRAY);
+        doc.text("Constancia de pago de renta mensual", M, 56);
+
+        const estado = saldo > 0 ? "PAGO PARCIAL" : "PAGADO";
+        const ecol = saldo > 0 ? AMBER : GREEN;
+        const ew = 40;
+        setFill(saldo > 0 ? [253, 243, 228] : [232, 245, 239]);
+        setDraw(ecol);
+        doc.setLineWidth(0.5);
+        doc.roundedRect(W - M - ew, 45, ew, 9.5, 1.6, 1.6, "FD");
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(8.8);
+        setText(ecol);
+        doc.text(estado, W - M - ew / 2, 51.1, {
+          align: "center",
+          charSpace: 0.5,
+        });
+
+        /* ── Utilidades de tabla ───────────────────────────────────────────── */
+        let y = 61;
+        const section = (title) => {
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(7.6);
+          setText(GOLD);
+          doc.text(title, M, y, { charSpace: 1 });
+          setDraw(RULE);
+          doc.setLineWidth(0.3);
+          doc.line(M, y + 2.2, W - M, y + 2.2);
+          y += 5.2;
+        };
+        /* cells: [{ l: etiqueta, v: valor, w: fracción del ancho }] — celdas contiguas, misma altura */
+        const row = (cells, fill) => {
+          const prepared = cells.map((c) => {
+            const w = CW * c.w;
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(9.6);
+            const lines = doc.splitTextToSize(String(c.v), w - 7);
+            return { ...c, w, lines };
+          });
+          const h =
+            9.4 +
+            (Math.max(...prepared.map((c) => c.lines.length)) - 1) * 4.3 +
+            3;
+          let x = M;
+          prepared.forEach((c) => {
+            if (fill) setFill(PANEL);
+            else setFill([255, 255, 255]);
+            setDraw(RULE);
+            doc.setLineWidth(0.25);
+            doc.rect(x, y, c.w, h, "FD");
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(6.3);
+            setText(GRAY);
+            doc.text(c.l.toUpperCase(), x + 3.5, y + 4.4, { charSpace: 0.55 });
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(9.6);
+            setText(INK);
+            doc.text(c.lines, x + 3.5, y + 9.2);
+            x += c.w;
+          });
+          y += h;
+        };
+
+        /* ── Fechas ────────────────────────────────────────────────────────── */
+        row(
+          [
+            {
+              l: "Fecha de emisión",
+              v: data.emitido || rcpFechaCorta(data.fecha),
+              w: 1 / 3,
+            },
+            { l: "Fecha del pago", v: rcpFechaLarga(data.fecha), w: 1 / 3 },
+            { l: "Hora del pago", v: rcpHora12(data.hora), w: 1 / 3 },
+          ],
+          true,
+        );
+
+        /* ── Arrendatario e inmueble ───────────────────────────────────────── */
+        y += 6;
+        section("DATOS DEL ARRENDATARIO");
+        row([{ l: "Recibimos de (arrendatario)", v: data.inquilino, w: 1 }]);
+        row([
+          {
+            l: "Apartamento",
+            v: data.aptId + "  ·  " + data.aptNombre,
+            w: 0.6,
+          },
+          { l: "Unidad", v: data.unidad || "—", w: 0.4 },
+        ]);
+        row([{ l: "Dirección del inmueble", v: data.direccion, w: 1 }]);
+
+        /* ── Detalle del pago ──────────────────────────────────────────────── */
+        y += 6;
+        section("DETALLE DEL PAGO");
+        row([{ l: "Concepto del pago", v: data.concepto, w: 1 }]);
+        row([
+          { l: "Período de alquiler", v: data.periodo, w: 0.5 },
+          { l: "Método de pago", v: data.metodo, w: 0.5 },
+        ]);
+
+        /* ── Importe ───────────────────────────────────────────────────────── */
+        y += 4;
+        const ph = 25;
+        setFill(PANEL);
+        setDraw(RULE);
+        doc.setLineWidth(0.25);
+        doc.rect(M, y, CW, ph, "FD");
+        setFill(NAVY);
+        doc.rect(M, y, 1.4, ph, "F");
+        const leftW = saldo > 0 ? CW * 0.64 : CW;
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(6.6);
+        setText(GRAY);
+        doc.text("IMPORTE RECIBIDO", M + 7, y + 6.6, { charSpace: 0.8 });
+        doc.setFont("times", "bold");
+        doc.setFontSize(25);
+        setText(INK);
+        doc.text(rcpMonto(data.monto), M + 7, y + 16.6);
+        doc.setFont("helvetica", "italic");
+        doc.setFontSize(7.2);
+        setText(GRAY);
+        doc.text(
+          doc
+            .splitTextToSize("Son: " + rcpMontoEnLetras(data.monto), leftW - 12)
+            .slice(0, 2),
+          M + 7,
+          y + 21.4,
+        );
+        if (saldo > 0) {
+          const sx = M + leftW;
+          setDraw(RULE);
+          doc.setLineWidth(0.3);
+          doc.line(sx, y + 4, sx, y + ph - 4);
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(6.6);
+          setText(GRAY);
+          doc.text("SALDO PENDIENTE", sx + 7, y + 6.6, { charSpace: 0.8 });
+          doc.setFont("times", "bold");
+          doc.setFontSize(17);
+          setText(AMBER);
+          doc.text(rcpMonto(saldo), sx + 7, y + 15.4);
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(7);
+          setText(GRAY);
+          doc.text(
+            "Alquiler mensual: " + rcpMonto(data.renta),
+            sx + 7,
+            y + 21.4,
+          );
+        }
+        y += ph;
+
+        /* ── Observaciones ─────────────────────────────────────────────────── */
+        if (data.notas) {
+          y += 5;
+          section("OBSERVACIONES");
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(8.8);
+          let obs = doc.splitTextToSize(String(data.notas), CW - 8);
+          if (obs.length > 2) {
+            obs = obs.slice(0, 2);
+            obs[1] = obs[1].replace(/\s*\S{0,3}$/, "") + "…";
+          }
+          const oh = 5 + obs.length * 4.3 + 2;
+          setFill([255, 255, 255]);
+          setDraw(RULE);
+          doc.setLineWidth(0.25);
+          doc.rect(M, y, CW, oh, "FD");
+          setText(INK);
+          doc.text(obs, M + 4, y + 5.6);
+          y += oh;
+        }
+
+        /* ── Validación administrativa y sello ─────────────────────────────── */
+        y = Math.max(y + 5, 220);
+        section("VALIDACIÓN ADMINISTRATIVA");
+        const vy = y,
+          vh = 36;
+        setDraw(RULE);
+        doc.setLineWidth(0.25);
+        doc.rect(M, vy, 100, vh, "D");
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(6.3);
+        setText(GRAY);
+        doc.text("FIRMA DEL RESPONSABLE", M + 5, vy + 5.2, { charSpace: 0.55 });
+        setDraw(INK);
+        doc.setLineWidth(0.3);
+        doc.line(M + 5, vy + 24, M + 95, vy + 24);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(7.4);
+        setText(GRAY);
+        doc.text("Responsable de administración", M + 5, vy + 28);
+        doc.text("Fecha de validación:", M + 5, vy + 34);
+        setDraw(RULE);
+        doc.setLineWidth(0.3);
+        doc.line(M + 34, vy + 34.4, M + 70, vy + 34.4);
+
+        /* Sello administrativo (institucional, sin firma personal) */
+        const cx = W - M - 27,
+          cy = vy + vh / 2,
+          R = 17.4;
+        const arc = (txt, r, centerDeg, top, size) => {
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(size);
+          const gap = 0.18;
+          const ws = [...txt].map((ch) => doc.getTextWidth(ch));
+          const total = ws.reduce((a, b) => a + b, 0) + gap * (ws.length - 1);
+          let cum = 0;
+          [...txt].forEach((ch, i) => {
+            const mid = (cum + ws[i] / 2) / r - total / (2 * r);
+            cum += ws[i] + gap;
+            if (ch === " ") return;
+            if (top) {
+              const t = (centerDeg * Math.PI) / 180 + mid;
+              const px = cx + r * Math.sin(t),
+                py = cy - r * Math.cos(t);
+              doc.text(
+                ch,
+                px - (ws[i] / 2) * Math.cos(t),
+                py - (ws[i] / 2) * Math.sin(t),
+                { angle: (-t * 180) / Math.PI },
+              );
+            } else {
+              const p = mid;
+              const px = cx + r * Math.sin(p),
+                py = cy + r * Math.cos(p);
+              doc.text(
+                ch,
+                px - (ws[i] / 2) * Math.cos(p),
+                py + (ws[i] / 2) * Math.sin(p),
+                { angle: (p * 180) / Math.PI },
+              );
+            }
+          });
+        };
+        setDraw(STAMP);
+        setText(STAMP);
+        doc.setLineWidth(0.8);
+        doc.circle(cx, cy, R, "S");
+        doc.setLineWidth(0.25);
+        doc.circle(cx, cy, R - 1.6, "S");
+        doc.circle(cx, cy, 10.4, "S");
+        arc(RCP_ENTIDAD, 12.3, 0, true, 4.5);
+        arc("SELLO ADMINISTRATIVO", 15.1, 0, false, 4.6);
+        setFill(STAMP);
+        [115, 245].forEach((a) => {
+          const t = (a * Math.PI) / 180;
+          doc.circle(
+            cx + 13.7 * Math.sin(t),
+            cy - 13.7 * Math.cos(t),
+            0.5,
+            "F",
+          );
+        });
+        doc.triangle(
+          cx - 5,
+          cy + 1.6,
+          cx - 1.4,
+          cy - 5.4,
+          cx + 2.2,
+          cy + 1.6,
+          "F",
+        );
+        doc.triangle(
+          cx - 0.6,
+          cy + 1.6,
+          cx + 2.4,
+          cy - 2.6,
+          cx + 5.4,
+          cy + 1.6,
+          "F",
+        );
+        doc.setLineWidth(0.3);
+        doc.line(cx - 6, cy + 3, cx + 6, cy + 3);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(4.2);
+        doc.text("ADMINISTRACIÓN", cx, cy + 6.4, {
+          align: "center",
+          charSpace: 0.2,
+        });
+
+        /* ── Pie ───────────────────────────────────────────────────────────── */
+        setDraw(RULE);
+        doc.setLineWidth(0.3);
+        doc.line(M, 270.5, W - M, 270.5);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(6.8);
+        setText(GRAY);
+        const legal = doc.splitTextToSize(
+          "Documento administrativo emitido electrónicamente. El número de recibo es único y queda registrado en el sistema. " +
+            "Conserve este documento como constancia de pago. El sello es de uso administrativo y no constituye una certificación oficial.",
+          CW,
+        );
+        doc.text(legal, W / 2, 275.2, { align: "center" });
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(7);
+        setText(INK);
+        doc.text(data.numero + "  ·  Contrato " + data.aptId, M, 286);
+        doc.setFont("helvetica", "normal");
+        setText(GRAY);
+        doc.text(RCP_ENTIDAD, W / 2, 286, { align: "center" });
+        doc.text("Página 1 de 1", W - M, 286, { align: "right" });
+
+        setFill(NAVY);
+        doc.rect(0, H - 4, W, 4, "F");
+        return doc;
+      }
+
+      /* ═══════════════════════════════════════════════════════════════════════
+   RECIBOS — INTERFAZ (página, vista previa, datos faltantes)
+   ═══════════════════════════════════════════════════════════════════════ */
+      let RCP_SCHEMA_OK = null; // ¿existen numero_recibo y hora_pago en la BD?
+      let RCP_CUR = null; // recibo abierto en la vista previa
+      let RCP_FILTRO = { q: "", apt: "", anio: "", mes: "" };
+      let RCP_PEND_ID = null; // pago al que se le está pidiendo un dato
+
+      const rcpEsc = (s) =>
+        String(s ?? "").replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+
+      async function rcpProbe() {
+        try {
+          const { error } = await _sb
+            .from("pagos")
+            .select("numero_recibo,hora_pago")
+            .limit(1);
+          RCP_SCHEMA_OK = !error;
+        } catch (e) {
+          RCP_SCHEMA_OK = false;
+        }
+        const pg = document.getElementById("page-recibos");
+        if (pg && pg.classList.contains("active")) renderRecibos();
+        return RCP_SCHEMA_OK;
+      }
+
+      /* Contrato activo, o archivado si el inquilino ya no está (conserva recibos históricos) */
+      function rcpContrato(id) {
+        return CONTRATOS.find((x) => x.id === id) || RCP_ARCHIVO[id] || null;
+      }
+      async function rcpCargarArchivo() {
+        try {
+          const { data, error } = await _sb
+            .from("contratos")
+            .select("*")
+            .eq("activo", false);
+          if (error || !Array.isArray(data)) return;
+          data.forEach((c) => {
+            RCP_ARCHIVO[String(c.id)] = {
+              id: String(c.id),
+              aptNombre: c.apt_nombre,
+              tenant: String(c.tenant || "").replace(/\\n/g, "\n"),
+              address: c.address,
+              apt: c.apt,
+              rent: parseFloat(c.rent),
+              archivado: true,
+            };
+          });
+          const pg = document.getElementById("page-recibos");
+          if (pg && pg.classList.contains("active")) renderRecibos(true);
+        } catch (e) {
+          console.warn(
+            "[Recibos] No se pudo cargar el archivo de contratos",
+            e,
+          );
+        }
+      }
+
+      /* ── Datos de un pago → datos del recibo (sin inventar nada) ─────────── */
+      function rcpNombres(c) {
+        return String((c && c.tenant) || "")
+          .replace(/\\n/g, "\n")
+          .split("\n")
+          .map((s) => s.replace(/^\s*&\s*/, "").trim())
+          .filter(Boolean);
+      }
+      function rcpIso(d) {
+        return (
+          d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate())
+        );
+      }
+      function rcpPeriodo(p) {
+        const m = Number(p.mesDb);
+        return m >= 1 && m <= 12 ?
+            MONTHS_ES_LONG[m - 1] + " " + p.año
+          : MONTHS_ES_LONG[p.mes] + " " + p.año;
+      }
+      function rcpMetodo(m) {
+        return (
+          {
+            transferencia: "Transferencia bancaria",
+            efectivo: "Efectivo",
+            cheque: "Cheque",
+          }[m] || m
+        );
+      }
+
+      function rcpDatos(p) {
+        const c = rcpContrato(p.contratoId);
+        const falta = [];
+        const nombres = rcpNombres(c);
+        if (!c)
+          falta.push("Contrato " + p.contratoId + " no encontrado o inactivo");
+        else {
+          if (!nombres.length) falta.push("Nombre del inquilino");
+          if (!c.address) falta.push("Dirección del inmueble");
+          if (!c.aptNombre) falta.push("Identificación del apartamento");
+        }
+        if (!(p.monto > 0)) falta.push("Importe pagado");
+        if (!p.recibo) falta.push("Número de recibo");
+        if (!p.hora) falta.push("Hora exacta del pago");
+        if (falta.length) return { falta, data: null, c };
+        const periodo = rcpPeriodo(p);
+        let emitido = "";
+        if (p.creado) {
+          const d = new Date(p.creado);
+          if (!isNaN(d))
+            emitido =
+              rcpFechaCorta(rcpIso(d)) +
+              " " +
+              rcpHora12(pad(d.getHours()) + ":" + pad(d.getMinutes()));
+        }
+        return {
+          falta,
+          c,
+          data: {
+            numero: p.recibo,
+            inquilino: nombres.join(" y "),
+            aptId: c.id,
+            aptNombre: c.aptNombre,
+            unidad: c.apt || "",
+            direccion: c.address,
+            monto: p.monto,
+            renta: c.rent,
+            fecha: rcpIso(p.fechaPago),
+            hora: p.hora,
+            periodo,
+            concepto: "Pago de alquiler mensual — período " + periodo,
+            metodo: rcpMetodo(p.metodo),
+            notas: p.notas || "",
+            emitido,
+          },
+        };
+      }
+
+      function rcpNombreArchivo(d) {
+        return "Recibo_" + d.numero + "_" + d.aptId + ".pdf";
+      }
+      function rcpHacerPDF(d) {
+        return rcpBuildPDF(window.jspdf.jsPDF, d);
+      }
+
+      /* ── Abrir / descargar ───────────────────────────────────────────────── */
+      function rcpBuscar(id) {
+        return PAGOS_HISTORICOS.find((x) => String(x.id) === String(id));
+      }
+
+      function rcpAbrir(id) {
+        const p = rcpBuscar(id);
+        if (!p) return;
+        if (!window.jspdf) {
+          showToastMsg(
+            "⚠ No se cargó el generador de PDF. Revisa tu conexión.",
+            true,
+          );
+          return;
+        }
+        const r = rcpDatos(p);
+        if (r.falta.length) return rcpPedirDatos(p, r.falta);
+        const doc = rcpHacerPDF(r.data);
+        const url = URL.createObjectURL(doc.output("blob"));
+        if (RCP_CUR) URL.revokeObjectURL(RCP_CUR.url);
+        RCP_CUR = {
+          doc,
+          url,
+          name: rcpNombreArchivo(r.data),
+          numero: r.data.numero,
+        };
+        document.getElementById("rcp-prev-title").textContent =
+          "Recibo " + r.data.numero;
+        document.getElementById("rcp-prev-frame").src =
+          url + "#toolbar=0&navpanes=0&view=FitH";
+        document.getElementById("rcp-prev-overlay").classList.add("open");
+      }
+
+      function rcpDescargar(id) {
+        const p = rcpBuscar(id);
+        if (!p) return;
+        if (!window.jspdf) {
+          showToastMsg("⚠ No se cargó el generador de PDF.", true);
+          return;
+        }
+        const r = rcpDatos(p);
+        if (r.falta.length) return rcpPedirDatos(p, r.falta);
+        rcpHacerPDF(r.data).save(rcpNombreArchivo(r.data));
+        showToastMsg("Recibo " + r.data.numero + " descargado");
+      }
+      function rcpDescargarActual() {
+        if (RCP_CUR) {
+          RCP_CUR.doc.save(RCP_CUR.name);
+          showToastMsg("Recibo " + RCP_CUR.numero + " descargado");
+        }
+      }
+      function rcpImprimirActual() {
+        if (!RCP_CUR) return;
+        try {
+          const f = document.getElementById("rcp-prev-frame");
+          f.contentWindow.focus();
+          f.contentWindow.print();
+        } catch (e) {
+          window.open(RCP_CUR.url, "_blank");
+        }
+      }
+      function rcpCerrarPrev() {
+        document.getElementById("rcp-prev-overlay").classList.remove("open");
+        document.getElementById("rcp-prev-frame").src = "about:blank";
+        if (RCP_CUR) {
+          URL.revokeObjectURL(RCP_CUR.url);
+          RCP_CUR = null;
+        }
+      }
+      function rcpCerrarFuera(e, id) {
+        if (e.target.id !== id) return;
+        if (id === "rcp-prev-overlay") rcpCerrarPrev();
+        else document.getElementById(id).classList.remove("open");
+      }
+
+      /* Recibo del pago recién registrado (se abre solo al confirmar un pago) */
+      function rcpAbrirPeriodo(contratoId, mesJs, anio) {
+        if (RCP_SCHEMA_OK === false) return;
+        const p = PAGOS_HISTORICOS.find(
+          (x) =>
+            x.contratoId === contratoId &&
+            Number(x.mesDb) === mesJs + 1 &&
+            x.año === anio,
+        );
+        if (p) rcpAbrir(p.id);
+      }
+
+      /* ── Datos faltantes: se piden antes de generar ──────────────────────── */
+      function rcpPedirDatos(p, falta) {
+        RCP_PEND_ID = p.id;
+        const soloHora =
+          falta.length === 1 && falta[0] === "Hora exacta del pago";
+        const sinMig = !p.recibo;
+        document.getElementById("rcp-miss-list").innerHTML = falta
+          .map((f) => "<li>" + rcpEsc(f) + "</li>")
+          .join("");
+        document.getElementById("rcp-miss-hora-wrap").style.display =
+          falta.includes("Hora exacta del pago") && !sinMig ? "block" : "none";
+        document.getElementById("rcp-miss-hint").textContent =
+          sinMig ?
+            "Primero ejecuta recibos_migracion.sql en Supabase (SQL Editor). Eso asigna el número único a cada recibo."
+          : soloHora ?
+            "Indica la hora exacta en que se recibió este pago para poder emitir el recibo."
+          : "Completa estos datos en el contrato o en el pago antes de emitir el recibo.";
+        document.getElementById("rcp-miss-ok").style.display =
+          soloHora ? "inline-block" : "none";
+        document.getElementById("rcp-miss-hora").value = "";
+        document.getElementById("rcp-miss-overlay").classList.add("open");
+      }
+
+      async function rcpGuardarHora() {
+        const hora = document.getElementById("rcp-miss-hora").value;
+        if (!hora) {
+          showToastMsg("⚠ Indica la hora del pago", true);
+          return;
+        }
+        try {
+          await sbQuery(() =>
+            _sb.from("pagos").update({ hora_pago: hora }).eq("id", RCP_PEND_ID),
+          );
+        } catch (e) {
+          showToastMsg("⚠ No se pudo guardar: " + e.message, true);
+          return;
+        }
+        const p = rcpBuscar(RCP_PEND_ID);
+        if (p) p.hora = hora;
+        document.getElementById("rcp-miss-overlay").classList.remove("open");
+        renderRecibos();
+        rcpAbrir(RCP_PEND_ID);
+      }
+
+      /* ── Página: historial de recibos ────────────────────────────────────── */
+      function rcpFiltrar() {
+        RCP_FILTRO.q = document
+          .getElementById("rcp-f-q")
+          .value.trim()
+          .toLowerCase();
+        RCP_FILTRO.apt = document.getElementById("rcp-f-apt").value;
+        RCP_FILTRO.anio = document.getElementById("rcp-f-anio").value;
+        RCP_FILTRO.mes = document.getElementById("rcp-f-mes").value;
+        renderRecibos(true);
+      }
+      function rcpLimpiar() {
+        ["rcp-f-q", "rcp-f-apt", "rcp-f-anio", "rcp-f-mes"].forEach(
+          (i) => (document.getElementById(i).value = ""),
+        );
+        rcpFiltrar();
+      }
+
+      function renderRecibos(keepFilters) {
+        const body = document.getElementById("rcp-tbody");
+        if (!body) return;
+        const ban = document.getElementById("rcp-banner");
+        if (RCP_SCHEMA_OK === false) {
+          ban.style.display = "block";
+          ban.innerHTML =
+            "<b>Falta preparar la base de datos.</b> Abre Supabase → SQL Editor y ejecuta el archivo <b>recibos_migracion.sql</b>. " +
+            "Mientras tanto no se pueden registrar pagos con hora ni emitir recibos.";
+        } else ban.style.display = "none";
+
+        const todos = [...PAGOS_HISTORICOS].sort(
+          (a, b) =>
+            b.fechaPago - a.fechaPago ||
+            String(b.hora).localeCompare(String(a.hora)),
+        );
+
+        if (!keepFilters) {
+          const selApt = document.getElementById("rcp-f-apt");
+          selApt.innerHTML =
+            '<option value="">Todos los apartamentos</option>' +
+            CONTRATOS.map(
+              (c) =>
+                `<option value="${rcpEsc(c.id)}">${rcpEsc(c.id)} — ${rcpEsc(c.aptNombre)}</option>`,
+            ).join("");
+          selApt.value = RCP_FILTRO.apt;
+          const anios = [
+            ...new Set(todos.map((p) => p.fechaPago.getFullYear())),
+          ].sort((a, b) => b - a);
+          const selAnio = document.getElementById("rcp-f-anio");
+          selAnio.innerHTML =
+            '<option value="">Todos los años</option>' +
+            anios.map((a) => `<option value="${a}">${a}</option>`).join("");
+          selAnio.value = RCP_FILTRO.anio;
+          const selMes = document.getElementById("rcp-f-mes");
+          selMes.innerHTML =
+            '<option value="">Todos los meses</option>' +
+            MONTHS_ES_LONG.map(
+              (m, i) => `<option value="${i}">${m}</option>`,
+            ).join("");
+          selMes.value = RCP_FILTRO.mes;
+        }
+
+        const f = RCP_FILTRO;
+        const lista = todos.filter((p) => {
+          const c = rcpContrato(p.contratoId);
+          if (f.apt && p.contratoId !== f.apt) return false;
+          if (f.anio && String(p.fechaPago.getFullYear()) !== f.anio)
+            return false;
+          if (f.mes !== "" && String(p.fechaPago.getMonth()) !== f.mes)
+            return false;
+          if (f.q) {
+            const hay = [
+              p.recibo,
+              p.contratoId,
+              rcpNombres(c).join(" "),
+              c && c.aptNombre,
+            ]
+              .join(" ")
+              .toLowerCase();
+            if (!hay.includes(f.q)) return false;
+          }
+          return true;
+        });
+
+        const total = lista.reduce((s, p) => s + p.monto, 0);
+        const conNum = todos.filter((p) => p.recibo).length;
+        document.getElementById("rcp-count").textContent =
+          todos.length +
+          (todos.length === 1 ? " pago registrado" : " pagos registrados");
+        document.getElementById("rcp-kpis").innerHTML = `
+    <div class="kpi-card"><span class="kpi-label">Recibos Emitidos</span><span class="kpi-num gold">${conNum}</span><span class="kpi-meta">uno por cada pago recibido</span></div>
+    <div class="kpi-card"><span class="kpi-label">Total en Recibos</span><span class="kpi-num em">${cur(todos.reduce((s, p) => s + p.monto, 0))}</span><span class="kpi-meta">suma de todos los pagos</span></div>
+    <div class="kpi-card"><span class="kpi-label">Mostrando</span><span class="kpi-num">${lista.length}</span><span class="kpi-meta">${cur(total)} con los filtros actuales</span></div>`;
+
+        if (!lista.length) {
+          body.innerHTML = `<tr><td colspan="8"><div class="rcp-empty">${
+            todos.length ?
+              "Ningún recibo coincide con los filtros."
+            : "Aún no hay pagos registrados.<br>Cada pago que registres en <b>Finanzas → Registrar Pago</b> genera su recibo aquí automáticamente."
+          }</div></td></tr>`;
+          return;
+        }
+
+        let html = "",
+          grupo = "";
+        const porGrupo = {};
+        lista.forEach((p) => {
+          const g =
+            MONTHS_ES_LONG[p.fechaPago.getMonth()] +
+            " " +
+            p.fechaPago.getFullYear();
+          (porGrupo[g] = porGrupo[g] || []).push(p);
+        });
+        Object.keys(porGrupo).forEach((g) => {
+          const arr = porGrupo[g];
+          html += `<tr class="rcp-grp"><td colspan="8">${rcpEsc(g.toUpperCase())} &nbsp;·&nbsp; ${arr.length} ${arr.length === 1 ? "recibo" : "recibos"} &nbsp;·&nbsp; ${cur(arr.reduce((s, p) => s + p.monto, 0))}</td></tr>`;
+          arr.forEach((p) => {
+            const c = rcpContrato(p.contratoId);
+            const r = rcpDatos(p);
+            const hora =
+              p.hora ?
+                rcpHora12(p.hora)
+              : '<span class="rcp-warn">Sin hora</span>';
+            const acc =
+              r.falta.length ?
+                `<button class="td-btn" onclick="rcpAbrir('${rcpEsc(p.id)}')">Completar datos</button>`
+              : `<button class="td-btn" onclick="rcpAbrir('${rcpEsc(p.id)}')">Ver</button> <button class="td-btn" onclick="rcpDescargar('${rcpEsc(p.id)}')">PDF</button>`;
+            html += `<tr>
+        <td><span class="rcp-num">${rcpEsc(p.recibo || "—")}</span></td>
+        <td><span class="td-name">${rcpEsc(rcpNombres(c)[0] || p.contratoId)}</span></td>
+        <td><span class="td-apt">${rcpEsc(p.contratoId)}</span> <span class="rcp-sub">${rcpEsc(c ? c.aptNombre : "")}</span></td>
+        <td class="rcp-sub">${rcpEsc(rcpPeriodo(p))}</td>
+        <td class="rcp-sub">${rcpEsc(rcpMetodo(p.metodo))}</td>
+        <td class="rcp-sub">${rcpEsc(fmt(p.fechaPago))} · ${hora}</td>
+        <td><span class="td-monto">${cur(p.monto)}</span></td>
+        <td style="white-space:nowrap">${acc}</td></tr>`;
+          });
+        });
+        body.innerHTML = html;
+      }
+
+      /* ── Enganches con la app existente ──────────────────────────────────── */
+      (function () {
+        const _open = window.openModal;
+        window.openModal = function () {
+          _open.apply(this, arguments);
+          const h = document.getElementById("f-hora");
+          if (h) {
+            const n = new Date();
+            h.value = pad(n.getHours()) + ":" + pad(n.getMinutes());
+          }
+        };
+        rcpProbe();
+        rcpCargarArchivo();
+      })();
     </script>
   </body>
 </html>
