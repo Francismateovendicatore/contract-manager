@@ -22,18 +22,18 @@
         --b1: rgba(255, 255, 255, 0.055);
         --b2: rgba(255, 255, 255, 0.09);
         --b3: rgba(255, 255, 255, 0.15);
-        --gold: #c9934a;
+        --gold: #cdd2db;
         --gold-bright: #e2a85a;
-        --gold-dim: rgba(214, 211, 204, 0.08);
-        --gold-glow: rgba(214, 211, 204, 0.15);
-        --gold-border: rgba(214, 211, 204, 0.24);
-        --em: #2ebd8e;
+        --gold-dim: rgba(205,210,219, 0.08);
+        --gold-glow: rgba(205,210,219, 0.15);
+        --gold-border: rgba(205,210,219, 0.24);
+        --em: #7fc3a0;
         --em-dim: rgba(134, 191, 163, 0.08);
         --em-border: rgba(134, 191, 163, 0.22);
-        --am: #ecaf42;
+        --am: #d6b56c;
         --am-dim: rgba(209, 179, 111, 0.08);
         --am-border: rgba(209, 179, 111, 0.22);
-        --rs: #f2415a;
+        --rs: #e27a87;
         --rs-dim: rgba(224, 112, 127, 0.08);
         --rs-border: rgba(224, 112, 127, 0.22);
         --t1: #f0f0f0;
@@ -67,7 +67,7 @@
         height: 300px;
         background: radial-gradient(
           ellipse,
-          rgba(214, 211, 204, 0.08) 0%,
+          rgba(205,210,219, 0.08) 0%,
           transparent 70%
         );
         pointer-events: none;
@@ -83,7 +83,7 @@
         background: linear-gradient(
           90deg,
           transparent 0%,
-          rgba(214, 211, 204, 0.5) 50%,
+          rgba(205,210,219, 0.5) 50%,
           transparent 100%
         );
       }
@@ -102,15 +102,15 @@
         align-items: center;
         gap: 26px;
         background: rgba(255, 255, 255, 0.026);
-        border: 1px solid rgba(214, 211, 204, 0.15);
+        border: 1px solid rgba(205,210,219, 0.15);
         border-radius: 24px;
         padding: 48px 44px 40px;
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
         box-shadow:
-          0 0 0 1px rgba(214, 211, 204, 0.05),
+          0 0 0 1px rgba(205,210,219, 0.05),
           0 32px 80px rgba(0, 0, 0, 0.7),
-          0 0 60px rgba(214, 211, 204, 0.04),
+          0 0 60px rgba(205,210,219, 0.04),
           inset 0 1px 0 rgba(255, 255, 255, 0.05);
         animation: pinIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
         min-width: 300px;
@@ -135,22 +135,22 @@
         height: 48px;
         background: linear-gradient(
           145deg,
-          rgba(214, 211, 204, 0.18),
-          rgba(214, 211, 204, 0.04)
+          rgba(205,210,219, 0.18),
+          rgba(205,210,219, 0.04)
         );
-        border: 1px solid rgba(214, 211, 204, 0.3);
+        border: 1px solid rgba(205,210,219, 0.3);
         border-radius: 13px;
         display: flex;
         align-items: center;
         justify-content: center;
         box-shadow:
-          0 0 20px rgba(214, 211, 204, 0.15),
-          inset 0 1px 0 rgba(214, 211, 204, 0.25);
+          0 0 20px rgba(205,210,219, 0.15),
+          inset 0 1px 0 rgba(205,210,219, 0.25);
       }
       .pin-gem svg {
         width: 22px;
         height: 22px;
-        color: #c9934a;
+        color: #cdd2db;
       }
       .pin-brand {
         font-family: "Cormorant Garamond", serif;
@@ -176,7 +176,7 @@
         background: linear-gradient(
           90deg,
           transparent,
-          rgba(214, 211, 204, 0.2),
+          rgba(205,210,219, 0.2),
           transparent
         );
         margin: -4px 0 2px;
@@ -195,11 +195,11 @@
         transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
       .pin-dot.filled {
-        background: #c9934a;
-        border-color: #c9934a;
+        background: #cdd2db;
+        border-color: #cdd2db;
         box-shadow:
-          0 0 14px rgba(214, 211, 204, 0.65),
-          0 0 4px rgba(214, 211, 204, 1);
+          0 0 14px rgba(205,210,219, 0.65),
+          0 0 4px rgba(205,210,219, 1);
         transform: scale(1.18);
       }
       .pin-dot.error {
@@ -258,31 +258,31 @@
         inset: 0;
         background: radial-gradient(
           circle at 50% 120%,
-          rgba(214, 211, 204, 0.18) 0%,
+          rgba(205,210,219, 0.18) 0%,
           transparent 65%
         );
         opacity: 0;
         transition: opacity 0.2s;
       }
       .pin-key:hover {
-        background: rgba(214, 211, 204, 0.07);
-        border-color: rgba(214, 211, 204, 0.22);
+        background: rgba(205,210,219, 0.07);
+        border-color: rgba(205,210,219, 0.22);
         color: #f0ece4;
         transform: translateY(-1px);
         box-shadow:
           0 6px 20px rgba(0, 0, 0, 0.4),
-          0 0 10px rgba(214, 211, 204, 0.06);
+          0 0 10px rgba(205,210,219, 0.06);
       }
       .pin-key:hover::after {
         opacity: 1;
       }
       .pin-key:active {
         transform: scale(0.93);
-        background: rgba(214, 211, 204, 0.11);
-        border-color: rgba(214, 211, 204, 0.35);
+        background: rgba(205,210,219, 0.11);
+        border-color: rgba(205,210,219, 0.35);
         box-shadow:
           inset 0 2px 10px rgba(0, 0, 0, 0.4),
-          0 0 16px rgba(214, 211, 204, 0.12);
+          0 0 16px rgba(205,210,219, 0.12);
         transition: all 0.07s;
       }
       .pin-key.del {
@@ -719,7 +719,7 @@
         z-index: 0;
         background: radial-gradient(
           ellipse 70% 50% at 50% 0%,
-          rgba(214, 211, 204, 0.04) 0%,
+          rgba(205,210,219, 0.04) 0%,
           transparent 70%
         );
       }
@@ -752,7 +752,7 @@
         height: 180px;
         background: radial-gradient(
           ellipse 100% 100% at 50% 0%,
-          rgba(214, 211, 204, 0.06) 0%,
+          rgba(205,210,219, 0.06) 0%,
           transparent 70%
         );
         pointer-events: none;
@@ -781,8 +781,8 @@
         height: 38px;
         background: linear-gradient(
           135deg,
-          rgba(214, 211, 204, 0.15),
-          rgba(214, 211, 204, 0.06)
+          rgba(205,210,219, 0.15),
+          rgba(205,210,219, 0.06)
         );
         border: 1px solid var(--gold-border);
         border-radius: 10px;
@@ -790,8 +790,8 @@
         align-items: center;
         justify-content: center;
         box-shadow:
-          0 0 20px rgba(214, 211, 204, 0.1),
-          inset 0 1px 0 rgba(214, 211, 204, 0.2);
+          0 0 20px rgba(205,210,219, 0.1),
+          inset 0 1px 0 rgba(205,210,219, 0.2);
         flex-shrink: 0;
       }
       .sb-gem svg {
@@ -863,12 +863,12 @@
       .nav-item.active {
         background: linear-gradient(
           90deg,
-          rgba(214, 211, 204, 0.12),
-          rgba(214, 211, 204, 0.04)
+          rgba(205,210,219, 0.12),
+          rgba(205,210,219, 0.04)
         );
         color: var(--gold);
         border-color: var(--gold-border);
-        box-shadow: inset 0 1px 0 rgba(214, 211, 204, 0.1);
+        box-shadow: inset 0 1px 0 rgba(205,210,219, 0.1);
       }
       .nav-item.active svg {
         opacity: 1;
@@ -883,7 +883,7 @@
         width: 2.5px;
         background: var(--gold);
         border-radius: 0 2px 2px 0;
-        box-shadow: 0 0 12px rgba(214, 211, 204, 0.6);
+        box-shadow: 0 0 12px rgba(205,210,219, 0.6);
       }
       .nav-badge {
         margin-left: auto;
@@ -925,7 +925,7 @@
         display: block;
         line-height: 1;
         margin-bottom: 4px;
-        text-shadow: 0 0 40px rgba(214, 211, 204, 0.35);
+        text-shadow: 0 0 40px rgba(205,210,219, 0.35);
       }
       .sb-fin-sublabel {
         font-family: "Plus Jakarta Sans", sans-serif;
@@ -1103,8 +1103,8 @@
         padding: 8px 16px;
         background: linear-gradient(
           135deg,
-          rgba(214, 211, 204, 0.15),
-          rgba(214, 211, 204, 0.07)
+          rgba(205,210,219, 0.15),
+          rgba(205,210,219, 0.07)
         );
         border: 1px solid var(--gold-border);
         border-radius: var(--rsm);
@@ -1114,19 +1114,19 @@
         cursor: pointer;
         transition: all 0.18s;
         box-shadow:
-          0 0 16px rgba(214, 211, 204, 0.06),
-          inset 0 1px 0 rgba(214, 211, 204, 0.12);
+          0 0 16px rgba(205,210,219, 0.06),
+          inset 0 1px 0 rgba(205,210,219, 0.12);
         white-space: nowrap;
       }
       .topbar-btn:hover {
         background: linear-gradient(
           135deg,
-          rgba(214, 211, 204, 0.25),
-          rgba(214, 211, 204, 0.12)
+          rgba(205,210,219, 0.25),
+          rgba(205,210,219, 0.12)
         );
         box-shadow:
-          0 0 24px rgba(214, 211, 204, 0.14),
-          inset 0 1px 0 rgba(214, 211, 204, 0.18);
+          0 0 24px rgba(205,210,219, 0.14),
+          inset 0 1px 0 rgba(205,210,219, 0.18);
       }
       .topbar-btn svg {
         width: 14px;
@@ -1194,7 +1194,7 @@
         height: 15px;
         background: var(--gold);
         border-radius: 2px;
-        box-shadow: 0 0 12px rgba(214, 211, 204, 0.7);
+        box-shadow: 0 0 12px rgba(205,210,219, 0.7);
       }
       .sec-sub {
         font-family: "Plus Jakarta Sans", sans-serif;
@@ -1234,7 +1234,7 @@
         background: linear-gradient(
           90deg,
           transparent 10%,
-          rgba(214, 211, 204, 0.3) 50%,
+          rgba(205,210,219, 0.3) 50%,
           transparent 90%
         );
       }
@@ -1274,7 +1274,7 @@
       }
       .kpi-num.gold {
         color: var(--gold);
-        text-shadow: 0 0 50px rgba(214, 211, 204, 0.3);
+        text-shadow: 0 0 50px rgba(205,210,219, 0.3);
       }
       .kpi-num.em {
         color: var(--em);
@@ -1900,7 +1900,7 @@
         padding: 6px 14px;
         font-family: "Plus Jakarta Sans", sans-serif;
         font-size: 11px;
-        color: rgba(214, 211, 204, 0.85);
+        color: rgba(205,210,219, 0.85);
         margin-bottom: 12px;
       }
       .pay-chip svg {
@@ -2271,8 +2271,8 @@
         padding: 12px;
         background: linear-gradient(
           135deg,
-          rgba(214, 211, 204, 0.22),
-          rgba(214, 211, 204, 0.1)
+          rgba(205,210,219, 0.22),
+          rgba(205,210,219, 0.1)
         );
         border: 1px solid var(--gold-border);
         border-radius: var(--rsm);
@@ -2282,14 +2282,14 @@
         cursor: pointer;
         transition: all 0.18s;
         box-shadow:
-          0 0 20px rgba(214, 211, 204, 0.06),
-          inset 0 1px 0 rgba(214, 211, 204, 0.12);
+          0 0 20px rgba(205,210,219, 0.06),
+          inset 0 1px 0 rgba(205,210,219, 0.12);
       }
       .btn-confirm:hover {
         background: linear-gradient(
           135deg,
-          rgba(214, 211, 204, 0.32),
-          rgba(214, 211, 204, 0.16)
+          rgba(205,210,219, 0.32),
+          rgba(205,210,219, 0.16)
         );
       }
       .toast {
@@ -2652,7 +2652,7 @@
       }
       .sa-crud-btn.edit:hover {
         background: var(--gold-glow);
-        box-shadow: 0 0 12px rgba(214, 211, 204, 0.2);
+        box-shadow: 0 0 12px rgba(205,210,219, 0.2);
         transform: translateY(-1px);
       }
       .sa-crud-btn.del {
@@ -2744,7 +2744,7 @@
         line-height: 1.9;
       }
       .rcp-grp td {
-        background: rgba(214, 211, 204, 0.06);
+        background: rgba(205,210,219, 0.06);
         color: var(--gold);
         font-family: "Plus Jakarta Sans", sans-serif;
         font-size: 11px;
@@ -2806,7 +2806,7 @@
         flex: 1;
         width: 100%;
         border: 0;
-        background: #e9eaee;
+        background: #d8d9dd;
       }
       .rcp-miss-list {
         margin: 14px 0 6px 18px;
@@ -2846,9 +2846,9 @@
         --b3: rgba(240, 236, 226, 0.22);
         --gold: #d6d3cc;
         --gold-bright: #f1efe9;
-        --gold-dim: rgba(214, 211, 204, 0.07);
-        --gold-glow: rgba(214, 211, 204, 0.12);
-        --gold-border: rgba(214, 211, 204, 0.26);
+        --gold-dim: rgba(205,210,219, 0.07);
+        --gold-glow: rgba(205,210,219, 0.12);
+        --gold-border: rgba(205,210,219, 0.26);
         --em: #86bfa3;
         --em-dim: rgba(134, 191, 163, 0.09);
         --em-border: rgba(134, 191, 163, 0.28);
@@ -2989,7 +2989,286 @@
       @media (prefers-reduced-motion: reduce) {
         * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
       }
-</style>
+
+      /* ===================================================================
+         ONYX REALTY · OBSIDIAN & PLATINUM  (sistema de color v2)
+         Neutros: grafito frío + marfil. Marca: platino.
+         Cada color comunica algo:
+           salvia = pagado / al día        arena = pendiente / por renovar
+           rosa   = moroso / urgente       azul pizarra = información
+         Cada sección tiene un tono propio (--sec) que solo se usa en
+         el indicador del menú, el título y el filo superior de paneles.
+         =================================================================== */
+      :root {
+        --void: #08090b;
+        --base: #0b0c0f;
+        --low: #0f1014;
+        --mid: #14151a;
+        --high: #191b21;
+        --raised: #1f2128;
+        --top: #282b33;
+        --b0: rgba(232, 234, 240, 0.045);
+        --b1: rgba(232, 234, 240, 0.085);
+        --b2: rgba(232, 234, 240, 0.14);
+        --b3: rgba(232, 234, 240, 0.24);
+        --gold: #cdd2db;
+        --gold-bright: #eef0f4;
+        --gold-dim: rgba(205, 210, 219, 0.07);
+        --gold-glow: rgba(205, 210, 219, 0.13);
+        --gold-border: rgba(205, 210, 219, 0.25);
+        --em: #7fc3a0;
+        --em-dim: rgba(127, 195, 160, 0.1);
+        --em-border: rgba(127, 195, 160, 0.3);
+        --am: #d6b56c;
+        --am-dim: rgba(214, 181, 108, 0.1);
+        --am-border: rgba(214, 181, 108, 0.3);
+        --rs: #e27a87;
+        --rs-dim: rgba(226, 122, 135, 0.1);
+        --rs-border: rgba(226, 122, 135, 0.32);
+        --info: #8fa8c8;
+        --info-dim: rgba(143, 168, 200, 0.1);
+        --info-border: rgba(143, 168, 200, 0.3);
+        --t1: #eeece6;
+        --t2: #aeadaa;
+        --t3: #82827f;
+        --sec: #cdd2db;
+        --r: 14px;
+        --rsm: 9px;
+        --rxs: 6px;
+      }
+      body:has(#page-dashboard.active) { --sec: #cdd2db; }
+      body:has(#page-contratos.active) { --sec: #8fa8c8; }
+      body:has(#page-finanzas.active) { --sec: #7fc3a0; }
+      body:has(#page-recibos.active) { --sec: #cdb98c; }
+      body:has(#page-sistema.active) { --sec: #b4a2c8; }
+
+      body { background: var(--void); }
+      .main { background: radial-gradient(1100px 420px at 70% -120px, rgba(205, 210, 219, 0.045), transparent 70%), var(--void); }
+
+      /* ── Tipografía: cifras alineadas y lining en la serif ─────────────── */
+      .kpi-num, .rent-num, .pay-amount, .hist-monto, .td-monto, .sb-fin-total,
+      .debt-amount, .dep-num, .cd-n, .rent-hero {
+        font-feature-settings: "lnum" 1, "tnum" 1;
+        font-variant-numeric: lining-nums tabular-nums;
+      }
+      .kpi-num { font-size: 38px; font-weight: 500; letter-spacing: -0.01em; }
+      .sb-fin-total { font-weight: 500; letter-spacing: -0.005em; }
+
+      /* ── Encabezados de sección ────────────────────────────────────────── */
+      .sec-hdr { padding-bottom: 14px; border-bottom: 1px solid var(--b1); margin-bottom: 22px; }
+      .sec-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 28px;
+        font-weight: 500;
+        letter-spacing: 0.005em;
+        text-transform: none;
+        color: var(--t1);
+        gap: 14px;
+      }
+      .sec-title::before { width: 3px; height: 26px; background: var(--sec); box-shadow: none; border-radius: 2px; }
+      .sec-sub { font-size: 12px; color: var(--t2); letter-spacing: 0.02em; }
+      .breadcrumb, .breadcrumb * { font-size: 12.5px; }
+      .panel-title {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        color: var(--t1);
+      }
+      .kpi-label { color: var(--t2); font-weight: 600; letter-spacing: 0.1em; font-size: 11px; }
+      .kpi-meta { color: var(--t2); font-size: 11.5px; }
+
+      /* ── Tarjetas y paneles: misma superficie, filo superior por sección ── */
+      .kpi-card, .panel {
+        background: linear-gradient(165deg, var(--mid) 0%, var(--low) 100%);
+        border: 1px solid var(--b1);
+        box-shadow: inset 0 1px 0 rgba(232, 234, 240, 0.045), 0 14px 34px rgba(0, 0, 0, 0.42);
+      }
+      .panel { position: relative; }
+      .panel::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 22px; right: 22px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--sec), transparent);
+        opacity: 0.55;
+        pointer-events: none;
+      }
+      .kpi-card::before { background: linear-gradient(90deg, transparent 8%, var(--sec) 50%, transparent 92%); opacity: 0.45; height: 1px; }
+      .kpi-card:hover { box-shadow: inset 0 1px 0 rgba(232, 234, 240, 0.05), 0 18px 42px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--b3); }
+      .panel-head { border-bottom: 1px solid var(--b1); }
+
+      /* Cifras: el color solo se usa si significa algo */
+      .kpi-num.gold { color: var(--t1); }
+      .kpi-num.em { color: var(--em); }
+      .kpi-num.am { color: var(--am); }
+      .kpi-num.rs { color: var(--rs); }
+
+      /* ── Menú lateral ──────────────────────────────────────────────────── */
+      .sidebar { background: linear-gradient(180deg, #0c0d10 0%, #08090b 100%); }
+      .nav-group-label, .sb-eyebrow { color: var(--t3); font-weight: 600; }
+      .nav-item { font-size: 13.5px; }
+      .nav-item.active { background: rgba(232, 234, 240, 0.06); border-color: var(--b2); color: var(--t1); }
+      .nav-item.active::before { background: var(--sec); box-shadow: none; }
+      .nav-item.active svg { color: var(--sec); opacity: 1; }
+      .nav-badge { background: var(--high); color: var(--t2); border: 1px solid var(--b2); }
+      .nav-badge.alert { background: var(--rs-dim); color: var(--rs); border-color: var(--rs-border); }
+      .sb-gem, .pin-gem { background: var(--high); border: 1px solid var(--b2); color: var(--gold-bright); box-shadow: none; }
+      .sb-mini-k { color: var(--t2); }
+      .sb-mini-v { color: var(--t1); }
+      .sb-owner { color: var(--t1); }
+      .sb-location { color: var(--t2); }
+
+      /* ── Botones ───────────────────────────────────────────────────────── */
+      .topbar-btn {
+        background: var(--t1);
+        color: #0b0c0f;
+        border: 1px solid var(--t1);
+        font-weight: 600;
+        box-shadow: none;
+      }
+      .topbar-btn:hover { background: #fff; transform: none; }
+      .btn-export, .btn-cancel, .filter-btn, .pg-btn, .hist-act-btn, .sa-crud-btn {
+        background: transparent;
+        border: 1px solid var(--b2);
+        color: var(--t1);
+      }
+      .btn-export:hover, .btn-cancel:hover, .filter-btn:hover, .pg-btn:hover {
+        background: rgba(232, 234, 240, 0.06);
+        border-color: var(--b3);
+      }
+      .filter-btn.active, .pg-btn.active {
+        background: var(--t1);
+        color: #0b0c0f;
+        border-color: var(--t1);
+        font-weight: 600;
+      }
+      .td-btn {
+        background: transparent;
+        border: 1px solid var(--b3);
+        color: var(--t1);
+      }
+      .td-btn:hover { background: rgba(232, 234, 240, 0.08); }
+      .hist-act-btn.del, .sa-crud-btn.del { color: var(--rs); border-color: var(--rs-border); }
+      .hist-act-btn.edit, .sa-crud-btn.edit { color: var(--info); border-color: var(--info-border); }
+
+      /* ── Etiquetas de estado: contorno fino + punto, sin brillo ────────── */
+      .sbadge, .td-estado { letter-spacing: 0.08em; font-weight: 600; }
+      .sdot { animation: none; box-shadow: none !important; }
+      .alert-dot { box-shadow: none; }
+      .alert-dot.em { background: var(--em); }
+      .alert-dot.am { background: var(--am); }
+      .alert-dot.rs { background: var(--rs); }
+      .live-pill { background: var(--em-dim); border-color: var(--em-border); color: var(--em); }
+
+      /* ── Tablas ────────────────────────────────────────────────────────── */
+      .month-table th {
+        color: var(--t2);
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        border-bottom: 1px solid var(--b2);
+        background: rgba(232, 234, 240, 0.02);
+      }
+      .month-table td { border-bottom: 1px solid var(--b1); font-size: 13px; color: var(--t1); }
+      .month-table tr:hover td { background: rgba(232, 234, 240, 0.03); }
+      .td-apt, .debt-apt-id, .hist-id { color: var(--gold); font-weight: 600; }
+      .td-monto { font-size: 18px; font-weight: 500; }
+      .pay-row, .hist-row, .debt-item, .alert-item { border-bottom: 1px solid var(--b1); }
+      .pay-avatar { background: var(--high); border: 1px solid var(--b2); color: var(--t1); font-weight: 600; }
+      .pay-amount, .hist-monto { color: var(--em); font-weight: 500; }
+      .pay-chip, .hist-method {
+        background: var(--high);
+        border: 1px solid var(--b2);
+        color: var(--t2);
+        font-family: "Plus Jakarta Sans", sans-serif;
+        text-transform: capitalize;
+      }
+      .pay-tenant, .hist-tenant, .debt-tenant { color: var(--t1); font-weight: 600; }
+      .pay-apt, .pay-date, .hist-apt, .hist-date, .debt-detail { color: var(--t2); }
+
+      /* ── Barras de progreso y deuda ────────────────────────────────────── */
+      .prog-track, .debt-bar-track { background: var(--raised); height: 5px; }
+      .debt-amount { font-weight: 500; }
+
+      /* ── Tarjetas de contrato: acento lateral sobrio, sin resplandor ───── */
+      .ccard {
+        background: linear-gradient(165deg, var(--mid) 0%, var(--low) 100%);
+        box-shadow: inset 0 1px 0 rgba(232, 234, 240, 0.045), 0 14px 34px rgba(0, 0, 0, 0.42);
+      }
+      .ccard.s-em, .ccard.s-am, .ccard.s-rs { border-color: var(--b1); }
+      .ccard.s-em::after, .ccard.s-am::after, .ccard.s-rs::after { box-shadow: none; }
+      .ccard.s-em:hover, .ccard.s-am:hover, .ccard.s-rs:hover { transform: translateY(-2px); box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5); }
+      .ccard.s-em:hover { border-color: var(--em-border); }
+      .ccard.s-am:hover { border-color: var(--am-border); }
+      .ccard.s-rs:hover { border-color: var(--rs-border); }
+      .ccard-name { font-size: 20px; font-weight: 500; }
+      .ccard-id, .ccard-addr { color: var(--t2); }
+      .rent-num { font-weight: 500; }
+      .cd-n { font-weight: 400; }
+      .ik, .cd-lbl, .rent-lbl, .dep-lbl, .notes-lbl, .cd-u { color: var(--t2); }
+      .iv { color: var(--t1); }
+
+      /* ── Situación actual ──────────────────────────────────────────────── */
+      .sa-card { background: linear-gradient(165deg, var(--mid) 0%, var(--low) 100%); border: 1px solid var(--b1); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42); }
+      .sa-name { font-weight: 500; font-size: 22px; }
+      .sa-apt, .sa-cd, .sa-crud-label { color: var(--t2); }
+      .sa-cv { color: var(--t1); }
+      .sa-note-item { background: rgba(232, 234, 240, 0.03); border: 1px solid var(--b1); }
+      .sa-card.critical-alert { border-color: var(--rs-border); }
+      .sa-card.warning-alert { border-color: var(--am-border); }
+      .sa-card.expulsion { border-color: var(--rs-border); }
+
+      /* ── Formularios y ventanas ───────────────────────────────────────── */
+      .modal { background: linear-gradient(165deg, #16171c, #0e0f13); border: 1px solid var(--b2); }
+      .modal-title { font-size: 26px; font-weight: 500; }
+      .modal-sub { color: var(--t2); }
+      .form-label { color: var(--t2); font-weight: 600; }
+      .form-input, .form-select, .form-textarea { background: #0b0c0f; border: 1px solid var(--b2); }
+      .form-input::placeholder, .form-textarea::placeholder { color: var(--t3); }
+      .btn-confirm { background: var(--t1); color: #0b0c0f; border-color: var(--t1); font-weight: 600; }
+      .toast { background: var(--high); border: 1px solid var(--b2); color: var(--t1); }
+
+      /* ── RECIBOS ───────────────────────────────────────────────────────── */
+      .rcp-banner { background: var(--am-dim); border: 1px solid var(--am-border); color: var(--am); }
+      .rcp-filters { background: rgba(232, 234, 240, 0.02); border-bottom: 1px solid var(--b1); }
+      .rcp-grp td {
+        background: rgba(205, 185, 140, 0.07);
+        color: #cdb98c;
+        font-weight: 600;
+        border-bottom: 1px solid rgba(205, 185, 140, 0.25);
+        letter-spacing: 0.1em;
+      }
+      .rcp-num { color: #cdb98c; font-weight: 600; letter-spacing: 0.05em; white-space: nowrap; }
+      #recent-payments { padding: 0 22px 6px; }
+      .rcp-sub { color: var(--t2); }
+      .rcp-gold { background: rgba(205, 185, 140, 0.1) !important; border-color: rgba(205, 185, 140, 0.4) !important; color: #cdb98c !important; }
+      .rcp-empty { color: var(--t2); }
+      .rcp-prev {
+        background: linear-gradient(165deg, #17181d, #0e0f13);
+        border: 1px solid var(--b2);
+        box-shadow: 0 50px 120px rgba(0, 0, 0, 0.8);
+      }
+      .rcp-prev-head { background: rgba(232, 234, 240, 0.025); border-bottom: 1px solid var(--b2); padding: 16px 22px; }
+      .rcp-prev-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 22px;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+        color: var(--t1);
+      }
+      #rcp-prev-frame { background: #d8d9dd; }
+      .rcp-miss-list { color: var(--rs); }
+      .rcp-miss-hint { color: var(--t2); }
+
+      /* ── PIN ───────────────────────────────────────────────────────────── */
+      #pin-screen { background: radial-gradient(800px 380px at 50% -80px, rgba(205, 210, 219, 0.07), transparent 70%), #08090b; }
+      .pin-key { background: var(--high); border: 1px solid var(--b2); color: var(--t1); }
+      .pin-key:hover { background: var(--raised); border-color: var(--b3); }
+      .pin-dot { border-color: var(--b3); }
+      .pin-dot.filled { background: var(--t1); border-color: var(--t1); box-shadow: none; }
+      .pin-dot.error { background: var(--rs); border-color: var(--rs); }
+      button, .td-btn, .sa-crud-btn, .sa-expul-btn, .sa-add-btn, .hist-act-btn, .filter-btn, .pg-btn { font-family: "Plus Jakarta Sans", sans-serif; }
+    </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   </head>
@@ -4446,7 +4725,7 @@
       <div class="notes-box"><span class="notes-lbl">Notas</span><span class="notes-txt">${c.notes}</span></div>
       <div style="padding:0 0 4px;display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:8px">
         <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:8px;color:var(--t3);letter-spacing:0.1em;display:flex;align-items:center;gap:5px">
-          <span style="width:5px;height:5px;border-radius:50%;background:var(--gold);display:inline-block;box-shadow:0 0 6px rgba(214,211,204,0.5)"></span>
+          <span style="width:5px;height:5px;border-radius:50%;background:var(--gold);display:inline-block;box-shadow:0 0 6px rgba(205,210,219,0.5)"></span>
           EDITABLE
         </span>
         <button class="td-btn" onclick="openContractModal('${c.id}')">✎ Editar contrato</button>
@@ -4651,7 +4930,7 @@
 
         // Grid lines
         ctx.setLineDash([1, 4]);
-        ctx.strokeStyle = "rgba(255,255,255,0.04)";
+        ctx.strokeStyle = "rgba(232,234,240,0.07)";
         ctx.lineWidth = 1;
         for (let i = 0; i <= 4; i++) {
           const y = p.top + cH * (1 - i / 4);
@@ -4659,8 +4938,8 @@
           ctx.moveTo(p.left, y);
           ctx.lineTo(W - p.right, y);
           ctx.stroke();
-          ctx.fillStyle = "#3C3C58";
-          ctx.font = "10px 'Plus Jakarta Sans',sans-serif";
+          ctx.fillStyle = "#8d9099";
+          ctx.font = "11px 'Plus Jakarta Sans',sans-serif";
           ctx.textAlign = "right";
           ctx.fillText(
             "RD$" + ((maxVal * i) / 4 / 1000).toFixed(0) + "K",
@@ -4676,12 +4955,13 @@
           const bH = val > 0 ? (val / maxVal) * cH : 0;
           const y = p.top + cH - bH;
           const r = Math.min(5, bH / 2);
-          ctx.shadowColor = "rgba(214,211,204,0.35)";
-          ctx.shadowBlur = 16;
+          const __a = i === values.length - 1 ? 1 : 0.6;
+          ctx.shadowColor = "rgba(205,210,219," + 0.22 * __a + ")";
+          ctx.shadowBlur = 12;
           const grad = ctx.createLinearGradient(0, y, 0, y + bH);
-          grad.addColorStop(0, "rgba(214,211,204,0.95)");
-          grad.addColorStop(0.6, "rgba(214,211,204,0.65)");
-          grad.addColorStop(1, "rgba(214,211,204,0.15)");
+          grad.addColorStop(0, "rgba(205,210,219," + 0.95 * __a + ")");
+          grad.addColorStop(0.6, "rgba(205,210,219," + 0.55 * __a + ")");
+          grad.addColorStop(1, "rgba(205,210,219," + 0.1 * __a + ")");
           ctx.fillStyle = grad;
           if (bH > 0) {
             ctx.beginPath();
@@ -4697,13 +4977,13 @@
           }
           ctx.shadowBlur = 0;
           if (val > 0) {
-            ctx.fillStyle = "rgba(214,211,204,0.85)";
-            ctx.font = "bold 9px 'Plus Jakarta Sans',sans-serif";
+            ctx.fillStyle = "#eeece6";
+            ctx.font = "600 11px 'Plus Jakarta Sans',sans-serif";
             ctx.textAlign = "center";
             ctx.fillText(cur(val, true), x + barW / 2, y - 8);
           }
-          ctx.fillStyle = "#44445A";
-          ctx.font = "9px 'Plus Jakarta Sans',sans-serif";
+          ctx.fillStyle = "#a9acb4";
+          ctx.font = "11px 'Plus Jakarta Sans',sans-serif";
           ctx.textAlign = "center";
           ctx.fillText(months[i], x + barW / 2, H - p.bottom + 18);
         });
@@ -6138,9 +6418,9 @@
           const { end } = getActiveCycle(c.startBase);
           const dRen = Math.ceil((end - n) / 864e5);
           const estadoColor =
-            estadoPago === "pagado" ? "#2ebd8e"
-            : estadoPago === "al_dia" ? "#ecaf42"
-            : "#f2415a";
+            estadoPago === "pagado" ? "#7fc3a0"
+            : estadoPago === "al_dia" ? "#d6b56c"
+            : "#e27a87";
           const estadoTexto =
             estadoPago === "pagado" ? "Pagado"
             : estadoPago === "al_dia" ? "Al día"
@@ -6153,9 +6433,9 @@
             <td style="color:${estadoColor};font-weight:600">${estadoTexto}</td>
             <td>${deuda > 0 ? "RD$" + Number(deuda).toLocaleString("es-DO") : "—"}</td>
             <td style="color:${
-              dRen < 0 ? "#f2415a"
-              : dRen <= 45 ? "#ecaf42"
-              : "#2ebd8e"
+              dRen < 0 ? "#e27a87"
+              : dRen <= 45 ? "#d6b56c"
+              : "#7fc3a0"
             }">${dRen < 0 ? "VENCIDO" : dRen + "d"}</td>
           </tr>`;
         }).join("");
@@ -6187,7 +6467,7 @@
             .kpi{border:1px solid #e0e0e8;border-radius:10px;padding:14px;background:#fafafa}
             .kpi-label{font-size:9px;text-transform:uppercase;letter-spacing:0.12em;color:#888;display:block;margin-bottom:6px}
             .kpi-num{font-size:20px;font-weight:700;display:block}
-            .kpi-num.gold{color:#c9934a} .kpi-num.em{color:#2ebd8e} .kpi-num.rs{color:#f2415a}
+            .kpi-num.gold{color:#cdd2db} .kpi-num.em{color:#7fc3a0} .kpi-num.rs{color:#e27a87}
             h2{font-size:13px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:#444;margin:20px 0 10px;padding-bottom:6px;border-bottom:1px solid #eee}
             table{width:100%;border-collapse:collapse;margin-bottom:24px}
             th{background:#f0f0f6;font-size:9px;text-transform:uppercase;letter-spacing:0.1em;padding:8px 10px;text-align:left;color:#555}
@@ -6611,15 +6891,15 @@
           H = 297,
           M = 16,
           CW = W - 2 * M;
-        const INK = [24, 32, 51],
-          NAVY = [27, 42, 74],
-          GOLD = [160, 120, 55],
-          GRAY = [104, 112, 124],
-          RULE = [208, 213, 222],
-          PANEL = [246, 247, 250],
-          GREEN = [20, 128, 88],
-          AMBER = [176, 100, 14],
-          STAMP = [31, 58, 122];
+        const INK = [22, 24, 30],
+          NAVY = [22, 24, 30],
+          GOLD = [138, 118, 76],
+          GRAY = [108, 110, 118],
+          RULE = [216, 215, 210],
+          PANEL = [247, 246, 243],
+          GREEN = [38, 120, 88],
+          AMBER = [166, 118, 30],
+          STAMP = [22, 24, 30];
         const setFill = (c) => doc.setFillColor(c[0], c[1], c[2]);
         const setDraw = (c) => doc.setDrawColor(c[0], c[1], c[2]);
         const setText = (c) => doc.setTextColor(c[0], c[1], c[2]);
@@ -6641,7 +6921,7 @@
           es = 17;
         setFill(NAVY);
         doc.roundedRect(ex, ey, es, es, 1.6, 1.6, "F");
-        setFill([236, 238, 244]);
+        setFill([238, 236, 229]);
         doc.triangle(
           ex + 2.6,
           ey + 12.8,
@@ -6732,7 +7012,7 @@
         const estado = saldo > 0 ? "PAGO PARCIAL" : "PAGADO";
         const ecol = saldo > 0 ? AMBER : GREEN;
         const ew = 40;
-        setFill(saldo > 0 ? [253, 243, 228] : [232, 245, 239]);
+        setFill(saldo > 0 ? [250, 243, 226] : [231, 242, 236]);
         setDraw(ecol);
         doc.setLineWidth(0.5);
         doc.roundedRect(W - M - ew, 45, ew, 9.5, 1.6, 1.6, "FD");
