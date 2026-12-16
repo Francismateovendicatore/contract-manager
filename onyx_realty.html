@@ -2806,7 +2806,7 @@
         flex: 1;
         width: 100%;
         border: 0;
-        background: #d8d9dd;
+        background: #e9eaee;
       }
       .rcp-miss-list {
         margin: 14px 0 6px 18px;
@@ -3256,7 +3256,7 @@
         letter-spacing: 0.01em;
         color: var(--t1);
       }
-      #rcp-prev-frame { background: #d8d9dd; }
+      #rcp-prev-frame { background: #e9eaee; }
       .rcp-miss-list { color: var(--rs); }
       .rcp-miss-hint { color: var(--t2); }
 
@@ -6891,15 +6891,15 @@
           H = 297,
           M = 16,
           CW = W - 2 * M;
-        const INK = [22, 24, 30],
-          NAVY = [22, 24, 30],
-          GOLD = [138, 118, 76],
-          GRAY = [108, 110, 118],
-          RULE = [216, 215, 210],
-          PANEL = [247, 246, 243],
-          GREEN = [38, 120, 88],
-          AMBER = [166, 118, 30],
-          STAMP = [22, 24, 30];
+        const INK = [24, 32, 51],
+          NAVY = [27, 42, 74],
+          GOLD = [160, 120, 55],
+          GRAY = [104, 112, 124],
+          RULE = [208, 213, 222],
+          PANEL = [246, 247, 250],
+          GREEN = [20, 128, 88],
+          AMBER = [176, 100, 14],
+          STAMP = [31, 58, 122];
         const setFill = (c) => doc.setFillColor(c[0], c[1], c[2]);
         const setDraw = (c) => doc.setDrawColor(c[0], c[1], c[2]);
         const setText = (c) => doc.setTextColor(c[0], c[1], c[2]);
@@ -6921,7 +6921,7 @@
           es = 17;
         setFill(NAVY);
         doc.roundedRect(ex, ey, es, es, 1.6, 1.6, "F");
-        setFill([238, 236, 229]);
+        setFill([236, 238, 244]);
         doc.triangle(
           ex + 2.6,
           ey + 12.8,
@@ -7012,7 +7012,7 @@
         const estado = saldo > 0 ? "PAGO PARCIAL" : "PAGADO";
         const ecol = saldo > 0 ? AMBER : GREEN;
         const ew = 40;
-        setFill(saldo > 0 ? [250, 243, 226] : [231, 242, 236]);
+        setFill(saldo > 0 ? [253, 243, 228] : [232, 245, 239]);
         setDraw(ecol);
         doc.setLineWidth(0.5);
         doc.roundedRect(W - M - ew, 45, ew, 9.5, 1.6, 1.6, "FD");
