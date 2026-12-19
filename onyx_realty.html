@@ -3398,6 +3398,25 @@
     background: transparent; color: var(--t1); font: 500 12.5px "Plus Jakarta Sans", sans-serif; cursor: pointer; }
   .m-tools button:active { background: rgba(240,236,226,.08); }
 }
+
+/* ===================================================================
+   ONYX · MÓVIL · Situación actual compacta y desplegable.
+   Solo teléfonos. En escritorio todo esto queda oculto o inactivo.
+   =================================================================== */
+.m-sa-chev { display: none; }
+
+@media (max-width: 760px) {
+  @keyframes mFade { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  .sa-card-head { cursor: pointer; align-items: center; }
+  .m-sa-chev { display: block; flex: 0 0 auto; width: 22px; height: 22px; color: var(--t2); transition: transform .3s cubic-bezier(.22,.68,0,1); }
+  .m-sa-chev svg { width: 100%; height: 100%; }
+  .sa-card.m-open .m-sa-chev { transform: rotate(180deg); }
+  .sa-card:not(.m-open) .sa-notes-section, .sa-card:not(.m-open) .sa-card-footer { display: none; }
+  .sa-card:not(.m-open) .sa-card-head { border-bottom-color: transparent; padding-bottom: 6px; }
+  .sa-card:not(.m-open) .sa-card-body { padding-top: 8px; padding-bottom: 14px; }
+  .sa-card:not(.m-open) .sa-dates { margin-bottom: 0; }
+  .sa-card.m-open .sa-notes-section, .sa-card.m-open .sa-card-footer { animation: mFade .28s ease both; }
+}
 </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
@@ -8255,6 +8274,36 @@
     });
     sb.parentNode.insertBefore(t, sb);
   }
+})();
+
+    </script>
+    <script>
+(function () {
+  "use strict";
+  var MQ = window.matchMedia("(max-width: 760px)");
+  var mob = function () { return MQ.matches; };
+  var OPEN = {};
+  var CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+  function enhance() {
+    if (!mob()) return;
+    document.querySelectorAll("#sa-grid .sa-card").forEach(function (card) {
+      if (card.getAttribute("data-sa-done")) return;
+      var head = card.querySelector(".sa-card-head"); if (!head) return;
+      card.setAttribute("data-sa-done", "1");
+      var c = document.createElement("span"); c.className = "m-sa-chev"; c.innerHTML = CHEV; head.appendChild(c);
+      card.classList.toggle("m-open", !!OPEN[card.id]);
+    });
+  }
+  document.addEventListener("click", function (e) {
+    if (!mob()) return;
+    var h = e.target.closest("#sa-grid .sa-card-head"); if (!h) return;
+    var card = h.closest(".sa-card"), open = !card.classList.contains("m-open");
+    card.classList.toggle("m-open", open); OPEN[card.id] = open;
+  });
+  var grid = document.getElementById("sa-grid");
+  if (grid) new MutationObserver(function () { requestAnimationFrame(enhance); }).observe(grid, { childList: true });
+  setTimeout(enhance, 300); setTimeout(enhance, 1500);
+  if (MQ.addEventListener) MQ.addEventListener("change", enhance);
 })();
 
     </script>
