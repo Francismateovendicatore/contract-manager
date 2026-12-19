@@ -3417,6 +3417,80 @@
   .sa-card:not(.m-open) .sa-dates { margin-bottom: 0; }
   .sa-card.m-open .sa-notes-section, .sa-card.m-open .sa-card-footer { animation: mFade .28s ease both; }
 }
+
+/* ===================================================================
+   ONYX · MÓVIL · PIN fluido (estilo iPhone) y cifras completas.
+   Solo teléfonos (≤760px). Escritorio sin cambios.
+   =================================================================== */
+@media (max-width: 760px) {
+  #pin-screen .pin-wrap { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(255,255,255,.035);
+    box-shadow: 0 24px 60px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.05); }
+  .pin-key { transition: background .35s ease, border-color .35s ease, transform .4s cubic-bezier(.22,.68,0,1); will-change: transform;
+    -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; box-shadow: none; }
+  .pin-key::after { display: none; }
+  .pin-key:hover { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.06); color: rgba(240,236,228,.88); transform: none; box-shadow: none; }
+  .pin-key.del:hover { color: rgba(255,255,255,.38); }
+  .pin-key:active, .pin-key:hover:active { transform: scale(.9); background: rgba(240,236,228,.24); border-color: rgba(240,236,228,.42); box-shadow: none; transition: none; }
+  .pin-dot { transition: transform .22s cubic-bezier(.34,1.56,.64,1), background .1s ease, border-color .1s ease, box-shadow .1s ease; }
+  .pin-dot.filled { transform: scale(1.2); }
+  #pin-screen.hidden { display: flex; opacity: 0; visibility: hidden; pointer-events: none; transform: scale(1.05);
+    transition: opacity .38s ease, transform .38s cubic-bezier(.22,.68,0,1), visibility 0s linear .38s; }
+
+  .kpi-num { white-space: nowrap; overflow: hidden; }
+  .kpi-meta { overflow-wrap: anywhere; }
+  .sb-fin-total { white-space: nowrap; overflow: hidden; }
+  .m-stat b { font-size: 15px; }
+}
+
+/* ===================================================================
+   ONYX · MÓVIL · Cuentas y formas de pago. Solo teléfonos.
+   =================================================================== */
+.m-side-link, .m-pill, .m-pay-ov { display: none; }
+
+@media (max-width: 760px) {
+  .m-side-link { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 50px; padding: 0 18px; margin-top: 2px; border: 0; background: none;
+    color: var(--t2); font: 400 13px "Plus Jakarta Sans", sans-serif; text-align: left; cursor: pointer; border-radius: var(--rsm); }
+  .m-side-link svg { width: 18px; height: 18px; flex: 0 0 auto; }
+  .m-side-link:active { background: rgba(240,236,226,.06); color: var(--t1); }
+  .m-pill { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; margin-top: 2px; border-radius: 20px; border: 1px solid var(--b2);
+    background: transparent; color: var(--t1); font: 600 12px "Plus Jakarta Sans", sans-serif; cursor: pointer; }
+  .m-pill svg { width: 16px; height: 16px; }
+  .m-pill:active { background: rgba(240,236,226,.08); }
+
+  .m-pay-ov { position: fixed; inset: 0; z-index: 905; background: #050505; flex-direction: column; }
+  .m-pay-ov.open { display: flex; animation: onyxSheet .34s cubic-bezier(.22,.68,0,1) both; }
+  .m-pay-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px; border-bottom: 1px solid var(--b1); }
+  .m-pay-head h3 { margin: 0; font: 400 24px/1.15 "Cormorant Garamond", serif; color: var(--t1); }
+  .m-pay-head p { margin: 3px 0 0; font: 400 11.5px "Plus Jakarta Sans", sans-serif; color: var(--t2); }
+  .m-pay-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 16px 16px calc(28px + var(--m-safe-b)); }
+  .m-pay-body .m-btn.m-block { width: 100%; min-height: 48px; margin-bottom: 14px; }
+
+  .m-acct { margin-bottom: 12px; padding: 16px; border-radius: 16px; border: 1px solid var(--b1);
+    background: linear-gradient(160deg, #141414 0%, #0d0d0d 100%); box-shadow: inset 0 1px 0 rgba(240,236,226,.04); }
+  .m-acct.is-main { border-color: rgba(143,192,160,.35); }
+  .m-acct-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .m-acct-top b { font: 400 22px/1.2 "Cormorant Garamond", serif; color: var(--t1); overflow-wrap: anywhere; }
+  .m-chip { flex: 0 0 auto; padding: 4px 10px; border-radius: 12px; background: rgba(143,192,160,.14); color: var(--em, #8fc0a0); font: 600 10px "Plus Jakarta Sans", sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+  .m-acct-sub { margin-top: 2px; font: 400 11.5px "Plus Jakarta Sans", sans-serif; color: var(--t2); }
+  .m-acct-num { margin: 12px 0 6px; font: 500 21px/1.25 "Plus Jakarta Sans", sans-serif; letter-spacing: .06em; color: var(--t1); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .m-acct-own { font: 400 12px/1.5 "Plus Jakarta Sans", sans-serif; color: var(--t2); overflow-wrap: anywhere; }
+  .m-acct-acts { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; margin-top: 14px; }
+  .m-acct-acts .m-btn { min-height: 42px; }
+  .m-empty-pay { padding: 34px 10px; text-align: center; font: 400 13px/1.6 "Plus Jakarta Sans", sans-serif; color: var(--t2); }
+  .m-empty-pay svg { width: 44px; height: 44px; color: var(--t3); margin-bottom: 10px; }
+  .m-pay-note { margin-top: 18px; }
+  .m-pay-note label, .m-pay-form label { display: block; margin: 0 0 6px; font: 500 10.5px "Plus Jakarta Sans", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--t3); }
+  .m-pay-note textarea, .m-pay-form input, .m-pay-form select { width: 100%; box-sizing: border-box; padding: 12px 14px; font-size: 16px; border-radius: 12px; }
+  .m-pay-note textarea { min-height: 84px; }
+  .m-pay-note small { display: block; margin-top: 6px; font: 400 11px/1.5 "Plus Jakarta Sans", sans-serif; color: var(--t3); }
+  .m-pay-form .f { margin-bottom: 14px; }
+  .m-pay-form .chk { display: flex; align-items: center; gap: 10px; margin: 4px 0 18px; font: 400 13px "Plus Jakarta Sans", sans-serif; color: var(--t1); text-transform: none; letter-spacing: 0; }
+  .m-pay-form .chk input { width: 22px; height: 22px; min-height: 0; padding: 0; flex: 0 0 auto; }
+  .m-pay-err { min-height: 18px; margin-bottom: 10px; font: 500 12px "Plus Jakarta Sans", sans-serif; color: var(--rs, #e0707f); }
+  .m-pay-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+  .m-pay-btns .m-btn { flex: 1 1 120px; min-height: 48px; }
+  .m-btn.danger { color: var(--rs, #e0707f); border-color: rgba(224,112,127,.4); }
+}
 </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
@@ -7942,7 +8016,7 @@
     var p = pendPeriodo(c);
     openWA("Buen día, " + first(c) + ". Le saluda la administración de Apartamentos Cumbre del Paraíso. " +
       "Le recordamos que el pago del alquiler de " + MESES[p.m] + " de " + p.y + " (" + c.aptNombre + ", " + cur(c.rent) + ") " +
-      "se encuentra pendiente. Le agradecemos realizarlo a la brevedad y enviarnos el comprobante. ¡Gracias!");
+      "se encuentra pendiente. Le agradecemos realizarlo a la brevedad y enviarnos el comprobante. ¡Gracias!" + (window.__mPayInfo ? window.__mPayInfo() : ""));
   }
   function waRecibo(pid) {
     var p = rcpBuscar(pid); if (!p) return;
@@ -8260,7 +8334,7 @@
     download("Onyx_todos_los_pagos_" + stamp() + ".csv", csv(rows), "text/csv;charset=utf-8"); toast("Pagos exportados");
   }
   function respaldo() {
-    var data = { generado: new Date().toISOString(), aviso: "Copia de lectura de los datos mostrados en la app. No se restaura automáticamente.", contratos: CONTRATOS, pagos: PAGOS_HISTORICOS, situacion_local: typeof SA_STATE !== "undefined" ? SA_STATE : {} };
+    var data = { generado: new Date().toISOString(), aviso: "Copia de lectura de los datos mostrados en la app. No se restaura automáticamente.", contratos: CONTRATOS, pagos: PAGOS_HISTORICOS, situacion_local: typeof SA_STATE !== "undefined" ? SA_STATE : {}, cuentas_locales: window.__mPayData ? window.__mPayData() : null };
     download("Onyx_respaldo_" + stamp() + ".json", JSON.stringify(data, null, 2), "application/json"); toast("Respaldo descargado");
   }
   function toast(m) { try { showToastMsg(m); } catch (e) {} }
@@ -8304,6 +8378,187 @@
   if (grid) new MutationObserver(function () { requestAnimationFrame(enhance); }).observe(grid, { childList: true });
   setTimeout(enhance, 300); setTimeout(enhance, 1500);
   if (MQ.addEventListener) MQ.addEventListener("change", enhance);
+})();
+
+    </script>
+
+    <script>
+(function () {
+  "use strict";
+  var MQ = window.matchMedia("(max-width: 760px)");
+  var mob = function () { return MQ.matches; };
+
+  /* PIN: la tecla responde al tocar (pointerdown), no al soltar */
+  var last = 0;
+  document.addEventListener("pointerdown", function (e) {
+    if (!mob()) return;
+    var k = e.target.closest && e.target.closest("#pin-screen .pin-key");
+    if (!k || (e.pointerType === "mouse" && e.button !== 0)) return;
+    last = Date.now();
+    try { if (typeof k.onclick === "function") k.onclick.call(k, e); } catch (er) { console.error(er); }
+    try { if (navigator.vibrate) navigator.vibrate(6); } catch (er) {}
+  }, true);
+  document.addEventListener("click", function (e) {
+    var k = e.target.closest && e.target.closest("#pin-screen .pin-key");
+    if (k && e.detail !== 0 && Date.now() - last < 700) { e.stopImmediatePropagation(); e.preventDefault(); }
+  }, true);
+
+  /* Cifras completas en teléfono (RD$1,020,000) */
+  var origCur = window.cur;
+  if (typeof origCur === "function") window.cur = function (n, short) { return origCur(n, mob() ? false : short); };
+
+  try { if (mob() && typeof CONTRATOS !== "undefined" && CONTRATOS.length) { renderDashboard(); updateSidebarFinances(); } } catch (er) {}
+
+  /* El gráfico usa etiquetas compactas para que no se encimen */
+  function compact(t) {
+    var m = typeof t === "string" && /^RD\$([\d.,]+)(K?)$/.exec(t); if (!m) return t;
+    var n = Number(m[1].replace(/,/g, "")) * (m[2] ? 1000 : 1); if (!isFinite(n) || n < 1000) return t;
+    return n >= 1e6 ? "RD$" + (n / 1e6).toFixed(2).replace(/\.?0+$/, "") + "M" : "RD$" + Math.round(n / 1000) + "K";
+  }
+  var origDraw = window.drawRevenueChart;
+  if (typeof origDraw === "function") window.drawRevenueChart = function () {
+    if (!mob()) return origDraw.apply(this, arguments);
+    var P = CanvasRenderingContext2D.prototype, of = P.fillText;
+    P.fillText = function (t, x, y, w) { return of.call(this, compact(t), x, y, w); };
+    try { return origDraw.apply(this, arguments); } finally { P.fillText = of; }
+  };
+
+  /* Ninguna cifra se corta */
+  function fit() {
+    if (!mob()) return;
+    document.querySelectorAll(".kpi-num, .sb-fin-total").forEach(function (el) {
+      var base = el.classList.contains("sb-fin-total") ? 30 : 28;
+      el.style.fontSize = ""; var fs = base;
+      while (el.scrollWidth > el.clientWidth + 1 && fs > 15) { fs -= 1; el.style.fontSize = fs + "px"; }
+    });
+  }
+  var q = 0, sched = function () { if (q) return; q = 1; requestAnimationFrame(function () { q = 0; fit(); }); };
+  ["#kpi-row", "#rcp-kpis", "#sb-monthly"].forEach(function (s) {
+    var el = document.querySelector(s); if (el) new MutationObserver(sched).observe(el, { childList: true, characterData: true, subtree: true });
+  });
+  window.addEventListener("resize", sched); setTimeout(fit, 400); setTimeout(fit, 1600);
+  document.addEventListener("click", function (e) { if (e.target.closest(".hamburger")) setTimeout(fit, 350); });
+})();
+
+    </script>
+    <script>
+(function () {
+  "use strict";
+  var MQ = window.matchMedia("(max-width: 760px)");
+  var KEY = "onyx_cuentas_v1";
+  var BANCOS = ["Banco Popular Dominicano", "Banreservas", "Banco BHD", "Scotiabank", "Banco Santa Cruz", "APAP", "Banesco", "Banco Promerica", "Banco Caribe", "Banco Vimenca", "Banco Lafise", "Banco ADOPEM", "Asociación Cibao (ACAP)", "Banco López de Haro"];
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var toast = function (m, err) { try { showToastMsg(m, !!err); } catch (e) {} };
+  var buzz = function () { try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {} };
+
+  /* Datos: solo en este dispositivo (no se envían a Supabase) */
+  function load() {
+    try { var d = JSON.parse(localStorage.getItem(KEY) || "null"); if (d && Array.isArray(d.cuentas)) return d; } catch (e) {}
+    return { cuentas: [], nota: "" };
+  }
+  function save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); return true; } catch (e) { toast("No se pudo guardar en este dispositivo", true); return false; } }
+  var uid = function () { return "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); };
+  function ordered(d) { return d.cuentas.slice().sort(function (a, b) { return (b.principal ? 1 : 0) - (a.principal ? 1 : 0); }); }
+
+  function acctText(c) {
+    var t = "*" + c.banco + "*" + (c.tipo ? " · " + c.tipo : "") + "\nCuenta: " + c.numero;
+    if (c.titular) t += "\nTitular: " + c.titular;
+    if (c.doc) t += "\nCédula/RNC: " + c.doc;
+    if (c.nota) t += "\n" + c.nota;
+    return t;
+  }
+  window.__mPayInfo = function () {
+    var d = load(), l = ordered(d).slice(0, 3); if (!l.length) return "";
+    return "\n\nPuede realizar el pago en:\n" + l.map(acctText).join("\n\n") + (d.nota ? "\n\n" + d.nota : "");
+  };
+  window.__mPayData = function () { return load(); };
+
+  var ov = null, body = null, view = "list", editId = null, delArm = false;
+  var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 21h18"/></svg>';
+  function build() {
+    if (ov) return;
+    ov = document.createElement("div"); ov.id = "m-pay-ov"; ov.className = "m-pay-ov";
+    ov.innerHTML = '<div class="m-pay-head"><div><h3>Cuentas y formas de pago</h3><p>Se guardan solo en este teléfono</p></div><button type="button" class="m-x" data-p="close" aria-label="Cerrar">×</button></div><div class="m-pay-body" id="m-pay-body"></div>';
+    document.body.appendChild(ov); body = ov.querySelector("#m-pay-body");
+    ov.addEventListener("click", onClick);
+    ov.addEventListener("focusout", function (e) { if (e.target.id === "m-pay-nota") { var d = load(); d.nota = e.target.value.trim(); save(d); } });
+  }
+  function open() { build(); view = "list"; render(); ov.classList.add("open"); }
+  function close() { if (ov) ov.classList.remove("open"); }
+
+  function render() {
+    var d = load();
+    if (view === "form") return renderForm(d);
+    var l = ordered(d), h = '<button type="button" class="m-btn pri m-block" data-p="new">+ Agregar cuenta</button>';
+    if (!l.length) h += '<div class="m-empty-pay">' + ICON + '<br>Aún no tienes cuentas guardadas.<br>Agrega tus cuentas de banco para copiarlas con un toque<br>y enviarlas a tus inquilinos por WhatsApp.</div>';
+    l.forEach(function (c) {
+      h += '<div class="m-acct' + (c.principal ? " is-main" : "") + '"><div class="m-acct-top"><b>' + esc(c.banco) + "</b>" + (c.principal ? '<span class="m-chip">Principal</span>' : "") + "</div>" +
+        '<div class="m-acct-sub">' + esc(c.tipo || "Cuenta") + '</div><div class="m-acct-num">' + esc(c.numero) + "</div>" +
+        '<div class="m-acct-own">' + esc(c.titular || "") + (c.doc ? (c.titular ? " · " : "") + esc(c.doc) : "") + (c.nota ? "<br>" + esc(c.nota) : "") + "</div>" +
+        '<div class="m-acct-acts"><button type="button" class="m-btn" data-p="copy" data-id="' + c.id + '">Copiar número</button><button type="button" class="m-btn wa" data-p="wa" data-id="' + c.id + '">WhatsApp</button><button type="button" class="m-btn" data-p="edit" data-id="' + c.id + '" aria-label="Editar">Editar</button></div></div>';
+    });
+    if (l.length > 1) h += '<button type="button" class="m-btn wa m-block" data-p="waall">Enviar todas por WhatsApp</button>';
+    h += '<div class="m-pay-note"><label for="m-pay-nota">Nota para tus inquilinos (opcional)</label><textarea id="m-pay-nota" class="form-textarea" placeholder="Ej.: Envíe el comprobante por WhatsApp después de pagar.">' + esc(d.nota || "") + '</textarea><small>Esta nota se añade a los recordatorios y a los mensajes que envíes desde aquí.</small></div>';
+    body.innerHTML = h; body.scrollTop = 0;
+  }
+  function renderForm(d) {
+    var c = editId ? d.cuentas.find(function (x) { return x.id === editId; }) : null; c = c || { tipo: "Ahorros", principal: !d.cuentas.length };
+    body.innerHTML = '<div class="m-pay-form"><div class="f"><label for="pf-banco">Banco</label><input id="pf-banco" list="pf-bancos" autocomplete="off" placeholder="Ej.: Banco Popular Dominicano" value="' + esc(c.banco || "") + '"><datalist id="pf-bancos">' + BANCOS.map(function (b) { return '<option value="' + esc(b) + '">'; }).join("") + '</datalist></div>' +
+      '<div class="f"><label for="pf-tipo">Tipo de cuenta</label><select id="pf-tipo"><option' + (c.tipo === "Ahorros" ? " selected" : "") + '>Ahorros</option><option' + (c.tipo === "Corriente" ? " selected" : "") + '>Corriente</option><option' + (c.tipo === "Otra" ? " selected" : "") + '>Otra</option></select></div>' +
+      '<div class="f"><label for="pf-num">Número de cuenta</label><input id="pf-num" inputmode="numeric" autocomplete="off" placeholder="Solo el número" value="' + esc(c.numero || "") + '"></div>' +
+      '<div class="f"><label for="pf-tit">Titular</label><input id="pf-tit" autocomplete="off" placeholder="Nombre del titular" value="' + esc(c.titular || "") + '"></div>' +
+      '<div class="f"><label for="pf-doc">Cédula o RNC (opcional)</label><input id="pf-doc" inputmode="numeric" autocomplete="off" value="' + esc(c.doc || "") + '"></div>' +
+      '<div class="f"><label for="pf-nota">Nota (opcional)</label><input id="pf-nota" autocomplete="off" placeholder="Ej.: Solo transferencias" value="' + esc(c.nota || "") + '"></div>' +
+      '<label class="chk"><input type="checkbox" id="pf-main"' + (c.principal ? " checked" : "") + '> Cuenta principal (la que se incluye primero en los recordatorios)</label>' +
+      '<div class="m-pay-err" id="pf-err"></div><div class="m-pay-btns"><button type="button" class="m-btn" data-p="cancel">Cancelar</button><button type="button" class="m-btn pri" data-p="save">Guardar</button>' +
+      (editId ? '<button type="button" class="m-btn danger" data-p="del" style="flex-basis:100%">' + (delArm ? "Toca otra vez para eliminar" : "Eliminar cuenta") + "</button>" : "") + "</div></div>";
+    body.scrollTop = 0;
+  }
+  function doSave() {
+    var g = function (i) { return (document.getElementById(i).value || "").trim(); };
+    var banco = g("pf-banco"), numero = g("pf-num"), err = document.getElementById("pf-err");
+    if (!banco) { err.textContent = "Escribe el nombre del banco."; return; }
+    if (!numero) { err.textContent = "Escribe el número de cuenta."; return; }
+    var d = load(), main = document.getElementById("pf-main").checked;
+    var rec = { id: editId || uid(), banco: banco, tipo: document.getElementById("pf-tipo").value, numero: numero, titular: g("pf-tit"), doc: g("pf-doc"), nota: g("pf-nota"), principal: main };
+    if (editId) d.cuentas = d.cuentas.map(function (x) { return x.id === editId ? rec : x; }); else d.cuentas.push(rec);
+    if (main) d.cuentas.forEach(function (x) { x.principal = x.id === rec.id; });
+    else if (!d.cuentas.some(function (x) { return x.principal; })) d.cuentas[0].principal = true;
+    if (save(d)) { view = "list"; editId = null; delArm = false; render(); toast("Cuenta guardada"); }
+  }
+  function copy(text) {
+    var done = function () { toast("Número copiado"); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+    function fallback() { try { var t = document.createElement("textarea"); t.value = text; t.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); done(); } catch (e) { toast("No se pudo copiar", true); } }
+  }
+  function wa(text) { window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener"); }
+  function onClick(e) {
+    var b = e.target.closest("[data-p]"); if (!b) return; var a = b.getAttribute("data-p"), id = b.getAttribute("data-id"), d = load(); buzz();
+    var acct = id ? d.cuentas.find(function (x) { return x.id === id; }) : null;
+    if (a === "close") close();
+    else if (a === "new") { view = "form"; editId = null; delArm = false; render(); }
+    else if (a === "edit") { view = "form"; editId = id; delArm = false; render(); }
+    else if (a === "cancel") { view = "list"; editId = null; delArm = false; render(); }
+    else if (a === "save") doSave();
+    else if (a === "del") { if (!delArm) { delArm = true; b.textContent = "Toca otra vez para eliminar"; setTimeout(function () { delArm = false; if (b.isConnected) b.textContent = "Eliminar cuenta"; }, 3500); return; }
+      d.cuentas = d.cuentas.filter(function (x) { return x.id !== editId; }); if (d.cuentas.length && !d.cuentas.some(function (x) { return x.principal; })) d.cuentas[0].principal = true;
+      save(d); view = "list"; editId = null; delArm = false; render(); toast("Cuenta eliminada"); }
+    else if (a === "copy" && acct) copy(acct.numero);
+    else if (a === "wa" && acct) wa("Datos para realizar su pago de alquiler:\n\n" + acctText(acct) + (d.nota ? "\n\n" + d.nota : ""));
+    else if (a === "waall") wa("Datos para realizar su pago de alquiler:\n\n" + ordered(d).map(acctText).join("\n\n") + (d.nota ? "\n\n" + d.nota : ""));
+  }
+
+  var nav = document.querySelector(".sb-nav");
+  if (nav && !document.getElementById("m-side-pay")) {
+    var s = document.createElement("button"); s.id = "m-side-pay"; s.type = "button"; s.className = "m-side-link"; s.innerHTML = ICON + "Cuentas y pagos";
+    s.addEventListener("click", function () { try { closeSidebar(); } catch (e) {} open(); }); nav.appendChild(s);
+  }
+  var fh = document.querySelector("#page-finanzas .sec-hdr");
+  if (fh && !document.getElementById("m-pill-pay")) {
+    var p = document.createElement("button"); p.id = "m-pill-pay"; p.type = "button"; p.className = "m-pill"; p.innerHTML = ICON + "Cuentas de pago"; p.addEventListener("click", open); fh.appendChild(p);
+  }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  window.addEventListener("popstate", close);
 })();
 
     </script>
