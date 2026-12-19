@@ -129,6 +129,20 @@ app.get('/morosos', async (req, res) => {
   } catch(e) { res.status(500).json({ error: e.message }); }
 });
 
+// ── PWA (instalable como app). Solo sirve 5 archivos estáticos; no toca la API ──
+app.get('/manifest.webmanifest', (req, res) => {
+  res.type('application/manifest+json');
+  res.sendFile(require('path').join(__dirname, 'pwa', 'manifest.webmanifest'));
+});
+app.get('/sw.js', (req, res) => {
+  res.set('Cache-Control', 'no-cache');
+  res.type('application/javascript');
+  res.sendFile(require('path').join(__dirname, 'pwa', 'sw.js'));
+});
+app.get('/pwa/icon-180.png', (req, res) => res.sendFile(require('path').join(__dirname, 'pwa', 'icon-180.png')));
+app.get('/pwa/icon-192.png', (req, res) => res.sendFile(require('path').join(__dirname, 'pwa', 'icon-192.png')));
+app.get('/pwa/icon-512.png', (req, res) => res.sendFile(require('path').join(__dirname, 'pwa', 'icon-512.png')));
+
 app.get('/health', (req, res) => res.json({ ok: true }));
 
 const PORT = process.env.PORT || 3000;

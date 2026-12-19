@@ -3,6 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0a0a" media="(max-width: 760px)" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Onyx" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/pwa/icon-180.png" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preconnect" href="https://hrystcnmykxrywgaicpc.supabase.co" crossorigin />
     <title>Onyx — Gestión Inmobiliaria</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
@@ -3223,9 +3232,124 @@
   .rent-num { font-size: 32px; }
   .content { padding-left: 12px; padding-right: 12px; }
 }
+
+/* ===================================================================
+   ONYX · MÓVIL PLUS  (etapas 2–9). Todo vive en media queries de
+   teléfono; fuera de ellas solo hay reglas que OCULTAN lo nuevo.
+   =================================================================== */
+.m-fab, .m-attn, .m-sheet-ov, .m-chev, .m-card-actions { display: none; }
+
+@media (max-width: 760px) {
+  /* ── Etapa 4: botón flotante único para registrar pagos ───────── */
+  .topbar-inner { grid-template-columns: 44px minmax(0, 1fr) auto; grid-template-areas: "ham crumb clock" "search search search"; }
+  .topbar-actions > .topbar-btn { display: none; }
+  .sec-hdr > .topbar-btn { display: none; }
+  .m-fab {
+    display: flex; align-items: center; gap: 8px; position: fixed; right: 16px;
+    bottom: calc(var(--m-tab-h) + var(--m-safe-b) + 16px); z-index: 140; height: 52px; padding: 0 20px 0 16px;
+    border: 0; border-radius: 26px; background: var(--t1); color: #0a0a0a; cursor: pointer;
+    font: 600 14px "Plus Jakarta Sans", sans-serif; box-shadow: 0 12px 32px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.1);
+    transition: transform .18s, opacity .2s;
+  }
+  .m-fab svg { width: 20px; height: 20px; }
+  .m-fab:active { transform: scale(.95); }
+  body:has(.modal-overlay.open, .modal-overlay-2.open, .modal-overlay-3.open, .sidebar.open, .m-sheet-ov.open) .m-fab { opacity: 0; pointer-events: none; }
+
+  /* ── Etapa 5: barra inferior con insignia ─────────────────────── */
+  .m-badge {
+    position: absolute; top: 6px; left: calc(50% + 6px); min-width: 17px; height: 17px; padding: 0 5px; border-radius: 9px;
+    background: var(--rs, #e0707f); color: #0a0a0a; font: 700 10px/17px "Plus Jakarta Sans", sans-serif; text-align: center;
+  }
+  .m-badge[hidden] { display: none; }
+
+  /* ── Etapa 2 y 8: dashboard inteligente y alertas ─────────────── */
+  .dash-grid > .panel:has(#alerts-panel) { display: none; }
+  .m-attn { display: block; margin-bottom: 16px; border-radius: 16px; padding: 16px; border: 1px solid var(--b1);
+    background: linear-gradient(160deg, #141414 0%, #0d0d0d 100%); box-shadow: inset 0 1px 0 rgba(240,236,226,.04), 0 18px 40px rgba(0,0,0,.45); }
+  .m-prog-top { display: flex; justify-content: space-between; align-items: baseline; font: 500 11px "Plus Jakarta Sans", sans-serif; color: var(--t2); letter-spacing: .08em; text-transform: uppercase; }
+  .m-prog-top b { font: 400 26px "Cormorant Garamond", serif; color: var(--t1); letter-spacing: 0; text-transform: none; }
+  .m-prog-track { height: 6px; border-radius: 3px; background: rgba(240,236,226,.08); margin: 10px 0 8px; overflow: hidden; }
+  .m-prog-track i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--em, #8fc0a0), #cfe6d6); transition: width .6s cubic-bezier(.22,.68,0,1); }
+  .m-prog-sub { font: 400 11.5px "Plus Jakarta Sans", sans-serif; color: var(--t2); }
+  .m-attn-head { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 4px; padding-top: 14px; border-top: 1px solid var(--b1);
+    font: 600 11px "Plus Jakarta Sans", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--t2); }
+  .m-attn-head em { font-style: normal; min-width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 11px; background: rgba(224,112,127,.16); color: var(--rs, #e0707f); font-size: 11px; }
+  .m-attn-ok { padding: 12px 0 2px; font: 400 13px "Plus Jakarta Sans", sans-serif; color: var(--em, #8fc0a0); }
+  .m-attn-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--b0); }
+  .m-attn-item:last-of-type { border-bottom: 0; }
+  .m-attn-dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 8px; background: var(--rs, #e0707f); box-shadow: 0 0 10px rgba(224,112,127,.5); }
+  .m-attn-item.sev-2 .m-attn-dot { background: var(--am, #d1b36f); box-shadow: 0 0 10px rgba(209,179,111,.4); }
+  .m-attn-txt { min-width: 0; flex: 1; }
+  .m-attn-txt b { display: block; font: 500 13px/1.35 "Plus Jakarta Sans", sans-serif; color: var(--t1); overflow-wrap: anywhere; }
+  .m-attn-txt span { display: block; margin-top: 2px; font: 400 11.5px "Plus Jakarta Sans", sans-serif; color: var(--t2); }
+  .m-attn-act { display: flex; gap: 6px; flex: 0 0 auto; }
+  .m-attn-more { width: 100%; margin-top: 6px; }
+  .m-btn { min-height: 40px; padding: 0 13px; border-radius: 10px; border: 1px solid var(--b2); background: transparent; color: var(--t1);
+    font: 600 12px "Plus Jakarta Sans", sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; transition: transform .15s, background .15s; }
+  .m-btn:active { transform: scale(.96); background: rgba(240,236,226,.08); }
+  .m-btn.wa, .td-btn.m-wa { color: #7fd6a0; border-color: rgba(127,214,160,.38); background: rgba(127,214,160,.08); }
+  .m-btn.pri { background: var(--t1); color: #0a0a0a; border-color: var(--t1); }
+
+  /* ── Etapa 3: tarjetas de contrato compactas y desplegables ───── */
+  .ccard-head { cursor: pointer; align-items: center; }
+  .m-chev { display: block; flex: 0 0 auto; width: 22px; height: 22px; margin-left: 4px; color: var(--t2); transition: transform .3s cubic-bezier(.22,.68,0,1); }
+  .m-chev svg { width: 100%; height: 100%; }
+  .ccard.m-open .m-chev { transform: rotate(180deg); }
+  .ccard:not(.m-open) .ccard-addr, .ccard:not(.m-open) .ccard-unit { display: none; }
+  .ccard:not(.m-open) .ccard-head { border-bottom-color: transparent; padding-bottom: 8px; }
+  .ccard:not(.m-open) .rent-num { font-size: 30px; }
+  .ccard-body > .rent-hero { margin-bottom: 12px; }
+  .ccard-body > .pay-chip { margin-bottom: 4px; }
+  .m-fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .32s cubic-bezier(.22,.68,0,1); }
+  .ccard.m-open .m-fold { grid-template-rows: 1fr; }
+  .m-fold-in { overflow: hidden; min-height: 0; padding-top: 0; }
+  .ccard.m-open .m-fold-in { padding-top: 12px; }
+  .m-card-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 14px; }
+  .m-card-actions .m-btn { padding: 0 6px; font-size: 11.5px; }
+
+  /* ── Etapa 6: hoja de historial por inquilino ─────────────────── */
+  .m-sheet-ov { position: fixed; inset: 0; z-index: 900; background: rgba(4,4,4,.78); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); align-items: flex-end; }
+  .m-sheet-ov.open { display: flex; animation: ovIn .2s ease both; }
+  .m-sheet { width: 100%; max-height: 90vh; max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+    border-radius: 22px 22px 0 0; border: 1px solid var(--b2); border-bottom: 0; background: linear-gradient(160deg, #151515, #0c0c0c);
+    padding: 12px 16px calc(20px + var(--m-safe-b)); animation: onyxSheet .32s cubic-bezier(.22,.68,0,1) both; }
+  .m-sheet::before { content: ""; display: block; width: 40px; height: 4px; border-radius: 2px; background: var(--b2); margin: 0 auto 14px; }
+  .m-sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .m-sheet-head h3 { margin: 0; font: 400 24px/1.2 "Cormorant Garamond", serif; color: var(--t1); }
+  .m-sheet-head p { margin: 4px 0 0; font: 400 12px "Plus Jakarta Sans", sans-serif; color: var(--t2); }
+  .m-x { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--b2); background: transparent; color: var(--t1); font-size: 20px; line-height: 1; cursor: pointer; }
+  .m-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 14px 0; }
+  .m-stat { padding: 10px; border-radius: 12px; border: 1px solid var(--b1); background: rgba(255,255,255,.02); min-width: 0; }
+  .m-stat span { display: block; font: 500 9.5px "Plus Jakarta Sans", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--t3); }
+  .m-stat b { display: block; margin-top: 4px; font: 400 17px "Cormorant Garamond", serif; color: var(--t1); overflow-wrap: anywhere; }
+  .m-stat b.ok { color: var(--em, #8fc0a0); } .m-stat b.bad { color: var(--rs, #e0707f); }
+  .m-hrow { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 12px; padding: 13px 0; border-bottom: 1px solid var(--b0); align-items: center; }
+  .m-hrow b { font: 500 13.5px "Plus Jakarta Sans", sans-serif; color: var(--t1); }
+  .m-hrow small { display: block; margin-top: 2px; font: 400 11px "Plus Jakarta Sans", sans-serif; color: var(--t2); overflow-wrap: anywhere; }
+  .m-hrow .amt { font: 400 19px "Cormorant Garamond", serif; color: var(--em, #8fc0a0); text-align: right; }
+  .m-hrow .acts { grid-column: 1 / -1; display: flex; gap: 8px; margin-top: 6px; }
+  .m-hrow .acts .m-btn { flex: 1; min-height: 38px; }
+  .m-hrow.pend .amt { color: var(--rs, #e0707f); }
+  .m-empty { padding: 22px 0; text-align: center; font: 400 13px "Plus Jakarta Sans", sans-serif; color: var(--t2); }
+
+  /* ── Etapa 7: botones WhatsApp en tablas ──────────────────────── */
+  #month-table td:nth-child(6) { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+  #month-table td:nth-child(6) .td-btn { min-height: 38px; }
+  #month-table td:nth-child(2) .td-name { text-decoration: underline; text-decoration-color: var(--b2); text-underline-offset: 3px; }
+
+  /* ── Etapa 9: rendimiento (menos efectos costosos en el teléfono) */
+  .topbar, .m-tabbar, .modal-overlay, .modal-overlay-2, .modal-overlay-3, .sidebar-overlay { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .topbar { background: rgba(5,5,8,.97); }
+  .m-tabbar { background: rgba(8,8,8,.97); }
+  .modal-overlay, .modal-overlay-2, .modal-overlay-3 { background: rgba(3,3,5,.9); }
+  .kpi-card, .panel, .ccard, .sa-card { box-shadow: inset 0 1px 0 rgba(240,236,226,.04), 0 8px 18px rgba(0,0,0,.4); }
+  .sa-card.critical-alert { animation: cardIn .5s cubic-bezier(.22,.68,0,1) both; box-shadow: inset 0 1px 0 var(--b1), 0 0 0 1px var(--rs-border), 0 0 26px rgba(224,112,127,.12); }
+  #cards-grid > .ccard, #sa-grid > .sa-card { content-visibility: auto; contain-intrinsic-size: auto 240px; }
+  #page-recibos .month-table tr:not(.rcp-grp), #month-table tr { content-visibility: auto; contain-intrinsic-size: auto 120px; }
+}
 </style>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   </head>
   <body>
     <div id="atm"></div>
@@ -7718,33 +7842,262 @@
     </script>
   
     <nav class="m-tabbar" id="m-tabbar" aria-label="Navegación principal"><button type="button" class="m-tab active" aria-label="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Inicio</span></button><button type="button" class="m-tab" aria-label="Contratos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Contratos</span></button><button type="button" class="m-tab" aria-label="Finanzas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span>Finanzas</span></button><button type="button" class="m-tab" aria-label="Recibos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12a1 1 0 0 1 1 1v18l-3-2-3 2-3-2-3 2V3a1 1 0 0 1 1-1z"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/></svg><span>Recibos</span></button><button type="button" class="m-tab" aria-label="Inquilinos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg><span>Inquilinos</span></button></nav>
+    <button type="button" class="m-fab" id="m-fab" aria-label="Registrar pago" onclick="openModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Pago</button>
     <script>
-      (function () {
-        var bar = document.getElementById("m-tabbar");
-        if (!bar) return;
-        var items = [].slice.call(document.querySelectorAll(".sb-nav .nav-item"));
-        function chartEnd() {
-          var c = document.querySelector(".chart-container");
-          if (c) c.scrollLeft = c.scrollWidth;
-        }
-        function sync() {
-          items.forEach(function (it, i) {
-            if (bar.children[i]) bar.children[i].classList.toggle("active", it.classList.contains("active"));
-          });
-          setTimeout(chartEnd, 60);
-        }
-        items.forEach(function (it) {
-          new MutationObserver(sync).observe(it, { attributes: true, attributeFilter: ["class"] });
-        });
-        [].forEach.call(bar.children, function (b, i) {
-          b.addEventListener("click", function () {
-            if (items[i]) { items[i].click(); window.scrollTo(0, 0); }
-          });
-        });
-        sync();
-        setTimeout(chartEnd, 600);
-        setTimeout(chartEnd, 1800);
-      })();
+(function () {
+  "use strict";
+  var MQ = window.matchMedia("(max-width: 760px)");
+  var mob = function () { return MQ.matches; };
+  var MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  var NAV = ["dashboard", "contratos", "finanzas", "recibos", "sistema"];
+  var EXP = {};
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var first = function (c) { return String(c.tenant).split("\n")[0]; };
+  var byId = function (id) { return CONTRATOS.find(function (c) { return c.id === String(id); }); };
+  var buzz = function () { try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {} };
+  var raf = (function () { var q = {}; return function (k, fn) { if (q[k]) return; q[k] = 1; requestAnimationFrame(function () { q[k] = 0; try { fn(); } catch (e) { console.error(k, e); } }); }; })();
+
+  /* ── Periodo pendiente (misma regla que DetectarMorosos) ─────────── */
+  function pendPeriodo(c) {
+    var n = now(), m = n.getMonth(), y = n.getFullYear();
+    if (!pagoPorPeriodo(c.id, m, y) && n.getDate() > (c.payDay || 1)) return { m: m, y: y };
+    m -= 1; if (m < 0) { m = 11; y -= 1; }
+    return { m: m, y: y };
+  }
+
+  /* ── Etapa 7 · WhatsApp ─────────────────────────────────────────── */
+  function openWA(text) { window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener"); }
+  function waRecordatorio(id) {
+    var c = byId(id); if (!c) return;
+    var p = pendPeriodo(c);
+    openWA("Buen día, " + first(c) + ". Le saluda la administración de Apartamentos Cumbre del Paraíso. " +
+      "Le recordamos que el pago del alquiler de " + MESES[p.m] + " de " + p.y + " (" + c.aptNombre + ", " + cur(c.rent) + ") " +
+      "se encuentra pendiente. Le agradecemos realizarlo a la brevedad y enviarnos el comprobante. ¡Gracias!");
+  }
+  function waRecibo(pid) {
+    var p = rcpBuscar(pid); if (!p) return;
+    if (!window.jspdf) { showToastMsg("⚠ No se cargó el generador de PDF. Revisa tu conexión.", true); return; }
+    var r = rcpDatos(p); if (r.falta.length) return rcpPedirDatos(p, r.falta);
+    var doc = rcpHacerPDF(r.data), name = rcpNombreArchivo(r.data);
+    var msg = "Recibo de pago " + r.data.numero + " — " + r.data.inquilino + " · " + r.data.periodo + " · " + cur(p.monto) + ". Gracias por su pago.";
+    var file = null;
+    try { file = new File([doc.output("blob")], name, { type: "application/pdf" }); } catch (e) {}
+    var fallback = function () {
+      doc.save(name); showToastMsg("Recibo descargado. Adjúntalo en WhatsApp.");
+      setTimeout(function () { openWA(msg); }, 700);
+    };
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: "Recibo " + r.data.numero, text: msg }).catch(function (e) { if (!e || e.name !== "AbortError") fallback(); });
+    } else fallback();
+  }
+
+  /* ── Etapa 6 · Historial por inquilino ──────────────────────────── */
+  function sheet() {
+    var ov = document.getElementById("m-hist-ov");
+    if (!ov) {
+      ov = document.createElement("div"); ov.id = "m-hist-ov"; ov.className = "m-sheet-ov";
+      ov.innerHTML = '<div class="m-sheet" role="dialog" aria-modal="true" aria-label="Historial del inquilino"></div>';
+      ov.addEventListener("click", function (e) { if (e.target === ov) closeHist(); });
+      document.body.appendChild(ov);
+    }
+    return ov;
+  }
+  function closeHist() { var ov = document.getElementById("m-hist-ov"); if (ov) ov.classList.remove("open"); }
+  function openHist(id) {
+    var c = byId(id); if (!c) return;
+    var pays = PAGOS_HISTORICOS.filter(function (p) { return p.contratoId === c.id; }).sort(function (a, b) { return b.fechaPago - a.fechaPago; });
+    var total = pays.reduce(function (s, p) { return s + p.monto; }, 0);
+    var d = CalcularDeudaPorApartamento(c), moroso = d.estadoPago === "moroso", pp = pendPeriodo(c);
+    var h = '<div class="m-sheet-head"><div><h3>' + esc(first(c)) + '</h3><p>' + esc(c.id + " · " + c.aptNombre) + '</p></div><button class="m-x" data-mx="close" aria-label="Cerrar">×</button></div>' +
+      '<div class="m-stats"><div class="m-stat"><span>Estado</span><b class="' + (moroso ? "bad" : "ok") + '">' + (moroso ? "Moroso" : d.estadoPago === "pagado" ? "Pagado" : "Al día") + '</b></div>' +
+      '<div class="m-stat"><span>Pagos</span><b>' + pays.length + '</b></div><div class="m-stat"><span>Total</span><b>' + esc(cur(total, true)) + '</b></div></div>' +
+      '<div class="m-card-actions" style="display:grid"><button class="m-btn pri" data-mx="pay" data-id="' + esc(c.id) + '">Registrar pago</button>' +
+      '<button class="m-btn wa" data-mx="wa" data-id="' + esc(c.id) + '">Recordar</button><button class="m-btn" data-mx="edit" data-id="' + esc(c.id) + '">Contrato</button></div>';
+    if (moroso) h += '<div class="m-hrow pend"><div><b>' + esc(MESES[pp.m] + " " + pp.y) + '</b><small>Pendiente de pago</small></div><div class="amt">' + esc(cur(c.rent)) + '</div></div>';
+    h += pays.length ? pays.map(function (p) {
+      return '<div class="m-hrow"><div><b>' + esc(MONTHS_ES[p.mes] + " " + p.año) + '</b><small>' + esc(fmt(p.fechaPago) + " · " + p.metodo + (p.recibo ? " · " + p.recibo : "")) + '</small></div>' +
+        '<div class="amt">' + esc(cur(p.monto)) + '</div><div class="acts"><button class="m-btn" data-mx="rc" data-pid="' + esc(p.id) + '">Ver recibo</button>' +
+        '<button class="m-btn wa" data-mx="rwa" data-pid="' + esc(p.id) + '">WhatsApp</button></div></div>';
+    }).join("") : '<div class="m-empty">Este inquilino aún no tiene pagos registrados.</div>';
+    var ov = sheet(); ov.firstChild.innerHTML = h; ov.firstChild.scrollTop = 0; ov.classList.add("open");
+  }
+
+  /* ── Etapas 2 y 8 · Dashboard inteligente + alertas ─────────────── */
+  function renderAttn() {
+    if (!mob() || typeof CONTRATOS === "undefined") return;
+    var pg = document.getElementById("page-dashboard"); if (!pg) return;
+    var box = document.getElementById("m-attn");
+    if (!box) { box = document.createElement("section"); box.id = "m-attn"; box.className = "m-attn"; pg.insertBefore(box, pg.firstChild); }
+    var n = now(), mes = n.getMonth(), año = n.getFullYear();
+    var esperado = CONTRATOS.reduce(function (s, c) { return s + c.rent; }, 0);
+    var cobrado = CalcularIngresosMensuales(mes, año);
+    var pct = esperado > 0 ? Math.min(100, Math.round(cobrado / esperado * 100)) : 0;
+    var falta = Math.max(0, esperado - cobrado);
+    var items = [];
+    DetectarMorosos(mes, año).forEach(function (c) { var p = pendPeriodo(c); items.push({ k: "pay", c: c, sev: 0, o: 0, t: "Pago pendiente · " + first(c), s: MESES[p.m] + " " + p.y + " · " + cur(c.rent) }); });
+    CONTRATOS.forEach(function (c) {
+      var s = getStatus(c); if (s !== "rs" && s !== "am") return;
+      var end = getActiveCycle(c.startBase).end, d = Math.ceil((end - now()) / 864e5);
+      items.push({ k: "ren", c: c, sev: s === "rs" ? 1 : 2, o: d, t: (d < 0 ? "Contrato vencido · " : "Renueva en " + d + " días · ") + first(c), s: c.id + " · vence " + fmt(end) });
+    });
+    items.sort(function (a, b) { return a.sev - b.sev || a.o - b.o; });
+    var all = box.getAttribute("data-all") === "1", shown = all ? items : items.slice(0, 4);
+    var h = '<div class="m-prog-top"><span>Cobranza del mes</span><b>' + pct + '%</b></div><div class="m-prog-track"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="m-prog-sub">' + (falta > 0 ? "Faltan " + esc(cur(falta)) + " por cobrar" : "Todo lo esperado ya fue cobrado") + '</div>' +
+      '<div class="m-attn-head"><span>Requiere atención</span>' + (items.length ? "<em>" + items.length + "</em>" : "") + "</div>";
+    if (!items.length) h += '<div class="m-attn-ok">✓ Sin pagos pendientes ni vencimientos próximos.</div>';
+    shown.forEach(function (it) {
+      var id = esc(it.c.id);
+      h += '<div class="m-attn-item sev-' + it.sev + '"><span class="m-attn-dot"></span><div class="m-attn-txt"><b>' + esc(it.t) + '</b><span>' + esc(it.s) + '</span></div><div class="m-attn-act">' +
+        (it.k === "pay" ? '<button class="m-btn wa" data-mx="wa" data-id="' + id + '" aria-label="Recordar por WhatsApp">WhatsApp</button><button class="m-btn pri" data-mx="pay" data-id="' + id + '">Cobrar</button>'
+                        : '<button class="m-btn" data-mx="view" data-id="' + id + '">Ver</button>') + "</div></div>";
+    });
+    if (items.length > 4) h += '<button class="m-btn m-attn-more" data-mx="more">' + (all ? "Mostrar menos" : "Ver las " + items.length + " alertas") + "</button>";
+    box.innerHTML = h;
+  }
+
+  /* ── Etapa 3 · Tarjetas compactas y desplegables ────────────────── */
+  function enhanceCards() {
+    if (!mob()) return;
+    document.querySelectorAll("#cards-grid .ccard").forEach(function (card) {
+      if (card.getAttribute("data-mx-done")) return;
+      var idEl = card.querySelector(".ccard-id"), body = card.querySelector(".ccard-body"), hero = body && body.querySelector(".rent-hero"), head = card.querySelector(".ccard-head");
+      if (!idEl || !body || !hero || !head) return;
+      var id = idEl.textContent.split(" · ")[0].trim();
+      card.setAttribute("data-mx-done", "1"); card.setAttribute("data-cid", id);
+      var chip = body.querySelector(".pay-chip");
+      var kids = [].slice.call(body.children).filter(function (k) { return k !== hero && k !== chip; });
+      var fold = document.createElement("div"), inner = document.createElement("div");
+      fold.className = "m-fold"; inner.className = "m-fold-in";
+      var act = document.createElement("div"); act.className = "m-card-actions"; act.style.display = "grid";
+      act.innerHTML = '<button class="m-btn pri" data-mx="pay" data-id="' + esc(id) + '">Registrar pago</button><button class="m-btn" data-mx="hist" data-id="' + esc(id) + '">Historial</button><button class="m-btn wa" data-mx="wa" data-id="' + esc(id) + '">Recordar</button>';
+      inner.appendChild(act); kids.forEach(function (k) { inner.appendChild(k); }); fold.appendChild(inner); body.appendChild(fold);
+      var chev = document.createElement("span"); chev.className = "m-chev";
+      chev.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
+      head.appendChild(chev);
+      card.classList.toggle("m-open", !!EXP[id]);
+    });
+  }
+
+  /* ── Mejoras en filas de Finanzas y Recibos ─────────────────────── */
+  function enhanceFin() {
+    if (!mob()) return;
+    document.querySelectorAll("#month-tbody tr").forEach(function (tr) {
+      var tds = tr.children; if (tds.length < 6 || tr.getAttribute("data-mx-done")) return;
+      tr.setAttribute("data-mx-done", "1");
+      var aptEl = tds[0].querySelector(".td-apt"), id = aptEl ? aptEl.textContent.trim() : "";
+      tr.setAttribute("data-cid", id);
+      if (/moroso/i.test(tds[4].textContent) && id) {
+        var b = document.createElement("button"); b.className = "td-btn m-wa"; b.setAttribute("data-mx", "wa"); b.setAttribute("data-id", id); b.textContent = "WhatsApp";
+        if (tds[5].textContent.trim() === "—") tds[5].textContent = ""; tds[5].appendChild(b);
+      }
+    });
+  }
+  function enhanceRcp() {
+    if (!mob()) return;
+    document.querySelectorAll("#rcp-tbody tr:not(.rcp-grp)").forEach(function (tr) {
+      if (tr.getAttribute("data-mx-done")) return; tr.setAttribute("data-mx-done", "1");
+      var last = tr.lastElementChild, btn = last && last.querySelector('button[onclick*="rcpAbrir"]');
+      var m = btn && /rcpAbrir\('([^']+)'\)/.exec(btn.getAttribute("onclick")); if (!m) return;
+      var b = document.createElement("button"); b.className = "td-btn m-wa"; b.setAttribute("data-mx", "rwa"); b.setAttribute("data-pid", m[1]); b.textContent = "WhatsApp"; last.appendChild(b);
+    });
+  }
+
+  /* ── Acciones (un solo listener delegado) ───────────────────────── */
+  function verContrato(id) {
+    var tab = document.querySelectorAll(".sb-nav .nav-item")[1]; if (tab) tab.click();
+    setTimeout(function () {
+      var card = document.querySelector('#cards-grid .ccard[data-cid="' + id + '"]'); if (!card) return;
+      card.classList.add("m-open"); EXP[id] = true; card.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 120);
+  }
+  document.addEventListener("click", function (e) {
+    if (!mob()) return;
+    var t = e.target.closest("[data-mx]");
+    if (t) {
+      var a = t.getAttribute("data-mx"), id = t.getAttribute("data-id"), pid = t.getAttribute("data-pid");
+      if (!id) { var card = t.closest(".ccard"); if (card) id = card.getAttribute("data-cid"); }
+      buzz();
+      if (a === "pay") { closeHist(); openModalFor(id); }
+      else if (a === "wa") waRecordatorio(id);
+      else if (a === "hist") openHist(id);
+      else if (a === "view") verContrato(id);
+      else if (a === "rc") rcpAbrir(pid);
+      else if (a === "rwa") waRecibo(pid);
+      else if (a === "edit") { closeHist(); openContractModal(id); }
+      else if (a === "close") closeHist();
+      else if (a === "more") { var box = document.getElementById("m-attn"); box.setAttribute("data-all", box.getAttribute("data-all") === "1" ? "0" : "1"); renderAttn(); }
+      return;
+    }
+    var head = e.target.closest("#cards-grid .ccard-head");
+    if (head) { var cd = head.closest(".ccard"), cid = cd.getAttribute("data-cid"); if (cid) { var open = !cd.classList.contains("m-open"); cd.classList.toggle("m-open", open); EXP[cid] = open; } return; }
+    var nm = e.target.closest("#month-tbody td:nth-child(2)");
+    if (nm) { var tr = nm.closest("tr"), fid = tr && tr.getAttribute("data-cid"); if (fid) openHist(fid); }
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeHist(); });
+
+  /* ── Observadores: re-aplicar tras cada render de la app ───────── */
+  function watch(sel, fn) {
+    var el = document.querySelector(sel); if (!el) return;
+    new MutationObserver(function () { raf(sel, fn); }).observe(el, { childList: true });
+  }
+  watch("#kpi-row", renderAttn); watch("#cards-grid", enhanceCards); watch("#month-tbody", enhanceFin); watch("#rcp-tbody", enhanceRcp);
+  [renderAttn, enhanceCards, enhanceFin, enhanceRcp].forEach(function (f) { setTimeout(f, 300); setTimeout(f, 1500); });
+  var onMQ = function () { renderAttn(); enhanceCards(); enhanceFin(); enhanceRcp(); };
+  if (MQ.addEventListener) MQ.addEventListener("change", onMQ); else if (MQ.addListener) MQ.addListener(onMQ);
+
+  /* ── Etapa 9 · Rendimiento: no refrescar lo que no se ve ───────── */
+  function gate(name, pageId) {
+    var orig = window[name]; if (typeof orig !== "function") return;
+    window[name] = function () {
+      if (mob()) {
+        if (document.hidden) return;
+        var a = document.querySelector(".page.active"); if (a && a.id !== pageId) return;
+      }
+      return orig.apply(this, arguments);
+    };
+  }
+  gate("updateCountdowns", "page-contratos"); gate("updateSACountdowns", "page-sistema");
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && mob()) { try { updateCountdowns(); updateSACountdowns(); } catch (e) {} } });
+
+  /* ── Etapa 5 · Navegación: insignia, botón atrás, re-toque ─────── */
+  var bar = document.getElementById("m-tabbar"); if (!bar) return;
+  var items = [].slice.call(document.querySelectorAll(".sb-nav .nav-item"));
+  var cur_i = 0, popping = false;
+  var finTab = bar.children[2], badge = document.createElement("i"); badge.className = "m-badge"; badge.hidden = true; if (finTab) finTab.appendChild(badge);
+  function syncBadge() { var el = document.getElementById("nb-morosos"), v = el ? parseInt(el.textContent, 10) : 0; badge.hidden = !(v > 0); badge.textContent = v > 0 ? String(v) : ""; }
+  function chartEnd() { var c = document.querySelector(".chart-container"); if (c) c.scrollLeft = c.scrollWidth; }
+  function sync() {
+    var idx = 0;
+    items.forEach(function (it, i) { var on = it.classList.contains("active"); if (on) idx = i; if (bar.children[i]) bar.children[i].classList.toggle("active", on); });
+    if (idx !== cur_i) { cur_i = idx; if (!popping && mob()) history.pushState({ mp: idx }, ""); }
+    syncBadge(); setTimeout(chartEnd, 60);
+  }
+  try { history.replaceState({ mp: 0 }, ""); } catch (e) {}
+  items.forEach(function (it) { new MutationObserver(sync).observe(it, { attributes: true, attributeFilter: ["class"] }); });
+  var nb = document.getElementById("nb-morosos"); if (nb) new MutationObserver(syncBadge).observe(nb, { childList: true, characterData: true, subtree: true });
+  [].forEach.call(bar.children, function (b, i) {
+    b.addEventListener("click", function () {
+      buzz();
+      if (i === cur_i) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+      if (items[i]) { items[i].click(); window.scrollTo(0, 0); }
+    });
+  });
+  window.addEventListener("popstate", function (e) {
+    closeHist();
+    if (!mob()) return;
+    var i = e.state && typeof e.state.mp === "number" ? e.state.mp : 0;
+    popping = true; if (items[i]) items[i].click(); popping = false; window.scrollTo(0, 0);
+  });
+  var fab = document.getElementById("m-fab"); if (fab) fab.addEventListener("click", buzz);
+  sync(); setTimeout(chartEnd, 600); setTimeout(chartEnd, 1800); setTimeout(syncBadge, 1500);
+
+  /* ── Etapa 9 · PWA: registrar el service worker solo en móvil ──── */
+  if ("serviceWorker" in navigator && /^https:|^http:\/\/localhost/.test(location.protocol + "//" + location.hostname) ) {
+    window.addEventListener("load", function () { if (mob()) navigator.serviceWorker.register("/sw.js").catch(function () {}); });
+  }
+})();
+
     </script>
   </body>
 </html>
