@@ -7,12 +7,12 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Onyx" />
+    <meta name="apple-mobile-web-app-title" content="Nexora" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/pwa/icon-180.png" />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="preconnect" href="https://hrystcnmykxrywgaicpc.supabase.co" crossorigin />
-    <title>Onyx — Gestión Inmobiliaria</title>
+    <title>Nexora — Gestión Inmobiliaria</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap"
@@ -3637,16 +3637,69 @@
   .v3-ia .v3-btn{padding:0 10px}.v3-item{grid-template-columns:10px 1fr}.v3-ia{grid-column:2}
   #page-dashboard{overflow-x:hidden}#page-dashboard .dash-grid{display:none}.v3-form input,.v3-form select,.v3-tel input{font-size:16px}
 }
+    
+      /* ═══ NEXORA · PANTALLA DE ACCESO ═══ */
+      body.nx-locked > *:not(#pin-screen):not(script):not(style):not(link){display:none !important}
+      #pin-screen.ax{position:fixed;inset:0;z-index:9999;display:flex;align-items:stretch;justify-content:center;background:radial-gradient(90% 55% at 50% -8%,#222327 0%,rgba(34,35,39,0) 62%),linear-gradient(180deg,#0d0d0f,#060607);padding:max(18px,env(safe-area-inset-top)) 22px max(16px,env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+      #pin-screen.ax::before,#pin-screen.ax::after{display:none}
+      #pin-screen.ax.hidden{display:flex;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s ease,visibility .4s}
+      .ax-wrap{width:min(100%,340px);margin:0 auto;min-height:100%;display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2.6dvh,28px)}
+      .ax-head{margin-top:auto;text-align:center;display:flex;flex-direction:column;align-items:center}
+      .ax-crest{width:clamp(38px,6.4dvh,54px);height:auto;opacity:.85;filter:grayscale(1) brightness(1.15);margin-bottom:clamp(10px,2dvh,20px)}
+      .ax-head h1{font-family:"Cormorant Garamond","Cormorant",Georgia,serif;font-weight:300;font-size:clamp(30px,5.4dvh,42px);letter-spacing:.5em;padding-left:.5em;color:#ecebe8;line-height:1;text-transform:uppercase}
+      .ax-rule{display:block;width:34px;height:1px;margin:clamp(10px,1.8dvh,16px) 0 clamp(8px,1.4dvh,12px);background:linear-gradient(90deg,transparent,#8d9098,transparent)}
+      .ax-head p{font:300 11.5px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;color:#7d7f86;letter-spacing:.24em;padding-left:.24em}
+      .ax-body{width:100%;display:flex;flex-direction:column;align-items:center}
+      .ax-dots{display:flex;gap:14px;margin:0 0 4px;height:12px;align-items:center}
+      .ax-dot{display:block;width:9px;height:9px;border-radius:50%;background:transparent;border:1px solid #4a4c52;box-shadow:none;transition:none}
+      .ax-dot.filled{background:#e6e7ea;border-color:#e6e7ea}
+      .ax-dot.error{background:#d9737f;border-color:#d9737f;animation:axShake .38s ease}
+      @keyframes axShake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+      .ax-err{min-height:18px;margin:6px 0 clamp(4px,1.2dvh,12px);font:400 12px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.02em;text-transform:none;color:#d9737f}
+      .ax-pad{width:100%;max-width:292px;display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;gap:clamp(10px,1.9dvh,16px) 0}
+      .ax-key{width:clamp(58px,9.6dvh,74px);height:clamp(58px,9.6dvh,74px);border-radius:50%;padding:0;color:#ecebe8;background:radial-gradient(120% 120% at 50% 0%,rgba(255,255,255,.07),rgba(255,255,255,.015) 60%);border:1px solid rgba(214,217,224,.17);font:300 clamp(26px,4.2dvh,33px)/1 "Cormorant Garamond","Cormorant",Georgia,serif;font-variant-numeric:lining-nums;letter-spacing:.02em;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:background .35s ease,border-color .35s ease,color .35s ease;contain:layout paint}
+      @media (hover:hover){.ax-key:hover{border-color:rgba(214,217,224,.34)}}
+      .ax-key:active,.ax-key.hit{background:rgba(230,231,234,.2);border-color:rgba(230,231,234,.6);color:#fff;transition:none}
+      .ax-key:focus-visible,.ax-go:focus-visible{outline:1px solid #c5c8cf;outline-offset:3px}
+      .ax-aux{background:transparent;border-color:transparent;font:400 11.5px/1 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.08em;color:#7d7f86}
+      @media (hover:hover){.ax-aux:hover{border-color:transparent;color:#b5b8bf}}.ax-aux svg{width:24px;height:24px}
+      .ax-go{margin-top:clamp(16px,3dvh,28px);width:100%;max-width:292px;height:50px;border-radius:999px;display:flex;align-items:center;justify-content:center;cursor:pointer;font:400 12.5px/1 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;background:transparent;color:#62646a;border:1px solid #2b2c31;transition:background .25s,color .25s,border-color .25s}
+      .ax-go:not(:disabled){background:linear-gradient(180deg,#eeeeec,#cfd1d6);color:#0b0b0c;border-color:#eeeeec}.ax-go:disabled{cursor:default}
+      .ax-foot{margin-top:auto;padding-top:clamp(10px,2dvh,22px);width:100%;display:flex;align-items:center;gap:14px;color:#62646a}
+      .ax-foot i{flex:1;height:1px;background:linear-gradient(90deg,transparent,#2e2f34)}.ax-foot i:last-child{transform:scaleX(-1)}
+      .ax-foot span{font:300 11px/1 "Cormorant Garamond","Cormorant",Georgia,serif;letter-spacing:.55em;padding-left:.55em;color:#6d6f76}
+      @media (max-height:620px){.ax-head p,.ax-crest{display:none}.ax-go{height:44px}}
+      @media (prefers-reduced-motion:reduce){.ax-dot,.ax-go,.ax-key{animation:none;transition:none}}
+      /* Apartamentos: fotos y fichas */
+      .v3-cover{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:9px;background:#0c0c0d;display:block}
+      .v3-cover.ph{display:grid;place-items:center;color:#5d5f65;font-size:12px;border:1px dashed #2d2e33}
+      .v3-card.apt .v3-card-h{margin-top:2px}.v3-tag.ad{align-self:flex-start;margin-left:0}
+      .v3-gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-bottom:10px;-webkit-overflow-scrolling:touch}
+      .v3-gal img{height:190px;width:auto;max-width:86%;border-radius:10px;scroll-snap-align:start;flex:none;object-fit:cover;cursor:zoom-in;background:#0c0c0d}
+      .v3-text{font-size:13.5px;line-height:1.6;color:#c9cbd1;white-space:pre-wrap;overflow-wrap:anywhere}
+      .v3-kvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:10px 0}
+      .v3-sec{margin:16px 0 8px;font:600 11px/1 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8d9098}.v3-sec em{font-style:normal;color:#b5b8bf;letter-spacing:.04em;text-transform:none;margin-left:6px}
+      .v3-hintline{font-size:12px;color:#7d7f86;margin:6px 0 4px}
+      .v3-ta,.v3-form textarea{width:100%;background:#0c0c0d;border:1px solid #2d2e33;border-radius:8px;color:#e8e7e4;padding:10px 11px;font:400 14px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;resize:vertical;min-width:0}
+      .v3-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-bottom:8px}
+      .v3-th{position:relative;aspect-ratio:1;border-radius:9px;overflow:hidden;background:#0c0c0d;border:1px solid #2a2b30}.v3-th img{width:100%;height:100%;object-fit:cover;display:block}
+      .v3-rm,.v3-mk{position:absolute;border:0;cursor:pointer;color:#fff;background:rgba(0,0,0,.62);font:500 10.5px "Plus Jakarta Sans",system-ui,sans-serif}
+      .v3-rm{top:5px;right:5px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center}
+      .v3-mk{left:5px;bottom:5px;padding:4px 8px;border-radius:99px}.v3-cov{position:absolute;left:5px;bottom:5px;padding:4px 8px;border-radius:99px;background:#e6e6e3;color:#0c0c0d;font:600 10.5px "Plus Jakarta Sans",system-ui,sans-serif;font-style:normal}
+      .v3-up{display:inline-block;cursor:pointer}.v3-up .v3-btn{display:inline-flex;align-items:center}
+      .v3-light{position:fixed;inset:0;z-index:9500;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:12px}.v3-light.open{display:flex}.v3-light img{max-width:100%;max-height:100%;border-radius:8px}
+      .sb-brand{letter-spacing:.34em !important;text-transform:uppercase}
+      .sb-sign{display:block;margin-top:12px;font:300 10px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.5em;color:#5f6168;text-transform:uppercase}
     </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   </head>
-  <body>
+  <body class="nx-locked">
     <div id="atm"></div>
     <div id="grain"></div>
     <aside class="sidebar">
       <div class="sb-head">
-        <span class="sb-eyebrow">Sistema Inmobiliario Pro</span>
+        <span class="sb-eyebrow">Administración inmobiliaria</span>
         <div class="sb-logo">
           <div class="sb-gem">
             <svg
@@ -3661,8 +3714,8 @@
             </svg>
           </div>
           <div>
-            <span class="sb-brand">Onyx</span>
-            <span class="sb-tagline">Gestión de Alquileres — v2.0</span>
+            <span class="sb-brand">Nexora</span>
+            <span class="sb-tagline">Alquileres · contratos · recibos</span>
           </div>
         </div>
       </div>
@@ -3770,6 +3823,7 @@
       <div class="sb-footer">
         <span class="sb-owner">GESTIÓN APARTAMENTOS CUMBRE DEL PARAÍSO</span>
         <span class="sb-location">Calle Trinitarias, Bloques 4 y 5.</span>
+        <span class="sb-sign">JFM ESTATES</span>
         <div class="live-pill">
           <span class="live-dot"></span
           ><span class="live-label">Sistema activo</span>
@@ -3780,7 +3834,7 @@
       <div class="topbar">
         <div class="topbar-inner">
           <div class="breadcrumb">
-            <span>Onyx</span>
+            <span>Nexora</span>
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -4131,7 +4185,7 @@
     >
       <div class="modal">
         <span class="modal-title">Registrar Pago</span>
-        <span class="modal-sub">Sistema de Gestión Onyx · Pagos</span>
+        <span class="modal-sub">Nexora · Pagos</span>
         <div class="form-row">
           <div class="form-group">
             <label class="form-label">Apartamento</label
@@ -4283,27 +4337,27 @@
       <div id="grain" style="position: absolute"></div>
       <main class="ax-wrap" aria-labelledby="ax-title">
         <header class="ax-head">
-          <img class="ax-crest" id="ax-crest" alt="" width="64" height="64" />
-          <h1 id="ax-title">Cumbre del Paraíso</h1>
-          <p>Administración de alquileres</p>
+          <img class="ax-crest" id="ax-crest" alt="" width="56" height="56" decoding="async" />
+          <h1 id="ax-title">NEXORA</h1>
+          <i class="ax-rule" aria-hidden="true"></i>
+          <p>Gestión inmobiliaria</p>
         </header>
         <section class="ax-body" aria-label="Clave de acceso">
-          <div class="ax-lead">Introduce tu clave de 6 dígitos</div>
           <div class="ax-dots pin-dots" id="pin-dots" role="img" aria-label="Dígitos introducidos">
             <i class="ax-dot" id="pd-0"></i><i class="ax-dot" id="pd-1"></i><i class="ax-dot" id="pd-2"></i><i class="ax-dot" id="pd-3"></i><i class="ax-dot" id="pd-4"></i><i class="ax-dot" id="pd-5"></i>
           </div>
           <div class="pin-error ax-err" id="pin-error" role="status" aria-live="polite"></div>
-          <div class="ax-pad">
-            <button type="button" class="ax-key" onclick="pinKey('1')">1</button><button type="button" class="ax-key" onclick="pinKey('2')">2</button><button type="button" class="ax-key" onclick="pinKey('3')">3</button>
-            <button type="button" class="ax-key" onclick="pinKey('4')">4</button><button type="button" class="ax-key" onclick="pinKey('5')">5</button><button type="button" class="ax-key" onclick="pinKey('6')">6</button>
-            <button type="button" class="ax-key" onclick="pinKey('7')">7</button><button type="button" class="ax-key" onclick="pinKey('8')">8</button><button type="button" class="ax-key" onclick="pinKey('9')">9</button>
-            <button type="button" class="ax-key ax-aux" onclick="pinClear()" aria-label="Borrar todo">Borrar</button>
-            <button type="button" class="ax-key" onclick="pinKey('0')">0</button>
-            <button type="button" class="ax-key ax-aux" onclick="pinDel()" aria-label="Quitar el último dígito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12z"/><path d="m13 9.5 5 5m0-5-5 5"/></svg></button>
+          <div class="ax-pad" id="ax-pad">
+            <button type="button" class="ax-key" data-k="1">1</button><button type="button" class="ax-key" data-k="2">2</button><button type="button" class="ax-key" data-k="3">3</button>
+            <button type="button" class="ax-key" data-k="4">4</button><button type="button" class="ax-key" data-k="5">5</button><button type="button" class="ax-key" data-k="6">6</button>
+            <button type="button" class="ax-key" data-k="7">7</button><button type="button" class="ax-key" data-k="8">8</button><button type="button" class="ax-key" data-k="9">9</button>
+            <button type="button" class="ax-key ax-aux" data-k="clear" aria-label="Borrar todo">Borrar</button>
+            <button type="button" class="ax-key" data-k="0">0</button>
+            <button type="button" class="ax-key ax-aux" data-k="del" aria-label="Quitar el último dígito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12z"/><path d="m13 9.5 5 5m0-5-5 5"/></svg></button>
           </div>
-          <button type="button" class="ax-go" id="ax-go" onclick="pinSubmit()" disabled><span>Acceder</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+          <button type="button" class="ax-go" id="ax-go" onclick="pinSubmit()" disabled><span>Acceder</span></button>
         </section>
-        <footer class="ax-foot">Calle Trinitarias, Bloques 4 y 5 · Acceso privado</footer>
+        <footer class="ax-foot"><i></i><span>JFM ESTATES</span><i></i></footer>
       </main>
     </div>
 
@@ -4315,7 +4369,7 @@
     >
       <div class="modal" style="width: 460px">
         <span class="modal-title">Editar Pago</span>
-        <span class="modal-sub">Modificar registro · Onyx Gestión</span>
+        <span class="modal-sub">Modificar registro · Nexora</span>
         <input type="hidden" id="ep-id" />
         <div class="form-group">
           <label class="form-label">Apartamento</label>
@@ -4413,7 +4467,7 @@
         <span class="modal-title" id="contract-modal-title"
           >Nuevo Contrato</span
         >
-        <span class="modal-sub">Sistema de Gestión Onyx · Contratos</span>
+        <span class="modal-sub">Nexora · Contratos</span>
         <input type="hidden" id="cm-id" />
         <div class="form-row">
           <div class="form-group">
@@ -6395,17 +6449,33 @@
         updatePinDots();
       }
 
+      let _pinDots = null, _pinGo = null;
       function updatePinDots() {
-        for (let i = 0; i < 6; i++) {
-          const d = document.getElementById("pd-" + i);
-          if (d) {
-            d.classList.remove("filled", "error");
-            if (i < _pinBuffer.length) d.classList.add("filled");
-          }
+        if (!_pinDots) {
+          _pinDots = [0, 1, 2, 3, 4, 5].map((i) => document.getElementById("pd-" + i));
+          _pinGo = document.getElementById("ax-go");
         }
-        const go = document.getElementById("ax-go");
-        if (go) go.disabled = _pinBuffer.length < 6;
+        const n = _pinBuffer.length;
+        for (let i = 0; i < 6; i++) {
+          const d = _pinDots[i];
+          if (d) { d.classList.remove("error"); d.classList.toggle("filled", i < n); }
+        }
+        if (_pinGo) _pinGo.disabled = n < 6;
       }
+      (function () {
+        const pad = document.getElementById("ax-pad");
+        const act = (k) => (k === "del" ? pinDel() : k === "clear" ? pinClear() : pinKey(k));
+        pad.addEventListener("pointerdown", (e) => {
+          const b = e.target.closest("[data-k]");
+          if (!b) return;
+          e.preventDefault();
+          act(b.dataset.k);
+        });
+        pad.addEventListener("click", (e) => {
+          const b = e.target.closest("[data-k]");
+          if (b && e.detail === 0) act(b.dataset.k);
+        });
+      })();
       function pinSubmit() {
         if (_pinBuffer.length === 6) checkPin();
       }
@@ -6424,10 +6494,10 @@
               d.classList.add("filled");
             }
           }
-          setTimeout(() => {
-            document.getElementById("pin-screen").classList.add("hidden");
-            sessionStorage.setItem("onyx_auth", "1");
-          }, 300);
+          document.body.classList.remove("nx-locked");
+          window.dispatchEvent(new Event("resize"));
+          document.getElementById("pin-screen").classList.add("hidden");
+          sessionStorage.setItem("onyx_auth", "1");
         } else {
           // Wrong — shake animation
           for (let i = 0; i < 6; i++) {
@@ -6470,6 +6540,7 @@
       // Check if already authenticated this session
       (function checkAuth() {
         if (sessionStorage.getItem("onyx_auth") === "1") {
+          document.body.classList.remove("nx-locked");
           document.getElementById("pin-screen").classList.add("hidden");
         }
       })();
@@ -6848,7 +6919,7 @@
           <h2>Últimos 30 Pagos Registrados</h2>
           <table><thead><tr><th>ID</th><th>Inquilino</th><th>Período</th><th>Monto</th><th>Método</th><th>Fecha</th></tr></thead>
           <tbody>${histRows}</tbody></table>
-          <div class="footer">Generado por Onyx Realty · ${n.toLocaleDateString("es-DO", { day: "2-digit", month: "long", year: "numeric" })} · ${n.toLocaleTimeString("es-DO", { hour: "2-digit", minute: "2-digit" })}</div>
+          <div class="footer">Generado por Nexora · ${n.toLocaleDateString("es-DO", { day: "2-digit", month: "long", year: "numeric" })} · ${n.toLocaleTimeString("es-DO", { hour: "2-digit", minute: "2-digit" })}</div>
           </body></html>`;
 
         const w = window.open("", "_blank", "width=900,height=700");
@@ -8146,7 +8217,7 @@
       var d = CalcularDeudaPorApartamento(c);
       rows.push([c.id, c.aptNombre, String(c.tenant).replace(/\n/g, " y "), c.rent, c.payDay, d.estadoPago === "moroso" ? "Moroso" : d.estadoPago === "pagado" ? "Pagado" : "Al día", d.deuda]);
     });
-    download("Onyx_estado_del_mes_" + stamp() + ".csv", csv(rows), "text/csv;charset=utf-8"); toast("Estado del mes exportado");
+    download("Nexora_estado_del_mes_" + stamp() + ".csv", csv(rows), "text/csv;charset=utf-8"); toast("Estado del mes exportado");
   }
   function exportPagos() {
     var rows = [["N.º recibo", "Apartamento", "Inquilino", "Período", "Monto (RD$)", "Método", "Fecha de pago", "Hora"]];
@@ -8154,11 +8225,11 @@
       var c = CONTRATOS.find(function (x) { return x.id === p.contratoId; });
       rows.push([p.recibo || "", p.contratoId, c ? String(c.tenant).replace(/\n/g, " y ") : "", MONTHS_ES[p.mes] + " " + p.año, p.monto, p.metodo, p.fechaPago instanceof Date && !isNaN(p.fechaPago) ? p.fechaPago.toISOString().slice(0, 10) : "", p.hora || ""]);
     });
-    download("Onyx_todos_los_pagos_" + stamp() + ".csv", csv(rows), "text/csv;charset=utf-8"); toast("Pagos exportados");
+    download("Nexora_todos_los_pagos_" + stamp() + ".csv", csv(rows), "text/csv;charset=utf-8"); toast("Pagos exportados");
   }
   function respaldo() {
     var data = { generado: new Date().toISOString(), aviso: "Copia de lectura de los datos mostrados en la app. No se restaura automáticamente.", contratos: CONTRATOS, pagos: PAGOS_HISTORICOS, situacion_local: typeof SA_STATE !== "undefined" ? SA_STATE : {}, cuentas_locales: window.__mPayData ? window.__mPayData() : null };
-    download("Onyx_respaldo_" + stamp() + ".json", JSON.stringify(data, null, 2), "application/json"); toast("Respaldo descargado");
+    download("Nexora_respaldo_" + stamp() + ".json", JSON.stringify(data, null, 2), "application/json"); toast("Respaldo descargado");
   }
   function toast(m) { try { showToastMsg(m); } catch (e) {} }
   var sb = document.querySelector(".sidebar .sb-footer");
@@ -8492,14 +8563,6 @@ const v3e = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&":
 const v3first = (c) => String(c.tenant).split("\n")[0];
 const v3ico = { x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>' };
 
-async function cargarApartamentos() {
-  try {
-    const { data, error } = await _sb.from("apartamentos").select("*").order("codigo");
-    if (error) throw error;
-    APARTAMENTOS = data || []; APT_OK = true;
-  } catch (e) { APARTAMENTOS = []; APT_OK = false; }
-  try { renderDashboard(); } catch (e) {}
-}
 function ocupacionInfo() {
   const registry = APT_OK === true && APARTAMENTOS.length > 0;
   if (!registry) return { registry: false, total: CONTRATOS.length, ocupados: CONTRATOS.length, disponibles: 0, mantenimiento: 0, sinVincular: 0 };
@@ -8552,57 +8615,209 @@ function v3Close() { const o = document.getElementById("v3-ov"); if (o) o.classL
 function v3Show(html, wide) { const ov = v3Ov(wide); ov.firstChild.innerHTML = html; ov.firstChild.scrollTop = 0; ov.classList.add("open"); }
 const v3Head = (t, sub) => '<div class="v3-h"><div><h3>' + v3e(t) + '</h3>' + (sub ? '<p>' + v3e(sub) + '</p>' : "") + '</div><button class="v3-x" data-v3="close" aria-label="Cerrar">' + v3ico.x + "</button></div>";
 
-/* ── Apartamentos ─────────────────────────────────────────────────────── */
+/* ── Apartamentos: fichas, fotos, descripción y anuncio ───────────────── */
+let APT_X = null;   // ¿existen las columnas ampliadas (script SQL 05)?
+let APT_PH = null;  // ¿existe la tabla apartamento_fotos?
+let APT_DRAFT = null;
+const APT_PHOTOS = {};
+const APT_LIMIT = 12;
+
+async function cargarApartamentos() {
+  try {
+    const { data, error } = await _sb.from("apartamentos").select("*").order("codigo");
+    if (error) throw error;
+    APARTAMENTOS = data || []; APT_OK = true;
+    const x = await _sb.from("apartamentos").select("descripcion,precio_mensual,portada").limit(1); APT_X = !x.error;
+    const f = await _sb.from("apartamento_fotos").select("id").limit(1); APT_PH = !f.error;
+  } catch (e) { APARTAMENTOS = []; APT_OK = false; }
+  try { renderDashboard(); } catch (e) {}
+}
+function v3Compress(src, max, q) {
+  return new Promise((res, rej) => {
+    const go = (url) => {
+      const im = new Image();
+      im.onload = () => {
+        const k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k));
+        c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL("image/jpeg", q));
+      };
+      im.onerror = () => rej(new Error("Imagen no válida")); im.src = url;
+    };
+    if (typeof src === "string") go(src);
+    else { const r = new FileReader(); r.onload = () => go(r.result); r.onerror = () => rej(new Error("No se pudo leer")); r.readAsDataURL(src); }
+  });
+}
+async function v3Photos(id, force) {
+  if (!APT_PH) return [];
+  if (APT_PHOTOS[id] && !force) return APT_PHOTOS[id];
+  try { APT_PHOTOS[id] = await sbQuery(() => _sb.from("apartamento_fotos").select("*").eq("apartamento_id", id).order("orden")); }
+  catch (e) { APT_PHOTOS[id] = []; }
+  return APT_PHOTOS[id];
+}
+const v3AptContrato = (a) => (a.contrato_id ? CONTRATOS.find((x) => x.id === String(a.contrato_id)) : null);
+const v3AptEstado = (a) => (v3AptContrato(a) ? "ocupado" : a.estado === "mantenimiento" ? "mantenimiento" : "disponible");
+
 function openApartamentos() {
   if (typeof closeSidebar === "function") closeSidebar();
   const o = ocupacionInfo();
-  let h = v3Head("Apartamentos", o.registry ? o.ocupados + " ocupados · " + o.disponibles + " disponibles · " + o.total + " en total" : "Fichas y ocupación");
+  let h = v3Head("Apartamentos", o.registry ? o.ocupados + " ocupados · " + o.disponibles + " disponibles · " + o.total + " en total" : "Fichas, fotos y anuncios");
   if (APT_OK === false) {
-    h += '<div class="v3-note warn">La tabla de apartamentos aún no existe en Supabase. Ejecuta el script SQL 02 (ver GUIA_SUPABASE.md) y recarga la app.</div>';
-    h += '<div class="v3-grid">' + CONTRATOS.map((c) => v3AptCardContrato(c)).join("") + "</div>";
+    h += '<div class="v3-note warn">La tabla de apartamentos aún no existe en Supabase. Ejecuta el script SQL 02 y el 05 (ver GUIA_SUPABASE.md) y recarga la app.</div>';
+    h += '<div class="v3-grid">' + CONTRATOS.map(v3AptCardContrato).join("") + "</div>";
     return v3Show(h, true);
   }
-  h += '<div class="v3-actions"><button class="v3-btn pri" data-v3="apt-new">Nuevo apartamento</button>' +
-    (CONTRATOS.length ? '<button class="v3-btn" data-v3="apt-import">Crear desde mis contratos</button>' : "") +
-    '<button class="v3-btn" data-v3="apt-csv">Exportar CSV</button></div>';
+  if (APT_X === false) h += '<div class="v3-note warn">Para guardar fotos, descripciones y anuncios ejecuta el script SQL 05 en Supabase (ver GUIA_SUPABASE.md).</div>';
+  h += '<div class="v3-actions"><button class="v3-btn pri" data-v3="apt-new">Nuevo apartamento</button>' + (CONTRATOS.length ? '<button class="v3-btn" data-v3="apt-import">Crear desde mis contratos</button>' : "") + '<button class="v3-btn" data-v3="apt-csv">Exportar CSV</button></div>';
   if (o.registry && o.sinVincular) h += '<div class="v3-note warn">' + o.sinVincular + (o.sinVincular === 1 ? " contrato no está vinculado" : " contratos no están vinculados") + " a un apartamento.</div>";
-  if (!APARTAMENTOS.length) h += '<div class="v3-note">Aún no has registrado apartamentos. Usa «Crear desde mis contratos» para empezar con lo que ya tienes y añade después los que estén disponibles.</div>';
+  if (!APARTAMENTOS.length) h += '<div class="v3-note">Aún no has registrado apartamentos. Usa «Crear desde mis contratos» para empezar y añade después los que estén disponibles.</div>';
   h += '<div class="v3-grid">' + APARTAMENTOS.map((a) => {
-    const c = a.contrato_id && CONTRATOS.find((x) => x.id === String(a.contrato_id));
-    const st = c ? "ocupado" : a.estado === "mantenimiento" ? "mantenimiento" : "disponible";
-    let body = c ? '<div class="v3-kv"><span>Inquilino</span><b>' + v3e(v3first(c)) + '</b></div><div class="v3-kv"><span>Renta · día de pago</span><b>' + cur(c.rent) + " · día " + (c.payDay || 1) + "</b></div>" : '<div class="v3-kv"><span>Estado</span><b>' + (st === "disponible" ? "Listo para alquilar" : "En mantenimiento") + "</b></div>";
-    let b = '<button class="v3-btn" data-v3="apt-edit" data-id="' + a.id + '">Editar</button>' + (c ? '<button class="v3-btn" data-v3="ficha" data-id="' + v3e(c.id) + '">Ficha</button>' : "");
-    return '<div class="v3-card"><div class="v3-card-h"><div><b>' + v3e(a.nombre || a.codigo) + "</b><small>" + v3e((a.codigo || "") + (a.bloque ? " · " + a.bloque : "")) + '</small></div><span class="v3-pill ' + st + '">' + st + "</span></div>" + body + '<div class="v3-card-a">' + b + "</div></div>";
+    const c = v3AptContrato(a), st = v3AptEstado(a);
+    const cover = a.portada ? '<img class="v3-cover" alt="" loading="lazy" src="' + v3e(a.portada) + '">' : '<div class="v3-cover ph">Sin fotos</div>';
+    const meta = [a.habitaciones ? a.habitaciones + " hab." : "", a.banos ? a.banos + " baños" : "", a.area_m2 ? a.area_m2 + " m²" : ""].filter(Boolean).join(" · ");
+    const body = c ? '<div class="v3-kv"><span>Inquilino</span><b>' + v3e(v3first(c)) + '</b></div><div class="v3-kv"><span>Renta · día de pago</span><b>' + cur(c.rent) + " · día " + (c.payDay || 1) + "</b></div>" : '<div class="v3-kv"><span>' + (st === "disponible" ? "Listo para alquilar" : "En mantenimiento") + "</span><b>" + (a.precio_mensual ? cur(a.precio_mensual) + " / mes" : "Sin precio de anuncio") + "</b></div>";
+    return '<div class="v3-card apt">' + cover + '<div class="v3-card-h"><div><b>' + v3e(a.nombre || a.codigo) + "</b><small>" + v3e((a.codigo || "") + (a.bloque ? " · " + a.bloque : "")) + (meta ? " · " + meta : "") + '</small></div><span class="v3-pill ' + st + '">' + st + "</span></div>" + body + (a.anuncio_estado && a.anuncio_estado !== "borrador" ? '<span class="v3-tag ad">Anuncio ' + v3e(a.anuncio_estado) + "</span>" : "") + '<div class="v3-card-a"><button class="v3-btn pri" data-v3="apt-view" data-id="' + a.id + '">Ver ficha</button><button class="v3-btn" data-v3="apt-edit" data-id="' + a.id + '">Editar</button></div></div>';
   }).join("") + "</div>";
   v3Show(h, true);
 }
 function v3AptCardContrato(c) {
   return '<div class="v3-card"><div class="v3-card-h"><div><b>' + v3e(c.aptNombre || c.id) + "</b><small>" + v3e(c.id) + '</small></div><span class="v3-pill ocupado">ocupado</span></div><div class="v3-kv"><span>Inquilino</span><b>' + v3e(v3first(c)) + '</b></div><div class="v3-card-a"><button class="v3-btn" data-v3="ficha" data-id="' + v3e(c.id) + '">Ficha</button></div></div>';
 }
-function v3AptForm(id) {
+
+/* Ficha del apartamento (lectura) */
+async function openApt(id) {
+  const a = APARTAMENTOS.find((x) => String(x.id) === String(id)); if (!a) return;
+  v3Show(v3Head(a.nombre || a.codigo, "Cargando ficha…"), true);
+  const fotos = await v3Photos(a.id, true), c = v3AptContrato(a), st = v3AptEstado(a);
+  let h = v3Head(a.nombre || a.codigo, (a.codigo || "") + (a.bloque ? " · " + a.bloque : "") + " · " + st);
+  h += fotos.length ? '<div class="v3-gal">' + fotos.map((f, i) => '<img src="' + v3e(f.imagen) + '" alt="Foto ' + (i + 1) + '" data-v3="light" data-src-i="' + i + '" loading="lazy">').join("") + "</div>" : '<div class="v3-note">Aún no hay fotos. Pulsa «Editar ficha» para subirlas.</div>';
+  const kv = (k, v) => (v ? '<div class="v3-kv"><span>' + k + "</span><b>" + v3e(v) + "</b></div>" : "");
+  h += '<div class="v3-kvs">' + kv("Habitaciones", a.habitaciones) + kv("Baños", a.banos) + kv("Área", a.area_m2 ? a.area_m2 + " m²" : "") + kv("Cocina", a.cocina) + kv("Sala", a.sala) + kv("Precio mensual", a.precio_mensual ? cur(a.precio_mensual) : "") + kv("Depósito", a.deposito ? cur(a.deposito) : "") + kv("Disponible desde", a.disponible_desde ? fmt(new Date(a.disponible_desde + "T12:00:00")) : "") + kv("Ubicación", a.ubicacion) + "</div>";
+  const blk = (t, v) => (v ? '<div class="v3-sec">' + t + '</div><div class="v3-text">' + v3e(v) + "</div>" : "");
+  h += blk("Descripción", a.descripcion) + blk("Características", a.caracteristicas) + blk("Terminaciones", a.terminaciones) + blk("Instalaciones", a.instalaciones) + blk("Condiciones del alquiler", a.condiciones);
+  if (c) h += '<div class="v3-note">Ocupado por <b>' + v3e(v3first(c)) + "</b> · contrato vence " + fmt(getActiveCycle(c.startBase).end) + '.</div><div class="v3-actions"><button class="v3-btn" data-v3="ficha" data-id="' + v3e(c.id) + '">Ficha del inquilino</button></div>';
+  h += '<div class="v3-sec">Anuncio · Marketplace <em>' + v3e(a.anuncio_estado || "borrador") + "</em></div>";
+  h += '<textarea class="v3-ta" id="v3-ad" rows="9" placeholder="Pulsa «Generar descripción» para redactar el anuncio con los datos de esta ficha.">' + v3e(a.anuncio_texto || "") + "</textarea>";
+  h += '<div class="v3-actions"><button class="v3-btn pri" data-v3="ad-gen" data-id="' + a.id + '">Generar descripción</button><button class="v3-btn" data-v3="ad-copy">Copiar</button><button class="v3-btn" data-v3="ad-share" data-id="' + a.id + '">Compartir con fotos</button><button class="v3-btn" data-v3="ad-save" data-id="' + a.id + '">Guardar</button></div>';
+  h += '<div class="v3-actions"><button class="v3-btn" data-v3="apt-edit" data-id="' + a.id + '">Editar ficha</button><button class="v3-btn" data-v3="apts">Volver</button></div>';
+  v3Show(h, true);
+}
+function v3AdText(a) {
+  const L = [], c = v3AptContrato(a);
+  const n = (v) => (v == null || v === "" ? "" : String(v).trim());
+  L.push("🏠 APARTAMENTO EN ALQUILER" + (a.nombre ? " — " + a.nombre : ""));
+  if (n(a.ubicacion) || n(a.bloque)) L.push("📍 " + [n(a.ubicacion), n(a.bloque)].filter(Boolean).join(" · "));
+  if (a.precio_mensual) L.push("💰 " + cur(a.precio_mensual) + " mensual");
+  const spec = [a.habitaciones ? a.habitaciones + (Number(a.habitaciones) === 1 ? " habitación" : " habitaciones") : "", a.banos ? a.banos + (Number(a.banos) === 1 ? " baño" : " baños") : "", a.area_m2 ? a.area_m2 + " m²" : ""].filter(Boolean);
+  if (spec.length) L.push("🛏️ " + spec.join(" · "));
+  L.push("");
+  if (n(a.descripcion)) { L.push(n(a.descripcion)); L.push(""); }
+  if (n(a.sala)) L.push("• Sala: " + n(a.sala));
+  if (n(a.cocina)) L.push("• Cocina: " + n(a.cocina));
+  if (n(a.caracteristicas)) L.push("✨ Características: " + n(a.caracteristicas));
+  if (n(a.terminaciones)) L.push("🔧 Terminaciones: " + n(a.terminaciones));
+  if (n(a.instalaciones)) L.push("⚡ Instalaciones: " + n(a.instalaciones));
+  const cond = [];
+  if (a.deposito) cond.push("depósito de " + cur(a.deposito));
+  if (n(a.condiciones)) cond.push(n(a.condiciones));
+  if (cond.length) { L.push(""); L.push("📋 Condiciones: " + cond.map((x) => x.replace(/[.\s]+$/, "")).join(". ") + "."); }
+  const f = a.disponible_desde ? new Date(a.disponible_desde + "T12:00:00") : c ? getActiveCycle(c.startBase).end : null;
+  if (f) L.push("📅 Disponible a partir del " + f.toLocaleDateString("es-DO", { day: "numeric", month: "long", year: "numeric" }) + ".");
+  L.push(""); L.push("📲 Escríbeme por mensaje para coordinar una visita.");
+  return L.join("\n").replace(/\n{3,}/g, "\n\n");
+}
+function v3AdGen(id) { const a = APARTAMENTOS.find((x) => String(x.id) === String(id)); if (a) { document.getElementById("v3-ad").value = v3AdText(a); showToastMsg("Descripción generada"); } }
+async function v3AdCopy() {
+  const t = document.getElementById("v3-ad").value; if (!t.trim()) return showToastMsg("Primero genera la descripción");
+  try { await navigator.clipboard.writeText(t); showToastMsg("Anuncio copiado: pégalo en Facebook Marketplace"); }
+  catch (e) { const ta = document.getElementById("v3-ad"); ta.select(); document.execCommand("copy"); showToastMsg("Anuncio copiado"); }
+}
+async function v3AdSave(id) {
+  const t = document.getElementById("v3-ad").value;
+  try { await sbQuery(() => _sb.from("apartamentos").update({ anuncio_texto: t, anuncio_estado: t.trim() ? "listo" : "borrador" }).eq("id", id)); await cargarApartamentos(); showToastMsg("Anuncio guardado"); openApt(id); }
+  catch (e) { showToastMsg("⚠ No se pudo guardar (¿ejecutaste el script SQL 05?): " + e.message, true); }
+}
+async function v3AdShare(id) {
+  const a = APARTAMENTOS.find((x) => String(x.id) === String(id)), t = document.getElementById("v3-ad").value.trim() || v3AdText(a);
+  const fotos = await v3Photos(id), files = [];
+  for (let i = 0; i < Math.min(fotos.length, 10); i++) { try { const b = await (await fetch(fotos[i].imagen)).blob(); files.push(new File([b], (a.codigo || "apto") + "_" + (i + 1) + ".jpg", { type: "image/jpeg" })); } catch (e) {} }
+  if (navigator.canShare && files.length && navigator.canShare({ files })) navigator.share({ text: t, files, title: a.nombre || a.codigo }).catch(() => {});
+  else if (navigator.share) navigator.share({ text: t, title: a.nombre || a.codigo }).catch(() => {});
+  else v3AdCopy();
+}
+function v3Light(i) {
+  const imgs = [...document.querySelectorAll(".v3-gal img")], src = imgs[i] && imgs[i].src; if (!src) return;
+  let l = document.getElementById("v3-light");
+  if (!l) { l = document.createElement("div"); l.id = "v3-light"; l.className = "v3-light"; l.addEventListener("click", () => l.classList.remove("open")); document.body.appendChild(l); }
+  l.innerHTML = '<img alt="" src="' + v3e(src) + '">'; l.classList.add("open");
+}
+
+/* Formulario (crear / editar) */
+async function v3AptForm(id) {
   const a = APARTAMENTOS.find((x) => String(x.id) === String(id)) || {};
+  v3Show(v3Head(a.id ? "Editar apartamento" : "Nuevo apartamento", "Cargando…"), true);
+  const fotos = a.id ? await v3Photos(a.id, true) : [];
+  APT_DRAFT = { id: a.id || null, fotos: fotos.map((f) => ({ id: f.id, data: f.imagen })), removed: [] };
   const used = {}; APARTAMENTOS.forEach((x) => { if (x.contrato_id && String(x.id) !== String(a.id)) used[String(x.contrato_id)] = 1; });
-  let h = v3Head(a.id ? "Editar apartamento" : "Nuevo apartamento");
-  h += '<div class="v3-form" id="v3-aptform"><input type="hidden" id="va-id" value="' + v3e(a.id || "") + '">' +
-    '<label>Código<input id="va-codigo" value="' + v3e(a.codigo || "") + '" placeholder="A-101"></label>' +
-    '<label>Nombre<input id="va-nombre" value="' + v3e(a.nombre || "") + '" placeholder="Apartamento 101"></label>' +
-    '<label>Bloque<input id="va-bloque" value="' + v3e(a.bloque || "") + '" placeholder="Bloque 4"></label>' +
-    '<label>Estado<select id="va-estado"><option value="disponible"' + (a.estado === "disponible" ? " selected" : "") + '>Disponible</option><option value="mantenimiento"' + (a.estado === "mantenimiento" ? " selected" : "") + ">Mantenimiento</option></select></label>" +
-    '<label class="full">Contrato vinculado (si está ocupado)<select id="va-contrato"><option value="">— Sin contrato —</option>' +
-    CONTRATOS.filter((c) => !used[c.id]).map((c) => '<option value="' + v3e(c.id) + '"' + (String(a.contrato_id) === c.id ? " selected" : "") + ">" + v3e(c.id + " — " + v3first(c)) + "</option>").join("") + "</select></label></div>" +
-    '<div class="v3-actions"><button class="v3-btn pri" data-v3="apt-save">Guardar</button><button class="v3-btn" data-v3="apt-list">Cancelar</button>' + (a.id ? '<button class="v3-btn danger" data-v3="apt-del" data-id="' + a.id + '">Eliminar</button>' : "") + "</div>";
-  v3Show(h, false);
+  const I = (i, l, v, ph, t, full) => '<label' + (full ? ' class="full"' : "") + ">" + l + '<input id="va-' + i + '" type="' + (t || "text") + '" value="' + v3e(v == null ? "" : v) + '" placeholder="' + v3e(ph || "") + '"' + (t === "number" ? ' step="any" inputmode="decimal"' : "") + "></label>";
+  const T = (i, l, v, ph, rows) => '<label class="full">' + l + '<textarea id="va-' + i + '" rows="' + (rows || 3) + '" placeholder="' + v3e(ph || "") + '">' + v3e(v || "") + "</textarea></label>";
+  let h = v3Head(a.id ? "Editar apartamento" : "Nuevo apartamento", a.id ? (a.codigo || "") : "Datos, fotos y anuncio");
+  h += '<input type="hidden" id="va-id" value="' + v3e(a.id || "") + '"><div class="v3-sec">Datos básicos</div><div class="v3-form">' + I("codigo", "Código", a.codigo, "A-101") + I("nombre", "Nombre", a.nombre, "Apartamento 101") + I("bloque", "Bloque", a.bloque, "Bloque 4") +
+    '<label>Estado<select id="va-estado"><option value="disponible"' + (a.estado !== "mantenimiento" ? " selected" : "") + '>Disponible</option><option value="mantenimiento"' + (a.estado === "mantenimiento" ? " selected" : "") + ">Mantenimiento</option></select></label>" +
+    '<label class="full">Contrato vinculado (si está ocupado)<select id="va-contrato"><option value="">— Sin contrato —</option>' + CONTRATOS.filter((c) => !used[c.id]).map((c) => '<option value="' + v3e(c.id) + '"' + (String(a.contrato_id) === c.id ? " selected" : "") + ">" + v3e(c.id + " — " + v3first(c)) + "</option>").join("") + "</select></label></div>";
+  if (APT_X === false) h += '<div class="v3-note warn">Fotos, descripción y anuncio requieren el script SQL 05 en Supabase.</div>';
+  else {
+    h += '<div class="v3-sec">Fotografías <em id="va-count"></em></div><div id="va-photos" class="v3-thumbs"></div><label class="v3-up"><input id="va-file" type="file" accept="image/*" multiple hidden><span class="v3-btn">Añadir fotos</span></label><div class="v3-hintline" id="va-phmsg">' + (APT_PH ? "Puedes subir varias a la vez. La primera es la portada." : "Falta la tabla de fotos (script SQL 05).") + "</div>";
+    h += '<div class="v3-sec">Características</div><div class="v3-form">' + I("habitaciones", "Habitaciones", a.habitaciones, "3", "number") + I("banos", "Baños", a.banos, "2", "number") + I("area_m2", "Área (m²)", a.area_m2, "85", "number") + I("cocina", "Cocina", a.cocina, "Gabinetes, encimera de granito") + I("sala", "Sala / comedor", a.sala, "Sala-comedor amplia", "text", true) +
+      T("descripcion", "Descripción completa", a.descripcion, "Cómo es el apartamento, ambiente, iluminación, vistas…", 4) + T("caracteristicas", "Características", a.caracteristicas, "Balcón, closets, piso de porcelanato…") + T("terminaciones", "Terminaciones", a.terminaciones, "Pintura, puertas, ventanas, techo…") + T("instalaciones", "Instalaciones", a.instalaciones, "Agua, luz, gas, inversor, cisterna, tanque…") + "</div>";
+    h += '<div class="v3-sec">Preparar anuncio</div><div class="v3-form">' + I("precio_mensual", "Precio mensual (RD$)", a.precio_mensual, "18000", "number") + I("deposito", "Depósito (RD$)", a.deposito, "36000", "number") + I("ubicacion", "Ubicación", a.ubicacion, "Calle Trinitarias, Santo Domingo", "text", true) + I("disponible_desde", "Disponible desde", a.disponible_desde, "", "date") +
+      '<label>Estado del anuncio<select id="va-anuncio_estado">' + ["borrador", "listo", "publicado"].map((x) => '<option value="' + x + '"' + ((a.anuncio_estado || "borrador") === x ? " selected" : "") + ">" + x + "</option>").join("") + "</select></label>" + T("condiciones", "Condiciones del alquiler", a.condiciones, "Contrato mínimo 1 año, 2 meses de depósito, no mascotas…") + "</div>";
+  }
+  h += '<div class="v3-actions"><button class="v3-btn pri" data-v3="apt-save">Guardar</button><button class="v3-btn" data-v3="' + (a.id ? "apt-view" : "apts") + '" data-id="' + (a.id || "") + '">Cancelar</button>' + (a.id ? '<button class="v3-btn danger" data-v3="apt-del" data-id="' + a.id + '">Eliminar</button>' : "") + "</div>";
+  v3Show(h, true); v3DrawThumbs();
+  const f = document.getElementById("va-file"); if (f) f.addEventListener("change", v3AddPhotos);
+}
+function v3DrawThumbs() {
+  const box = document.getElementById("va-photos"); if (!box || !APT_DRAFT) return;
+  box.innerHTML = APT_DRAFT.fotos.map((f, i) => '<div class="v3-th"><img alt="" src="' + v3e(f.data) + '">' + (i === 0 ? '<i class="v3-cov">Portada</i>' : '<button type="button" data-v3="ph-cover" data-i="' + i + '" class="v3-mk">Portada</button>') + '<button type="button" class="v3-rm" data-v3="ph-del" data-i="' + i + '" aria-label="Quitar foto">✕</button></div>').join("");
+  const c = document.getElementById("va-count"); if (c) c.textContent = APT_DRAFT.fotos.length + "/" + APT_LIMIT;
+}
+async function v3AddPhotos(e) {
+  const files = [...e.target.files], msg = document.getElementById("va-phmsg"); e.target.value = "";
+  for (const file of files) {
+    if (APT_DRAFT.fotos.length >= APT_LIMIT) { showToastMsg("Máximo " + APT_LIMIT + " fotos por apartamento", true); break; }
+    try { if (msg) msg.textContent = "Procesando " + file.name + "…"; APT_DRAFT.fotos.push({ id: null, data: await v3Compress(file, 1280, 0.78) }); v3DrawThumbs(); }
+    catch (er) { showToastMsg("⚠ " + file.name + ": " + er.message, true); }
+  }
+  if (msg) msg.textContent = "Las fotos se guardan al pulsar «Guardar».";
 }
 async function v3AptSave() {
-  const g = (i) => document.getElementById(i).value.trim();
-  const codigo = g("va-codigo"); if (!codigo) return showToastMsg("⚠ El código es obligatorio", true);
-  const row = { codigo, nombre: g("va-nombre") || codigo, bloque: g("va-bloque") || null, estado: g("va-estado"), contrato_id: g("va-contrato") || null };
+  const g = (i) => { const el = document.getElementById("va-" + i); return el ? el.value.trim() : null; };
+  const codigo = g("codigo"); if (!codigo) return showToastMsg("⚠ El código es obligatorio", true);
+  const num = (i) => { const v = g(i); return v === null || v === "" ? null : Number(v); };
+  const row = { codigo, nombre: g("nombre") || codigo, bloque: g("bloque") || null, estado: g("estado"), contrato_id: g("contrato") || null };
   if (row.contrato_id) row.estado = "ocupado";
-  const id = g("va-id");
+  if (APT_X !== false) {
+    Object.assign(row, { habitaciones: num("habitaciones"), banos: num("banos"), area_m2: num("area_m2"), cocina: g("cocina") || null, sala: g("sala") || null, descripcion: g("descripcion") || null, caracteristicas: g("caracteristicas") || null, terminaciones: g("terminaciones") || null, instalaciones: g("instalaciones") || null, precio_mensual: num("precio_mensual"), deposito: num("deposito"), ubicacion: g("ubicacion") || null, disponible_desde: g("disponible_desde") || null, condiciones: g("condiciones") || null, anuncio_estado: g("anuncio_estado") || "borrador" });
+    try { row.portada = APT_DRAFT.fotos.length ? await v3Compress(APT_DRAFT.fotos[0].data, 420, 0.7) : null; } catch (e) { row.portada = null; }
+  }
+  const id = g("id");
   try {
-    const q = id ? _sb.from("apartamentos").update(row).eq("id", id) : _sb.from("apartamentos").insert([row]);
-    await sbQuery(() => q); await cargarApartamentos(); showToastMsg("Apartamento guardado"); openApartamentos();
-  } catch (e) { showToastMsg("⚠ No se pudo guardar: " + e.message, true); }
+    let aid = id;
+    if (id) await sbQuery(() => _sb.from("apartamentos").update(row).eq("id", id));
+    else { const r = await sbQuery(() => _sb.from("apartamentos").insert([row]).select()); aid = r && r[0] && r[0].id; }
+    if (APT_X !== false && APT_PH && aid != null) {
+      if (APT_DRAFT.removed.length) await sbQuery(() => _sb.from("apartamento_fotos").delete().in("id", APT_DRAFT.removed));
+      const nuevas = [];
+      for (let i = 0; i < APT_DRAFT.fotos.length; i++) {
+        const f = APT_DRAFT.fotos[i];
+        if (f.id) await sbQuery(() => _sb.from("apartamento_fotos").update({ orden: i }).eq("id", f.id));
+        else nuevas.push({ apartamento_id: aid, imagen: f.data, orden: i });
+      }
+      if (nuevas.length) await sbQuery(() => _sb.from("apartamento_fotos").insert(nuevas));
+      delete APT_PHOTOS[aid];
+    }
+    await cargarApartamentos(); showToastMsg("Apartamento guardado"); if (aid != null) openApt(aid); else openApartamentos();
+  } catch (e) { showToastMsg("⚠ No se pudo guardar: " + e.message + (/column|relation|schema/i.test(e.message) ? " — ejecuta el script SQL 05" : ""), true); }
 }
 async function v3AptImport() {
   const have = {}; APARTAMENTOS.forEach((a) => { if (a.contrato_id) have[String(a.contrato_id)] = 1; });
@@ -8611,6 +8826,7 @@ async function v3AptImport() {
   try { await sbQuery(() => _sb.from("apartamentos").insert(rows)); await cargarApartamentos(); showToastMsg(rows.length + " apartamentos creados"); openApartamentos(); }
   catch (e) { showToastMsg("⚠ " + e.message, true); }
 }
+
 function v3Download(name, text, type) {
   const url = URL.createObjectURL(new Blob([text], { type })), a = document.createElement("a");
   a.href = url; a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1500);
@@ -8619,7 +8835,7 @@ const v3Csv = (rows) => "\ufeffsep=;\r\n" + rows.map((r) => r.map((v) => { v = S
 function v3AptCsv() {
   const rows = [["Código", "Nombre", "Bloque", "Estado", "Inquilino", "Renta", "Día de pago"]];
   APARTAMENTOS.forEach((a) => { const c = a.contrato_id && CONTRATOS.find((x) => x.id === String(a.contrato_id)); rows.push([a.codigo, a.nombre, a.bloque || "", c ? "ocupado" : a.estado, c ? v3first(c) : "", c ? c.rent : "", c ? c.payDay : ""]); });
-  v3Download("Onyx_apartamentos_" + localISO(now()) + ".csv", v3Csv(rows), "text/csv;charset=utf-8");
+  v3Download("Nexora_apartamentos_" + localISO(now()) + ".csv", v3Csv(rows), "text/csv;charset=utf-8");
 }
 
 /* ── Ficha del inquilino ──────────────────────────────────────────────── */
@@ -8650,7 +8866,7 @@ function v3PagosCsv(id) {
   const c = CONTRATOS.find((x) => x.id === id); if (!c) return;
   const rows = [["Recibo", "Fecha", "Período", "Monto", "Tipo", "Método"]];
   PAGOS_HISTORICOS.filter((p) => p.contratoId === id).sort((a, b) => a.fechaPago - b.fechaPago).forEach((p) => rows.push([p.recibo || "", localISO(p.fechaPago), MONTHS_ES_LONG[p.mes] + " " + p.año, p.monto, p.tipo, p.metodo]));
-  v3Download("Onyx_pagos_" + id + "_" + localISO(now()) + ".csv", v3Csv(rows), "text/csv;charset=utf-8");
+  v3Download("Nexora_pagos_" + id + "_" + localISO(now()) + ".csv", v3Csv(rows), "text/csv;charset=utf-8");
 }
 
 /* ── Aviso de saldo en el modal de pago ───────────────────────────────── */
@@ -8704,6 +8920,12 @@ function v3Attn() {
       A.push({ o: dd <= 30 ? 2 : 4, tone: "teal", id: c.id, t: (dd < 0 ? "Contrato vencido · " : "Contrato vence en " + dd + " días · ") + v3first(c), s: c.id + " · " + fmt(end), acts: "contrato" });
     }
   });
+  APARTAMENTOS.forEach((a) => {
+    if (a.anuncio_estado === "publicado" || a.anuncio_estado === "listo") return;
+    const c = v3AptContrato(a), f = a.disponible_desde ? new Date(a.disponible_desde + "T12:00:00") : c ? getActiveCycle(c.startBase).end : null; if (!f) return;
+    const dd = Math.ceil((f - now()) / 864e5);
+    if (dd <= 45 && (c || a.estado !== "mantenimiento")) A.push({ o: 3.5, tone: "teal", id: a.id, t: (c ? "Se desocupa en " + Math.max(0, dd) + " días · " : "Disponible · ") + (a.nombre || a.codigo), s: "Prepara el anuncio: fotos, precio y descripción", acts: "aptview" });
+  });
   return A.sort((a, b) => a.o - b.o);
 }
 function v3Dash() {
@@ -8714,9 +8936,9 @@ function v3Dash() {
   const A = v3Attn(), o = ocupacionInfo(), esperado = CONTRATOS.reduce((s, c) => s + c.rent, 0), cobrado = CalcularIngresosMensuales(mes, año);
   const mor = DetectarMorosos(mes, año), venc = mor.reduce((s, c) => s + saldoMoroso(c), 0), pend = Math.max(0, esperado - cobrado);
   const pct = esperado > 0 ? Math.min(100, Math.round((cobrado / esperado) * 100)) : 0;
-  const btn = (k, id) => ({ pay: '<button class="v3-btn pri" data-v3="pay" data-id="' + v3e(id) + '">Cobrar</button>', wa: '<button class="v3-btn wa" data-v3="wa" data-id="' + v3e(id) + '">WhatsApp</button>', contrato: '<button class="v3-btn" data-v3="contrato" data-id="' + v3e(id) + '">Contrato</button>' }[k]);
+  const btn = (k, id) => ({ pay: '<button class="v3-btn pri" data-v3="pay" data-id="' + v3e(id) + '">Cobrar</button>', wa: '<button class="v3-btn wa" data-v3="wa" data-id="' + v3e(id) + '">WhatsApp</button>', contrato: '<button class="v3-btn" data-v3="contrato" data-id="' + v3e(id) + '">Contrato</button>', aptview: '<button class="v3-btn pri" data-v3="apt-view" data-id="' + v3e(id) + '">Ver ficha</button>' }[k]);
   let h = '<div class="v3-panel v3-today"><div class="v3-ph"><h4>Requiere atención hoy</h4>' + (A.length ? "<em>" + A.length + "</em>" : "") + "</div>";
-  h += A.length ? A.slice(0, 6).map((a) => '<div class="v3-item ' + a.tone + '"><i class="v3-dot"></i><div class="v3-tx" data-v3="ficha" data-id="' + v3e(a.id) + '"><b>' + v3e(a.t) + "</b><small>" + v3e(a.s) + '</small></div><div class="v3-ia">' + a.acts.split(",").map((k) => btn(k, a.id)).join("") + "</div></div>").join("") : '<div class="v3-ok">✓ Todo al día: sin pagos atrasados ni vencimientos cercanos.</div>';
+  h += A.length ? A.slice(0, 6).map((a) => '<div class="v3-item ' + a.tone + '"><i class="v3-dot"></i><div class="v3-tx" data-v3="' + (a.acts === "aptview" ? "apt-view" : "ficha") + '" data-id="' + v3e(a.id) + '"><b>' + v3e(a.t) + "</b><small>" + v3e(a.s) + '</small></div><div class="v3-ia">' + a.acts.split(",").map((k) => btn(k, a.id)).join("") + "</div></div>").join("") : '<div class="v3-ok">✓ Todo al día: sin pagos atrasados ni vencimientos cercanos.</div>';
   h += "</div>";
   const vals = [], labs = []; for (let i = 5; i >= 0; i--) { let m = mes - i, y = año; if (m < 0) { m += 12; y--; } vals.push(CalcularIngresosMensuales(m, y)); labs.push(MONTHS_ES[m]); }
   const mx = Math.max(1, ...vals, esperado);
@@ -8741,7 +8963,7 @@ function v3Report() {
   const ink = (c) => doc.setTextColor(c[0], c[1], c[2]), G = [32, 33, 37], MU = [110, 112, 120], LN = [212, 213, 217];
   let y = 0, page = 1;
   const head = () => { doc.setFillColor(24, 24, 27); doc.rect(0, 0, W, 30, "F"); try { doc.addImage(RCP_LOGO, "PNG", M, 5, 20, 20); } catch (e) {} doc.setFont("helvetica", "normal"); doc.setFontSize(12); ink([236, 236, 233]); doc.text("GESTIÓN APARTAMENTOS CUMBRE DEL PARAÍSO", M + 25, 14, { charSpace: 0.5 }); doc.setFontSize(8); ink([160, 162, 168]); doc.text("Reporte administrativo · " + MONTHS_ES_LONG[mes] + " " + año + " · " + RCP_DIRECCION, M + 25, 20); y = 40; };
-  const foot = () => { doc.setFontSize(7); ink(MU); doc.text("Generado el " + fmt(n) + " · Onyx", M, 289); doc.text("Página " + page, W - M, 289, { align: "right" }); };
+  const foot = () => { doc.setFontSize(7); ink(MU); doc.text("Generado el " + fmt(n) + " · Nexora", M, 289); doc.text("Página " + page, W - M, 289, { align: "right" }); };
   const need = (h) => { if (y + h > 282) { foot(); doc.addPage(); page++; head(); } };
   const title = (t) => { need(14); doc.setFont("helvetica", "bold"); doc.setFontSize(9); ink(G); doc.text(t.toUpperCase(), M, y, { charSpace: 0.8 }); doc.setDrawColor(LN[0], LN[1], LN[2]); doc.line(M, y + 2, W - M, y + 2); y += 8; };
   const table = (cols, rows) => {
@@ -8768,7 +8990,7 @@ function v3Report() {
   table([{ h: "Fecha", w: 24 }, { h: "Recibo", w: 32 }, { h: "Inquilino", w: 46 }, { h: "Período", w: 30 }, { h: "Método", w: 22 }, { h: "Monto", w: 28, a: "r" }],
     [...PAGOS_HISTORICOS].sort((a, b) => b.fechaPago - a.fechaPago).slice(0, 30).map((p) => { const c = CONTRATOS.find((x) => x.id === p.contratoId); return [fmt(p.fechaPago), p.recibo || "—", c ? v3first(c) : p.contratoId, MONTHS_ES[p.mes] + " " + p.año, p.metodo, R(p.monto) + (p.tipo === "parcial" ? "*" : "")]; }));
   doc.setFontSize(7.2); ink(MU); doc.text("* Abono parcial.", M, y); foot();
-  doc.save("Onyx_reporte_" + localISO(n) + ".pdf"); showToastMsg("Reporte descargado");
+  doc.save("Nexora_reporte_" + localISO(n) + ".pdf"); showToastMsg("Reporte descargado");
 }
 window.exportFinancialPDF = v3Report;
 
@@ -8788,6 +9010,14 @@ document.addEventListener("click", (e) => {
   else if (a === "apts") openApartamentos();
   else if (a === "apt-new") v3AptForm();
   else if (a === "apt-edit") v3AptForm(id);
+  else if (a === "apt-view") openApt(id);
+  else if (a === "light") v3Light(+t.getAttribute("data-src-i"));
+  else if (a === "ph-del") { const i = +t.getAttribute("data-i"), f = APT_DRAFT.fotos.splice(i, 1)[0]; if (f && f.id) APT_DRAFT.removed.push(f.id); v3DrawThumbs(); }
+  else if (a === "ph-cover") { const i = +t.getAttribute("data-i"), f = APT_DRAFT.fotos.splice(i, 1)[0]; APT_DRAFT.fotos.unshift(f); v3DrawThumbs(); }
+  else if (a === "ad-gen") v3AdGen(id);
+  else if (a === "ad-copy") v3AdCopy();
+  else if (a === "ad-share") v3AdShare(id);
+  else if (a === "ad-save") v3AdSave(id);
   else if (a === "apt-list") openApartamentos();
   else if (a === "apt-save") v3AptSave();
   else if (a === "apt-import") v3AptImport();
