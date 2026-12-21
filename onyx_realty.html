@@ -3661,6 +3661,75 @@
       .v3-pipe div{border:1px solid #2a2b30;border-radius:10px;padding:10px 12px;background:#0c0c0d}
       .v3-pipe b{display:block;font:300 24px/1 "Cormorant Garamond",Georgia,serif;color:#ecebe8}
       .v3-pipe span{font-size:11px;color:#8d9098;letter-spacing:.04em}
+    
+      /* ═══ NEXORA · ACCESO PRIVADO ═══ */
+      #pin-screen.nx{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#050506;color:#e9e9ec;font-family:"Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;transform:none;opacity:1;visibility:visible;transition:opacity .45s ease,transform .45s cubic-bezier(.22,.68,0,1),visibility 0s}
+      #pin-screen.nx::before,#pin-screen.nx::after{content:none;display:none}
+      #pin-screen.nx.hidden{display:flex;opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.03);transition:opacity .45s ease,transform .45s cubic-bezier(.22,.68,0,1),visibility 0s linear .45s}
+      #pin-screen.nx.nx-instant,#pin-screen.nx.nx-instant *{transition:none !important;animation:none !important}
+      .nx-bg{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+      .nx-bg i{position:absolute;inset:0;display:block}
+      .nx-glow{background:radial-gradient(62% 46% at 50% -4%,rgba(196,202,214,.17),rgba(196,202,214,0) 70%),radial-gradient(60% 38% at 50% 108%,rgba(120,128,142,.10),rgba(120,128,142,0) 70%),linear-gradient(180deg,#0b0b0d,#040405)}
+      .nx-grid{background-image:linear-gradient(rgba(214,217,224,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(214,217,224,.045) 1px,transparent 1px);background-size:64px 64px;background-position:center top;-webkit-mask-image:radial-gradient(70% 55% at 50% 22%,#000 0%,transparent 78%);mask-image:radial-gradient(70% 55% at 50% 22%,#000 0%,transparent 78%)}
+      .nx-grain{opacity:.07;mix-blend-mode:screen;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+      .nx-shell{position:relative;z-index:1;width:100%;max-width:404px;min-height:100%;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 22px max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;transition:opacity .3s ease,transform .35s cubic-bezier(.22,.68,0,1)}
+      #pin-screen.entering .nx-shell{opacity:0;transform:translateY(-6px) scale(.985)}
+      .nx-in{animation:nxUp .65s cubic-bezier(.22,.68,0,1) both;animation-delay:var(--d,0s)}
+      @keyframes nxUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+      .nx-top{display:flex;align-items:center;gap:8px;padding:7px 13px 7px 11px;border:1px solid rgba(214,217,224,.12);border-radius:99px;font-size:10px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:#8d9098;background:rgba(255,255,255,.02)}
+      .nx-top svg{width:12px;height:12px;opacity:.85}
+      .nx-hero{margin:auto 0;padding:clamp(14px,3dvh,34px) 0 clamp(10px,2.4dvh,26px);display:flex;flex-direction:column;align-items:center;text-align:center}
+      .nx-seal{width:clamp(58px,9.4dvh,86px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(214,217,224,.16);background:radial-gradient(circle at 50% 28%,rgba(255,255,255,.09),rgba(255,255,255,.01) 62%);box-shadow:0 0 0 7px rgba(214,217,224,.025),0 18px 50px -18px rgba(190,196,210,.25),inset 0 1px 0 rgba(255,255,255,.08)}
+      .nx-seal img{width:66%;height:66%;object-fit:contain;filter:grayscale(1) brightness(1.2) contrast(1.05);opacity:.92}
+      .nx-word{margin:clamp(14px,2.6dvh,24px) 0 0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;font-size:clamp(32px,5.6dvh,44px);line-height:1;letter-spacing:.46em;padding-left:.46em;color:#efeeea;background:linear-gradient(180deg,#fbfbf9 10%,#a9acb4 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+      .nx-rule{display:block;width:44px;height:1px;margin:clamp(12px,2dvh,18px) 0 clamp(10px,1.8dvh,16px);background:linear-gradient(90deg,transparent,#9a9da6,transparent)}
+      .nx-welcome{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(20px,3.2dvh,25px);color:#d3d5da;letter-spacing:.04em}
+      .nx-tag{margin:6px 0 0;font-size:10.5px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:#6f727a;padding-left:.24em}
+      .nx-card{width:100%;padding:18px 16px 16px;border-radius:20px;border:1px solid rgba(214,217,224,.11);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.014));box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 30px 60px -34px rgba(0,0,0,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+      .nx-lbl{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 10px;font-size:10.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#8d9098}
+      .nx-lbl em{font:400 10.5px/1 "JetBrains Mono",ui-monospace,monospace;font-style:normal;letter-spacing:.08em;color:#5d6068}
+      .nx-field{height:56px;border-radius:14px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border:1px solid rgba(214,217,224,.15);background:rgba(0,0,0,.38);box-shadow:inset 0 1px 6px rgba(0,0,0,.5);transition:border-color .16s ease,box-shadow .16s ease}
+      .nx-field.has{border-color:rgba(214,217,224,.3)}
+      .nx-field.ready{border-color:rgba(232,234,238,.58);box-shadow:inset 0 1px 6px rgba(0,0,0,.5),0 0 0 4px rgba(214,217,224,.06)}
+      .nx-d{width:11px;height:11px;border-radius:50%;border:1px solid #4d5057;background:transparent;transform:scale(1);transition:background .1s ease,border-color .1s ease,transform .14s cubic-bezier(.3,1.6,.5,1)}
+      .nx-d.on{background:#eceef1;border-color:#eceef1;transform:scale(1.12)}
+      .nx-d.cur{border-color:#9a9da6;animation:nxCur 1.1s ease-in-out infinite}
+      @keyframes nxCur{50%{border-color:#4d5057}}
+      .nx-field.err{border-color:rgba(217,122,134,.7);animation:nxShake .38s ease}
+      .nx-field.err .nx-d{background:#d97a86;border-color:#d97a86;animation:none}
+      @keyframes nxShake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+      .nx-field.ok{border-color:#eceef1;box-shadow:0 0 0 5px rgba(236,238,241,.08)}
+      .nx-field.ok .nx-d{background:#fff;border-color:#fff}
+      .nx-err{min-height:20px;margin:8px 2px 2px;font-size:12px;line-height:1.5;letter-spacing:.01em;color:#dc8791}
+      .nx-pad{display:none;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 4px}
+      .nx-k{height:clamp(42px,6.6dvh,54px);border-radius:14px;padding:0;color:#ecebe8;background:rgba(255,255,255,.028);border:1px solid rgba(214,217,224,.1);font:300 clamp(24px,3.7dvh,29px)/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:background .25s ease,border-color .25s ease,transform .25s ease}
+      .nx-k:active,.nx-k.hit{background:rgba(230,232,236,.17);border-color:rgba(230,232,236,.45);transform:scale(.97);transition:none}
+      .nx-aux{background:transparent;border-color:transparent;font:500 11px/1 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7d7f86}
+      .nx-aux svg{width:22px;height:22px}
+      .nx-k:focus-visible,.nx-go:focus-visible,#nx-padtoggle:focus-visible{outline:1px solid #c5c8cf;outline-offset:2px}
+      @media (hover:hover){.nx-k:hover{border-color:rgba(214,217,224,.28)}.nx-aux:hover{color:#b5b8bf;border-color:transparent}}
+      @media (hover:none),(pointer:coarse){#pin-screen .nx-pad{display:grid}#pin-screen .nx-hint{display:none}}
+      #pin-screen.pad-on .nx-pad{display:grid}#pin-screen.pad-on .nx-hint span{display:none}
+      .nx-hint{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 2px 0;font-size:11.5px;color:#6a6d74}
+      #nx-padtoggle{background:none;border:0;padding:4px 0;font:inherit;font-size:11.5px;color:#9a9da6;cursor:pointer;border-bottom:1px solid rgba(154,157,166,.35)}
+      #pin-screen.pad-on .nx-hint{justify-content:flex-end}
+      .nx-go{position:relative;overflow:hidden;margin-top:12px;width:100%;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;font:600 12px/1 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;background:transparent;color:#5d6068;border:1px solid rgba(214,217,224,.12);transition:background .2s ease,color .2s ease,border-color .2s ease,transform .12s ease,box-shadow .2s ease}
+      .nx-go svg{width:16px;height:16px;transition:transform .25s ease}
+      .nx-go:not(:disabled){background:linear-gradient(180deg,#f3f3f1,#c7cad1);color:#09090b;border-color:#f3f3f1;box-shadow:0 12px 30px -14px rgba(220,224,232,.5)}
+      .nx-go:disabled{cursor:default}
+      @media (hover:hover){.nx-go:not(:disabled):hover svg{transform:translateX(3px)}.nx-go:not(:disabled):hover{box-shadow:0 14px 34px -12px rgba(230,234,242,.6)}}
+      .nx-go:not(:disabled):active{transform:scale(.988)}
+      .nx-go.busy::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-100%);animation:nxSh .7s linear infinite}
+      @keyframes nxSh{to{transform:translateX(100%)}}
+      .nx-foot{margin-top:clamp(16px,3dvh,30px);width:100%;display:flex;flex-direction:column;align-items:center;gap:8px}
+      .nx-sig{width:100%;display:flex;align-items:center;gap:14px}
+      .nx-sig i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(214,217,224,.2))}.nx-sig i:last-child{transform:scaleX(-1)}
+      .nx-sig span{font:400 11px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.6em;padding-left:.6em;color:#8a8d95}
+      .nx-foot small{font-size:10px;letter-spacing:.12em;color:#4d5057}
+      @media (max-height:700px){.nx-tag,.nx-top{display:none}.nx-welcome{font-size:19px}}
+      @media (max-height:560px){.nx-seal{display:none}.nx-rule{margin:10px 0 8px}.nx-foot small{display:none}}
+      @media (min-width:900px){.nx-shell{max-width:440px}.nx-card{padding:22px 20px 20px}}
+      @media (prefers-reduced-motion:reduce){#pin-screen.nx *{animation:none !important;transition:none !important}}
     </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
@@ -4303,34 +4372,56 @@
     </div>
 
     <!-- PIN LOGIN SCREEN -->
-    <div id="pin-screen" class="ax">
-      <div id="atm" style="position: absolute"></div>
-      <div id="grain" style="position: absolute"></div>
-      <main class="ax-wrap" aria-labelledby="ax-title">
-        <header class="ax-head">
-          <img class="ax-crest" id="ax-crest" alt="" width="64" height="64" />
-          <h1 id="ax-title">Cumbre del Paraíso</h1>
-          <p>Administración de alquileres</p>
+    <div id="pin-screen" class="nx">
+      <div class="nx-bg" aria-hidden="true"><i class="nx-glow"></i><i class="nx-grid"></i><i class="nx-grain"></i></div>
+      <main class="nx-shell" aria-labelledby="nx-title">
+        <div class="nx-top nx-in" style="--d:0s">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          <span>Acceso privado</span>
+        </div>
+
+        <header class="nx-hero">
+          <div class="nx-seal nx-in" style="--d:.05s"><img id="ax-crest" alt="" width="64" height="64" decoding="async" /></div>
+          <h1 id="nx-title" class="nx-word nx-in" style="--d:.12s">NEXORA</h1>
+          <i class="nx-rule nx-in" style="--d:.17s" aria-hidden="true"></i>
+          <p class="nx-welcome nx-in" style="--d:.22s">Bienvenido</p>
+          <p class="nx-tag nx-in" style="--d:.26s">Plataforma de gestión inmobiliaria</p>
         </header>
-        <section class="ax-body" aria-label="Clave de acceso">
-          <div class="ax-lead">Introduce tu clave de 6 dígitos</div>
-          <div class="ax-dots pin-dots" id="pin-dots" role="img" aria-label="Dígitos introducidos">
-            <i class="ax-dot" id="pd-0"></i><i class="ax-dot" id="pd-1"></i><i class="ax-dot" id="pd-2"></i><i class="ax-dot" id="pd-3"></i><i class="ax-dot" id="pd-4"></i><i class="ax-dot" id="pd-5"></i>
+
+        <section class="nx-card nx-in" style="--d:.3s" aria-label="Identificación de usuario">
+          <div class="nx-lbl"><span>Identificación de usuario</span><em id="nx-count" aria-hidden="true">0 / 6</em></div>
+          <div class="nx-field" id="nx-field" role="img" aria-label="Clave de 6 dígitos">
+            <i class="nx-d" id="pd-0"></i><i class="nx-d" id="pd-1"></i><i class="nx-d" id="pd-2"></i><i class="nx-d" id="pd-3"></i><i class="nx-d" id="pd-4"></i><i class="nx-d" id="pd-5"></i>
           </div>
-          <div class="pin-error ax-err" id="pin-error" role="status" aria-live="polite"></div>
-          <div class="ax-pad">
-            <button type="button" class="ax-key" onclick="pinKey('1')">1</button><button type="button" class="ax-key" onclick="pinKey('2')">2</button><button type="button" class="ax-key" onclick="pinKey('3')">3</button>
-            <button type="button" class="ax-key" onclick="pinKey('4')">4</button><button type="button" class="ax-key" onclick="pinKey('5')">5</button><button type="button" class="ax-key" onclick="pinKey('6')">6</button>
-            <button type="button" class="ax-key" onclick="pinKey('7')">7</button><button type="button" class="ax-key" onclick="pinKey('8')">8</button><button type="button" class="ax-key" onclick="pinKey('9')">9</button>
-            <button type="button" class="ax-key ax-aux" onclick="pinClear()" aria-label="Borrar todo">Borrar</button>
-            <button type="button" class="ax-key" onclick="pinKey('0')">0</button>
-            <button type="button" class="ax-key ax-aux" onclick="pinDel()" aria-label="Quitar el último dígito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12z"/><path d="m13 9.5 5 5m0-5-5 5"/></svg></button>
+          <div class="nx-err" id="pin-error" role="status" aria-live="polite"></div>
+
+          <div class="nx-pad" id="nx-pad">
+            <button type="button" class="nx-k" data-k="1">1</button><button type="button" class="nx-k" data-k="2">2</button><button type="button" class="nx-k" data-k="3">3</button>
+            <button type="button" class="nx-k" data-k="4">4</button><button type="button" class="nx-k" data-k="5">5</button><button type="button" class="nx-k" data-k="6">6</button>
+            <button type="button" class="nx-k" data-k="7">7</button><button type="button" class="nx-k" data-k="8">8</button><button type="button" class="nx-k" data-k="9">9</button>
+            <button type="button" class="nx-k nx-aux" data-k="clear" aria-label="Borrar todo">Borrar</button>
+            <button type="button" class="nx-k" data-k="0">0</button>
+            <button type="button" class="nx-k nx-aux" data-k="del" aria-label="Quitar el último dígito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12z"/><path d="m13 9.5 5 5m0-5-5 5"/></svg></button>
           </div>
-          <button type="button" class="ax-go" id="ax-go" onclick="pinSubmit()" disabled><span>Acceder</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+          <div class="nx-hint" id="nx-hint"><span>Escribe tu clave con el teclado</span><button type="button" id="nx-padtoggle">Teclado en pantalla</button></div>
+
+          <button type="button" class="nx-go" id="ax-go" onclick="pinSubmit()" disabled><span id="nx-golbl">Entrar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
         </section>
-        <footer class="ax-foot">Calle Trinitarias, Bloques 4 y 5 · Acceso privado</footer>
+
+        <footer class="nx-foot nx-in" style="--d:.36s">
+          <div class="nx-sig"><i></i><span>JFM ESTATES</span><i></i></div>
+          <small>Acceso restringido a usuarios autorizados</small>
+        </footer>
       </main>
     </div>
+    <script>
+      if (sessionStorage.getItem("onyx_auth") === "1") {
+        var _g = document.getElementById("pin-screen");
+        _g.classList.add("hidden", "nx-instant");
+        _g.inert = true;
+      }
+    </script>
+
 
     <!-- EDIT PAYMENT MODAL -->
     <div
@@ -6404,98 +6495,150 @@
         return localStorage.getItem(PIN_HASH_KEY) || DEFAULT_PIN_HASH;
       }
 
+      /* ── Acceso NEXORA ─────────────────────────────────────────────────
+         Mecanismo sin cambios: clave de 6 dígitos, hash SHA-256 comparado con
+         el guardado en localStorage (onyx_pin_hash) y sesión en sessionStorage
+         (onyx_auth). Cambios: respuesta inmediata al teclear, sin bloqueo tras
+         un error y sin esperas artificiales. */
+      let _pinChecking = false;
+      let _nx = null;
+      function nxEls() {
+        if (!_nx)
+          _nx = {
+            screen: document.getElementById("pin-screen"),
+            field: document.getElementById("nx-field"),
+            dots: [0, 1, 2, 3, 4, 5].map((i) => document.getElementById("pd-" + i)),
+            go: document.getElementById("ax-go"),
+            err: document.getElementById("pin-error"),
+            count: document.getElementById("nx-count"),
+          };
+        return _nx;
+      }
+      function pinVisible() {
+        const s = document.getElementById("pin-screen");
+        return !!s && !s.classList.contains("hidden");
+      }
       function pinKey(k) {
-        if (_pinBuffer.length >= 6) return;
+        if (_pinChecking || _pinBuffer.length >= 6) return;
         _pinBuffer += k;
         updatePinDots();
       }
-
       function pinDel() {
+        if (_pinChecking) return;
         _pinBuffer = _pinBuffer.slice(0, -1);
         updatePinDots();
       }
-
       function pinClear() {
+        if (_pinChecking) return;
         _pinBuffer = "";
         updatePinDots();
       }
-
       function updatePinDots() {
+        const e = nxEls(), n = _pinBuffer.length;
+        e.field.classList.remove("err", "ok");
+        e.field.classList.toggle("has", n > 0);
+        e.field.classList.toggle("ready", n === 6);
         for (let i = 0; i < 6; i++) {
-          const d = document.getElementById("pd-" + i);
+          const d = e.dots[i];
           if (d) {
-            d.classList.remove("filled", "error");
-            if (i < _pinBuffer.length) d.classList.add("filled");
+            d.classList.toggle("on", i < n);
+            d.classList.toggle("cur", i === n);
           }
         }
-        const go = document.getElementById("ax-go");
-        if (go) go.disabled = _pinBuffer.length < 6;
+        if (n && e.err.textContent) e.err.textContent = "";
+        e.go.disabled = n < 6;
+        if (e.count) e.count.textContent = n + " / 6";
       }
       function pinSubmit() {
         if (_pinBuffer.length === 6) checkPin();
       }
-      window.addEventListener("DOMContentLoaded", function () {
-        const im = document.getElementById("ax-crest");
-        if (im && typeof RCP_LOGO !== "undefined") im.src = RCP_LOGO;
-      });
-
       async function checkPin() {
-        const hash = await sha256hex(_pinBuffer);
-        if (hash === getStoredPinHash()) {
-          // Correct — animate success then hide
-          for (let i = 0; i < 6; i++) {
-            const d = document.getElementById("pd-" + i);
-            if (d) {
-              d.classList.add("filled");
-            }
-          }
+        if (_pinChecking) return;
+        const pin = _pinBuffer, e = nxEls();
+        _pinChecking = true;
+        e.go.classList.add("busy");
+        let ok = false;
+        try {
+          ok = (await sha256hex(pin)) === getStoredPinHash();
+        } catch (er) {
+          console.error("[Acceso]", er);
+        }
+        _pinChecking = false;
+        e.go.classList.remove("busy");
+        if (ok) {
+          e.field.classList.remove("ready");
+          e.field.classList.add("ok");
+          sessionStorage.setItem("onyx_auth", "1");
+          e.screen.classList.add("entering");
           setTimeout(() => {
-            document.getElementById("pin-screen").classList.add("hidden");
-            sessionStorage.setItem("onyx_auth", "1");
-          }, 300);
-        } else {
-          // Wrong — shake animation
-          for (let i = 0; i < 6; i++) {
-            const d = document.getElementById("pd-" + i);
-            if (d) {
-              d.classList.remove("filled");
-              d.classList.add("error");
-            }
-          }
-          document.getElementById("pin-error").textContent =
-            "Clave incorrecta. Inténtalo de nuevo.";
-          const go = document.getElementById("ax-go");
-          if (go) go.disabled = true;
-          setTimeout(() => {
+            e.screen.classList.add("hidden");
+            e.screen.inert = true;
+            e.screen.classList.remove("entering");
             _pinBuffer = "";
-            for (let i = 0; i < 6; i++) {
-              const d = document.getElementById("pd-" + i);
-              if (d) {
-                d.classList.remove("error");
-              }
+            updatePinDots();
+          }, 260);
+        } else {
+          // Error: se vacía la clave al instante para poder escribir de nuevo sin esperas.
+          _pinBuffer = "";
+          e.go.disabled = true;
+          e.field.classList.remove("ready", "has");
+          void e.field.offsetWidth;
+          e.field.classList.add("err");
+          e.err.textContent = "Clave incorrecta. Inténtalo de nuevo.";
+          if (e.count) e.count.textContent = "0 / 6";
+          setTimeout(() => {
+            if (!_pinBuffer) {
+              e.field.classList.remove("err");
+              e.dots.forEach((d, i) => {
+                d.classList.remove("on");
+                d.classList.toggle("cur", i === 0);
+              });
             }
-            document.getElementById("pin-error").textContent = "";
-          }, 1000);
+          }, 520);
         }
       }
 
-      // Keyboard support for PIN
-      document.addEventListener("keydown", (e) => {
-        const pinVisible = !document
-          .getElementById("pin-screen")
-          .classList.contains("hidden");
-        if (pinVisible) {
-          if (e.key >= "0" && e.key <= "9") pinKey(e.key);
-          if (e.key === "Backspace") pinDel();
-          if (e.key === "Enter") pinSubmit();
-          if (e.key === "Escape") pinClear();
-        }
-      });
+      (function nxInit() {
+        const pad = document.getElementById("nx-pad"), screen = document.getElementById("pin-screen");
+        const act = (k) => (k === "del" ? pinDel() : k === "clear" ? pinClear() : pinKey(k));
+        pad.addEventListener("pointerdown", (ev) => {
+          const b = ev.target.closest("[data-k]");
+          if (!b) return;
+          ev.preventDefault();
+          act(b.dataset.k);
+        });
+        pad.addEventListener("click", (ev) => {
+          const b = ev.target.closest("[data-k]");
+          if (b && ev.detail === 0) act(b.dataset.k); // activación por teclado
+        });
+        document.getElementById("nx-padtoggle").addEventListener("click", () => screen.classList.toggle("pad-on"));
+        document.addEventListener("keydown", (ev) => {
+          if (!pinVisible() || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+          if (ev.key >= "0" && ev.key <= "9" && ev.key.length === 1) { ev.preventDefault(); pinKey(ev.key); }
+          else if (ev.key === "Backspace") { ev.preventDefault(); pinDel(); }
+          else if (ev.key === "Enter") { ev.preventDefault(); pinSubmit(); }
+          else if (ev.key === "Escape") pinClear();
+        });
+        document.addEventListener("paste", (ev) => {
+          if (!pinVisible()) return;
+          const t = ((ev.clipboardData || window.clipboardData).getData("text") || "").replace(/\D/g, "").slice(0, 6);
+          if (!t) return;
+          ev.preventDefault();
+          _pinBuffer = t;
+          updatePinDots();
+        });
+        const im = document.getElementById("ax-crest");
+        const setLogo = () => { if (im && typeof RCP_LOGO !== "undefined") im.src = RCP_LOGO; };
+        if (document.readyState === "loading") window.addEventListener("DOMContentLoaded", setLogo); else setLogo();
+        updatePinDots();
+      })();
 
-      // Check if already authenticated this session
+      // Sesión ya autenticada en esta pestaña
       (function checkAuth() {
         if (sessionStorage.getItem("onyx_auth") === "1") {
-          document.getElementById("pin-screen").classList.add("hidden");
+          const s = document.getElementById("pin-screen");
+          s.classList.add("hidden");
+          s.inert = true;
         }
       })();
 
