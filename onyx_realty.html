@@ -3655,7 +3655,12 @@
       .v3-mk{left:5px;bottom:5px;padding:4px 8px;border-radius:99px}.v3-cov{position:absolute;left:5px;bottom:5px;padding:4px 8px;border-radius:99px;background:#e6e6e3;color:#0c0c0d;font:600 10.5px "Plus Jakarta Sans",system-ui,sans-serif;font-style:normal}
       .v3-up{display:inline-block;cursor:pointer}.v3-up .v3-btn{display:inline-flex;align-items:center}
       .v3-light{position:fixed;inset:0;z-index:9500;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:12px}.v3-light.open{display:flex}.v3-light img{max-width:100%;max-height:100%;border-radius:8px}
-      .sb-brand{letter-spacing:.34em !important;text-transform:uppercase}
+      .sb-head{padding-left:22px !important;padding-right:20px !important}
+      .sb-logo{gap:12px !important;min-width:0}
+      .sb-logo>div:last-child{min-width:0;flex:1}
+      .sb-brand{display:block;font-size:24px !important;font-weight:300 !important;letter-spacing:.3em !important;padding-left:.02em;text-transform:uppercase;white-space:nowrap;line-height:1.05 !important}
+      .sb-tagline{font-size:9.5px !important;letter-spacing:.06em !important;margin-top:6px !important;line-height:1.35;color:#6f727a !important}
+      .sb-eyebrow{letter-spacing:.2em !important;font-size:9.5px !important;margin-bottom:14px !important}
       .sb-sign{display:block;margin-top:12px;font:300 10px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.5em;color:#5f6168;text-transform:uppercase}
       .v3-pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:4px 0 12px}
       .v3-pipe div{border:1px solid #2a2b30;border-radius:10px;padding:10px 12px;background:#0c0c0d}
@@ -5313,8 +5318,8 @@
         const morosos = DetectarMorosos(mes, año);
 
         $("sb-monthly").textContent = cur(totalMonthly);
-        $("sb-annual").textContent = cur(totalMonthly * 12, true);
-        $("sb-deposits").textContent = cur(totalDeposits, true);
+        $("sb-annual").textContent = cur(totalMonthly * 12);
+        $("sb-deposits").textContent = cur(totalDeposits);
         $("sb-paid-count").textContent =
           paidThisMonth + " de " + CONTRATOS.length;
         $("sb-late-count").textContent = morosos.length;
