@@ -3637,40 +3637,7 @@
   .v3-ia .v3-btn{padding:0 10px}.v3-item{grid-template-columns:10px 1fr}.v3-ia{grid-column:2}
   #page-dashboard{overflow-x:hidden}#page-dashboard .dash-grid{display:none}.v3-form input,.v3-form select,.v3-tel input{font-size:16px}
 }
-    
-      /* ═══ NEXORA · PANTALLA DE ACCESO ═══ */
-      body.nx-locked > *:not(#pin-screen):not(script):not(style):not(link){display:none !important}
-      #pin-screen.ax{position:fixed;inset:0;z-index:9999;display:flex;align-items:stretch;justify-content:center;background:radial-gradient(90% 55% at 50% -8%,#222327 0%,rgba(34,35,39,0) 62%),linear-gradient(180deg,#0d0d0f,#060607);padding:max(18px,env(safe-area-inset-top)) 22px max(16px,env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-      #pin-screen.ax::before,#pin-screen.ax::after{display:none}
-      #pin-screen.ax.hidden{display:flex;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s ease,visibility .4s}
-      .ax-wrap{width:min(100%,340px);margin:0 auto;min-height:100%;display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2.6dvh,28px)}
-      .ax-head{margin-top:auto;text-align:center;display:flex;flex-direction:column;align-items:center}
-      .ax-crest{width:clamp(38px,6.4dvh,54px);height:auto;opacity:.85;filter:grayscale(1) brightness(1.15);margin-bottom:clamp(10px,2dvh,20px)}
-      .ax-head h1{font-family:"Cormorant Garamond","Cormorant",Georgia,serif;font-weight:300;font-size:clamp(30px,5.4dvh,42px);letter-spacing:.5em;padding-left:.5em;color:#ecebe8;line-height:1;text-transform:uppercase}
-      .ax-rule{display:block;width:34px;height:1px;margin:clamp(10px,1.8dvh,16px) 0 clamp(8px,1.4dvh,12px);background:linear-gradient(90deg,transparent,#8d9098,transparent)}
-      .ax-head p{font:300 11.5px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;color:#7d7f86;letter-spacing:.24em;padding-left:.24em}
-      .ax-body{width:100%;display:flex;flex-direction:column;align-items:center}
-      .ax-dots{display:flex;gap:14px;margin:0 0 4px;height:12px;align-items:center}
-      .ax-dot{display:block;width:9px;height:9px;border-radius:50%;background:transparent;border:1px solid #4a4c52;box-shadow:none;transition:none}
-      .ax-dot.filled{background:#e6e7ea;border-color:#e6e7ea}
-      .ax-dot.error{background:#d9737f;border-color:#d9737f;animation:axShake .38s ease}
-      @keyframes axShake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
-      .ax-err{min-height:18px;margin:6px 0 clamp(4px,1.2dvh,12px);font:400 12px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.02em;text-transform:none;color:#d9737f}
-      .ax-pad{width:100%;max-width:292px;display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;gap:clamp(10px,1.9dvh,16px) 0}
-      .ax-key{width:clamp(58px,9.6dvh,74px);height:clamp(58px,9.6dvh,74px);border-radius:50%;padding:0;color:#ecebe8;background:radial-gradient(120% 120% at 50% 0%,rgba(255,255,255,.07),rgba(255,255,255,.015) 60%);border:1px solid rgba(214,217,224,.17);font:300 clamp(26px,4.2dvh,33px)/1 "Cormorant Garamond","Cormorant",Georgia,serif;font-variant-numeric:lining-nums;letter-spacing:.02em;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:background .35s ease,border-color .35s ease,color .35s ease;contain:layout paint}
-      @media (hover:hover){.ax-key:hover{border-color:rgba(214,217,224,.34)}}
-      .ax-key:active,.ax-key.hit{background:rgba(230,231,234,.2);border-color:rgba(230,231,234,.6);color:#fff;transition:none}
-      .ax-key:focus-visible,.ax-go:focus-visible{outline:1px solid #c5c8cf;outline-offset:3px}
-      .ax-aux{background:transparent;border-color:transparent;font:400 11.5px/1 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.08em;color:#7d7f86}
-      @media (hover:hover){.ax-aux:hover{border-color:transparent;color:#b5b8bf}}.ax-aux svg{width:24px;height:24px}
-      .ax-go{margin-top:clamp(16px,3dvh,28px);width:100%;max-width:292px;height:50px;border-radius:999px;display:flex;align-items:center;justify-content:center;cursor:pointer;font:400 12.5px/1 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;background:transparent;color:#62646a;border:1px solid #2b2c31;transition:background .25s,color .25s,border-color .25s}
-      .ax-go:not(:disabled){background:linear-gradient(180deg,#eeeeec,#cfd1d6);color:#0b0b0c;border-color:#eeeeec}.ax-go:disabled{cursor:default}
-      .ax-foot{margin-top:auto;padding-top:clamp(10px,2dvh,22px);width:100%;display:flex;align-items:center;gap:14px;color:#62646a}
-      .ax-foot i{flex:1;height:1px;background:linear-gradient(90deg,transparent,#2e2f34)}.ax-foot i:last-child{transform:scaleX(-1)}
-      .ax-foot span{font:300 11px/1 "Cormorant Garamond","Cormorant",Georgia,serif;letter-spacing:.55em;padding-left:.55em;color:#6d6f76}
-      @media (max-height:620px){.ax-head p,.ax-crest{display:none}.ax-go{height:44px}}
-      @media (prefers-reduced-motion:reduce){.ax-dot,.ax-go,.ax-key{animation:none;transition:none}}
-      /* Apartamentos: fotos y fichas */
+          /* Apartamentos: fotos y fichas */
       .v3-cover{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:9px;background:#0c0c0d;display:block}
       .v3-cover.ph{display:grid;place-items:center;color:#5d5f65;font-size:12px;border:1px dashed #2d2e33}
       .v3-card.apt .v3-card-h{margin-top:2px}.v3-tag.ad{align-self:flex-start;margin-left:0}
@@ -3690,11 +3657,15 @@
       .v3-light{position:fixed;inset:0;z-index:9500;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:12px}.v3-light.open{display:flex}.v3-light img{max-width:100%;max-height:100%;border-radius:8px}
       .sb-brand{letter-spacing:.34em !important;text-transform:uppercase}
       .sb-sign{display:block;margin-top:12px;font:300 10px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.5em;color:#5f6168;text-transform:uppercase}
+      .v3-pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:4px 0 12px}
+      .v3-pipe div{border:1px solid #2a2b30;border-radius:10px;padding:10px 12px;background:#0c0c0d}
+      .v3-pipe b{display:block;font:300 24px/1 "Cormorant Garamond",Georgia,serif;color:#ecebe8}
+      .v3-pipe span{font-size:11px;color:#8d9098;letter-spacing:.04em}
     </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   </head>
-  <body class="nx-locked">
+  <body>
     <div id="atm"></div>
     <div id="grain"></div>
     <aside class="sidebar">
@@ -3782,7 +3753,7 @@
         </div>
         <div class="nav-item" onclick="openApartamentos()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg>
-          Apartamentos
+          Vitrina
         </div>
         <div class="nav-item" onclick="switchPage('sistema', this)">
           <svg
@@ -4337,27 +4308,27 @@
       <div id="grain" style="position: absolute"></div>
       <main class="ax-wrap" aria-labelledby="ax-title">
         <header class="ax-head">
-          <img class="ax-crest" id="ax-crest" alt="" width="56" height="56" decoding="async" />
-          <h1 id="ax-title">NEXORA</h1>
-          <i class="ax-rule" aria-hidden="true"></i>
-          <p>Gestión inmobiliaria</p>
+          <img class="ax-crest" id="ax-crest" alt="" width="64" height="64" />
+          <h1 id="ax-title">Cumbre del Paraíso</h1>
+          <p>Administración de alquileres</p>
         </header>
         <section class="ax-body" aria-label="Clave de acceso">
+          <div class="ax-lead">Introduce tu clave de 6 dígitos</div>
           <div class="ax-dots pin-dots" id="pin-dots" role="img" aria-label="Dígitos introducidos">
             <i class="ax-dot" id="pd-0"></i><i class="ax-dot" id="pd-1"></i><i class="ax-dot" id="pd-2"></i><i class="ax-dot" id="pd-3"></i><i class="ax-dot" id="pd-4"></i><i class="ax-dot" id="pd-5"></i>
           </div>
           <div class="pin-error ax-err" id="pin-error" role="status" aria-live="polite"></div>
-          <div class="ax-pad" id="ax-pad">
-            <button type="button" class="ax-key" data-k="1">1</button><button type="button" class="ax-key" data-k="2">2</button><button type="button" class="ax-key" data-k="3">3</button>
-            <button type="button" class="ax-key" data-k="4">4</button><button type="button" class="ax-key" data-k="5">5</button><button type="button" class="ax-key" data-k="6">6</button>
-            <button type="button" class="ax-key" data-k="7">7</button><button type="button" class="ax-key" data-k="8">8</button><button type="button" class="ax-key" data-k="9">9</button>
-            <button type="button" class="ax-key ax-aux" data-k="clear" aria-label="Borrar todo">Borrar</button>
-            <button type="button" class="ax-key" data-k="0">0</button>
-            <button type="button" class="ax-key ax-aux" data-k="del" aria-label="Quitar el último dígito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12z"/><path d="m13 9.5 5 5m0-5-5 5"/></svg></button>
+          <div class="ax-pad">
+            <button type="button" class="ax-key" onclick="pinKey('1')">1</button><button type="button" class="ax-key" onclick="pinKey('2')">2</button><button type="button" class="ax-key" onclick="pinKey('3')">3</button>
+            <button type="button" class="ax-key" onclick="pinKey('4')">4</button><button type="button" class="ax-key" onclick="pinKey('5')">5</button><button type="button" class="ax-key" onclick="pinKey('6')">6</button>
+            <button type="button" class="ax-key" onclick="pinKey('7')">7</button><button type="button" class="ax-key" onclick="pinKey('8')">8</button><button type="button" class="ax-key" onclick="pinKey('9')">9</button>
+            <button type="button" class="ax-key ax-aux" onclick="pinClear()" aria-label="Borrar todo">Borrar</button>
+            <button type="button" class="ax-key" onclick="pinKey('0')">0</button>
+            <button type="button" class="ax-key ax-aux" onclick="pinDel()" aria-label="Quitar el último dígito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12z"/><path d="m13 9.5 5 5m0-5-5 5"/></svg></button>
           </div>
-          <button type="button" class="ax-go" id="ax-go" onclick="pinSubmit()" disabled><span>Acceder</span></button>
+          <button type="button" class="ax-go" id="ax-go" onclick="pinSubmit()" disabled><span>Acceder</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
         </section>
-        <footer class="ax-foot"><i></i><span>JFM ESTATES</span><i></i></footer>
+        <footer class="ax-foot">Calle Trinitarias, Bloques 4 y 5 · Acceso privado</footer>
       </main>
     </div>
 
@@ -6449,33 +6420,17 @@
         updatePinDots();
       }
 
-      let _pinDots = null, _pinGo = null;
       function updatePinDots() {
-        if (!_pinDots) {
-          _pinDots = [0, 1, 2, 3, 4, 5].map((i) => document.getElementById("pd-" + i));
-          _pinGo = document.getElementById("ax-go");
-        }
-        const n = _pinBuffer.length;
         for (let i = 0; i < 6; i++) {
-          const d = _pinDots[i];
-          if (d) { d.classList.remove("error"); d.classList.toggle("filled", i < n); }
+          const d = document.getElementById("pd-" + i);
+          if (d) {
+            d.classList.remove("filled", "error");
+            if (i < _pinBuffer.length) d.classList.add("filled");
+          }
         }
-        if (_pinGo) _pinGo.disabled = n < 6;
+        const go = document.getElementById("ax-go");
+        if (go) go.disabled = _pinBuffer.length < 6;
       }
-      (function () {
-        const pad = document.getElementById("ax-pad");
-        const act = (k) => (k === "del" ? pinDel() : k === "clear" ? pinClear() : pinKey(k));
-        pad.addEventListener("pointerdown", (e) => {
-          const b = e.target.closest("[data-k]");
-          if (!b) return;
-          e.preventDefault();
-          act(b.dataset.k);
-        });
-        pad.addEventListener("click", (e) => {
-          const b = e.target.closest("[data-k]");
-          if (b && e.detail === 0) act(b.dataset.k);
-        });
-      })();
       function pinSubmit() {
         if (_pinBuffer.length === 6) checkPin();
       }
@@ -6494,10 +6449,10 @@
               d.classList.add("filled");
             }
           }
-          document.body.classList.remove("nx-locked");
-          window.dispatchEvent(new Event("resize"));
-          document.getElementById("pin-screen").classList.add("hidden");
-          sessionStorage.setItem("onyx_auth", "1");
+          setTimeout(() => {
+            document.getElementById("pin-screen").classList.add("hidden");
+            sessionStorage.setItem("onyx_auth", "1");
+          }, 300);
         } else {
           // Wrong — shake animation
           for (let i = 0; i < 6; i++) {
@@ -6540,7 +6495,6 @@
       // Check if already authenticated this session
       (function checkAuth() {
         if (sessionStorage.getItem("onyx_auth") === "1") {
-          document.body.classList.remove("nx-locked");
           document.getElementById("pin-screen").classList.add("hidden");
         }
       })();
@@ -8660,13 +8614,15 @@ const v3AptEstado = (a) => (v3AptContrato(a) ? "ocupado" : a.estado === "manteni
 function openApartamentos() {
   if (typeof closeSidebar === "function") closeSidebar();
   const o = ocupacionInfo();
-  let h = v3Head("Apartamentos", o.registry ? o.ocupados + " ocupados · " + o.disponibles + " disponibles · " + o.total + " en total" : "Fichas, fotos y anuncios");
+  let h = v3Head("Vitrina · Apartamentos y publicación", o.registry ? o.ocupados + " ocupados · " + o.disponibles + " disponibles · " + o.total + " en total" : "Fichas, fotos y anuncios");
   if (APT_OK === false) {
     h += '<div class="v3-note warn">La tabla de apartamentos aún no existe en Supabase. Ejecuta el script SQL 02 y el 05 (ver GUIA_SUPABASE.md) y recarga la app.</div>';
     h += '<div class="v3-grid">' + CONTRATOS.map(v3AptCardContrato).join("") + "</div>";
     return v3Show(h, true);
   }
   if (APT_X === false) h += '<div class="v3-note warn">Para guardar fotos, descripciones y anuncios ejecuta el script SQL 05 en Supabase (ver GUIA_SUPABASE.md).</div>';
+  const nOc = APARTAMENTOS.filter((x) => v3AptContrato(x)).length, libres = APARTAMENTOS.filter((x) => !v3AptContrato(x) && x.estado !== "mantenimiento"), cnt = (e) => libres.filter((x) => (x.anuncio_estado || "borrador") === e).length;
+  h += '<div class="v3-pipe"><div><b>' + nOc + '</b><span>Alquilados</span></div><div><b>' + cnt("borrador") + '</b><span>Disponibles sin anuncio</span></div><div><b>' + cnt("listo") + '</b><span>Anuncio listo</span></div><div><b>' + cnt("publicado") + '</b><span>Publicados</span></div></div>';
   h += '<div class="v3-actions"><button class="v3-btn pri" data-v3="apt-new">Nuevo apartamento</button>' + (CONTRATOS.length ? '<button class="v3-btn" data-v3="apt-import">Crear desde mis contratos</button>' : "") + '<button class="v3-btn" data-v3="apt-csv">Exportar CSV</button></div>';
   if (o.registry && o.sinVincular) h += '<div class="v3-note warn">' + o.sinVincular + (o.sinVincular === 1 ? " contrato no está vinculado" : " contratos no están vinculados") + " a un apartamento.</div>";
   if (!APARTAMENTOS.length) h += '<div class="v3-note">Aún no has registrado apartamentos. Usa «Crear desde mis contratos» para empezar y añade después los que estén disponibles.</div>';
@@ -8936,7 +8892,7 @@ function v3Dash() {
   const A = v3Attn(), o = ocupacionInfo(), esperado = CONTRATOS.reduce((s, c) => s + c.rent, 0), cobrado = CalcularIngresosMensuales(mes, año);
   const mor = DetectarMorosos(mes, año), venc = mor.reduce((s, c) => s + saldoMoroso(c), 0), pend = Math.max(0, esperado - cobrado);
   const pct = esperado > 0 ? Math.min(100, Math.round((cobrado / esperado) * 100)) : 0;
-  const btn = (k, id) => ({ pay: '<button class="v3-btn pri" data-v3="pay" data-id="' + v3e(id) + '">Cobrar</button>', wa: '<button class="v3-btn wa" data-v3="wa" data-id="' + v3e(id) + '">WhatsApp</button>', contrato: '<button class="v3-btn" data-v3="contrato" data-id="' + v3e(id) + '">Contrato</button>', aptview: '<button class="v3-btn pri" data-v3="apt-view" data-id="' + v3e(id) + '">Ver ficha</button>' }[k]);
+  const btn = (k, id) => ({ pay: '<button class="v3-btn pri" data-v3="pay" data-id="' + v3e(id) + '">Cobrar</button>', wa: '<button class="v3-btn wa" data-v3="wa" data-id="' + v3e(id) + '">WhatsApp</button>', contrato: '<button class="v3-btn" data-v3="contrato" data-id="' + v3e(id) + '">Contrato</button>' , aptview: '<button class="v3-btn pri" data-v3="apt-view" data-id="' + v3e(id) + '">Ver ficha</button>' }[k]);
   let h = '<div class="v3-panel v3-today"><div class="v3-ph"><h4>Requiere atención hoy</h4>' + (A.length ? "<em>" + A.length + "</em>" : "") + "</div>";
   h += A.length ? A.slice(0, 6).map((a) => '<div class="v3-item ' + a.tone + '"><i class="v3-dot"></i><div class="v3-tx" data-v3="' + (a.acts === "aptview" ? "apt-view" : "ficha") + '" data-id="' + v3e(a.id) + '"><b>' + v3e(a.t) + "</b><small>" + v3e(a.s) + '</small></div><div class="v3-ia">' + a.acts.split(",").map((k) => btn(k, a.id)).join("") + "</div></div>").join("") : '<div class="v3-ok">✓ Todo al día: sin pagos atrasados ni vencimientos cercanos.</div>';
   h += "</div>";
